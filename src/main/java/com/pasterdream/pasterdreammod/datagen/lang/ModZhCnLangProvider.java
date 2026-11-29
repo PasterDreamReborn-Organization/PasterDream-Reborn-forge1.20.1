@@ -3169,7 +3169,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.wind_runner", "风行者");
         add("effect.pasterdream.wind_runner.description", "食用风行者果冻获得，效果持续期间无需鞘翅即可进行鞘翅飞行，携带该效果入睡即可进入风之旅途世界。");
         add("effect.pasterdream.misty_dream", "迷梦");
-        add("effect.pasterdream.misty_dream.description", "食用迷梦炖菜获得，携带该效果在主世界Y>310时可以将玩家传送至风之旅途世界。");
+        add("effect.pasterdream.misty_dream.description", "食用奇异炖菜获得，携带该效果在主世界Y>310时可以将玩家传送至风之旅途世界。");
         add("effect.pasterdream.cloud_mist", "云雾");
         add("tooltip.pasterdream.wind_vane.desc", "§7检测当前的风向与玩家的角度");
         add("message.pasterdream.wind_vane.angle", "角度：%s 方向：%s");
