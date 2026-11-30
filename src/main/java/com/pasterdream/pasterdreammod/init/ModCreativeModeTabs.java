@@ -874,7 +874,6 @@ public class ModCreativeModeTabs {
                         output.accept(DreamNotesBookWithNBTToCreativeModeTab.buildNBT("染梦游记 其三"));
                         output.accept(DreamNotesBookWithNBTToCreativeModeTab.buildNBT("染梦教堂 其一"));
                         output.accept(DreamNotesBookWithNBTToCreativeModeTab.buildNBT("染梦教堂 其二"));
-                        output.accept(DreamNotesBookWithNBTToCreativeModeTab.buildNBT("染梦教堂 其三"));
                         output.accept(DreamNotesBookWithNBTToCreativeModeTab.buildNBT("染梦水晶球"));
                         output.accept(DreamNotesBookWithNBTToCreativeModeTab.buildNBT("祈愿树"));
                         output.accept(DreamNotesBookWithNBTToCreativeModeTab.buildNBT("温暖的“寒风”"));

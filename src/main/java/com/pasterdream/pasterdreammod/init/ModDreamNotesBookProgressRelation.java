@@ -36,7 +36,6 @@ public class ModDreamNotesBookProgressRelation
         DreamNotesBookProgressRegistry.notesDimensionRegister("染梦游记 其三", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("染梦教堂 其一", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("染梦教堂 其二", DYEDREAM_WORLD);
-        DreamNotesBookProgressRegistry.notesDimensionRegister("染梦教堂 其三", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("染梦水晶球", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("祈愿树", DYEDREAM_WORLD);
         DreamNotesBookProgressRegistry.notesDimensionRegister("温暖的“寒风”", DYEDREAM_WORLD);
