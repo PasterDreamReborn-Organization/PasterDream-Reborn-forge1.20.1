@@ -16,7 +16,6 @@ public class GenericRecipeProcesser
         List<ItemStack> machineInputItemStacksProcessResult = ItemProcessor.processor(matchedInputItemStacks, machineInputItemStacks, false);
         if(machineInputItemStacksProcessResult == null)
         {
-            System.out.println("machineInputItemStacksProcessResult == null");
             return null;
         }
 
@@ -25,7 +24,6 @@ public class GenericRecipeProcesser
         List<FluidStack> machineInputFluidStacksProcessResult = FluidProcessor.processor(matchedInputFluidStacks, machineInputFluidStacks, false, 2147483647);
         if(machineInputFluidStacksProcessResult == null)
         {
-            System.out.println("machineInputFluidStacksProcessResult == null");
             return null;
         }
 
@@ -34,7 +32,6 @@ public class GenericRecipeProcesser
         List<ItemStack> machineOutputItemStacksProcessResult = ItemProcessor.processor(matchedOutputItemStacks, machineOutputItemStacks, true);
         if(machineOutputItemStacksProcessResult == null)
         {
-            System.out.println("machineOutputItemStacksProcessResult == null");
             return null;
         }
 
@@ -43,7 +40,6 @@ public class GenericRecipeProcesser
         List<FluidStack> machineOutputFluidStacksProcessResult = FluidProcessor.processor(matchedOutputFluidStacks, machineOutputFluidStacks, true, machineInventory.FluidSlotMaxStackSize());
         if(machineOutputFluidStacksProcessResult == null)
         {
-            System.out.println("machineOutputFluidStacksProcessResult == null");
             return null;
         }
 
