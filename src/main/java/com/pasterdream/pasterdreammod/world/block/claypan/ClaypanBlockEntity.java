@@ -92,7 +92,6 @@ public class ClaypanBlockEntity extends BlockEntity implements MenuProvider, IFl
 
     private int progress = 0;
     private int maxProgress = 0;
-    private FluidStack recipeRequiredFluid;
     private ItemStack currentRecipeOutput = ItemStack.EMPTY;
     private LazyOptional<IItemHandler> itemHandlerCap = LazyOptional.of(() -> itemHandler);
     private LazyOptional<IFluidHandler> fluidHandlerCap = LazyOptional.of(() -> fluidTanks[0]);
@@ -108,17 +107,17 @@ public class ClaypanBlockEntity extends BlockEntity implements MenuProvider, IFl
         {
             matchRecipe();
         }
-
-        if (maxProgress > 0)
-        {
-            progress++;
-            setChanged();
-
-            if (progress >= maxProgress)
+        else
+            if (maxProgress > 0)
             {
-                generateProduct();
+                progress++;
+                setChanged();
+
+                if (progress >= maxProgress)
+                {
+                    generateProduct();
+                }
             }
-        }
     }
 
     private void matchRecipe()
@@ -142,7 +141,7 @@ public class ClaypanBlockEntity extends BlockEntity implements MenuProvider, IFl
             GenericRecipeInventory processedResult = GenericRecipeProcesser.processing(matchedResult, new GenericRecipeInventory(List.of(), inputFluids, outputItems, List.of(), matchedResult.recipeTime(), 0));
             if(processedResult != null)
             {
-                fluidTanks[0].setFluid(processedResult.inputFluidStacks().get(0));
+                fluidTanks[0].drain(processedResult.inputFluidStacks().get(0), IFluidHandler.FluidAction.EXECUTE);
                 currentRecipeOutput = processedResult.outputItemStacks().get(0);
                 maxProgress = matchedResult.recipeTime();
 
@@ -154,7 +153,17 @@ public class ClaypanBlockEntity extends BlockEntity implements MenuProvider, IFl
 
     private void generateProduct()
     {
-        itemHandler.setStackInSlot(0, currentRecipeOutput);
+        if(itemHandler.getStackInSlot(0).isEmpty())
+        {
+            itemHandler.setStackInSlot(0, currentRecipeOutput);
+        }
+            else
+            {
+                ItemStack buffer = new ItemStack(itemHandler.getStackInSlot(0).getItem(), itemHandler.getStackInSlot(0).getCount() + currentRecipeOutput.getCount());
+                buffer.setTag(itemHandler.getStackInSlot(0).getTag());
+                itemHandler.setStackInSlot(0, buffer);
+            }
+
         progress = 0;
         maxProgress = 0;
     }
@@ -176,9 +185,9 @@ public class ClaypanBlockEntity extends BlockEntity implements MenuProvider, IFl
         fluidTanks[0].readFromNBT(tag.getCompound("FluidTank"));
         progress = tag.getInt("Progress");
         maxProgress = tag.getInt("MaxProgress");
-        if (tag.contains("RecipeRequiredFluid"))
+        if (tag.contains("CurrentRecipeOutput"))
         {
-            recipeRequiredFluid = FluidStack.loadFluidStackFromNBT(tag.getCompound("RecipeRequiredFluid"));
+            currentRecipeOutput = ItemStack.of(tag.getCompound("CurrentRecipeOutput"));
         }
     }
 
@@ -190,9 +199,9 @@ public class ClaypanBlockEntity extends BlockEntity implements MenuProvider, IFl
         tag.put("FluidTank", fluidTanks[0].writeToNBT(new CompoundTag()));
         tag.putInt("Progress", progress);
         tag.putInt("MaxProgress", maxProgress);
-        if (recipeRequiredFluid != null)
+        if (currentRecipeOutput != null)
         {
-            tag.put("RecipeRequiredFluid", recipeRequiredFluid.writeToNBT(new CompoundTag()));
+            currentRecipeOutput.save(new CompoundTag());
         }
     }
 

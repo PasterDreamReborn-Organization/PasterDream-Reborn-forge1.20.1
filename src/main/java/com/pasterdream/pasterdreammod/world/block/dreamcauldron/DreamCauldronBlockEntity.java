@@ -318,22 +318,40 @@ public class DreamCauldronBlockEntity extends BlockEntity implements MenuProvide
             {
                 for(int i = 0; i < processedResult.inputItemStacks().size(); i++)
                 {
-                    itemHandler.setStackInSlot(i, processedResult.inputItemStacks().get(i));
+                    itemHandler.extractItem(i, processedResult.inputItemStacks().get(i).getCount(), false);
                 }
 
                 for(int i = 0; i < processedResult.inputFluidStacks().size(); i++)
                 {
-                    fluidTanks[i].setFluid(processedResult.inputFluidStacks().get(i));
+                    fluidTanks[i].drain(processedResult.inputFluidStacks().get(i).getAmount(), IFluidHandler.FluidAction.EXECUTE);
                 }
 
                 for(int i = 0; i < processedResult.outputItemStacks().size(); i++)
                 {
-                    itemHandler.setStackInSlot(i + 3, processedResult.outputItemStacks().get(i));
+                    if(itemHandler.getStackInSlot(i + 3).isEmpty())
+                    {
+                        itemHandler.setStackInSlot(i + 3, processedResult.outputItemStacks().get(i));
+                    }
+                        else
+                        {
+                            ItemStack buffer = new ItemStack(itemHandler.getStackInSlot(i + 3).getItem(), itemHandler.getStackInSlot(i + 3).getCount() + processedResult.outputItemStacks().get(i).getCount());
+                            buffer.setTag(itemHandler.getStackInSlot(i + 3).getTag());
+                            itemHandler.setStackInSlot(i + 3, buffer);
+                        }
                 }
 
                 for(int i = 0; i < processedResult.outputFluidStacks().size(); i++)
                 {
-                    fluidTanks[i + 2].setFluid(processedResult.outputFluidStacks().get(i));
+                    if(fluidTanks[i + 2].getFluid().isEmpty())
+                    {
+                        fluidTanks[i + 2].setFluid(processedResult.outputFluidStacks().get(i));
+                    }
+                        else
+                        {
+                            FluidStack buffer = new FluidStack(fluidTanks[i + 2].getFluid().getFluid(), fluidTanks[i + 2].getFluid().getAmount() + processedResult.outputFluidStacks().get(i).getAmount());
+                            buffer.setTag(fluidTanks[i + 2].getFluid().getTag());
+                            fluidTanks[i + 2].setFluid(buffer);
+                        }
                 }
 
                 //同步

@@ -164,17 +164,17 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
         {
             matchRecipe();
         }
-
-        if (maxProgress > 0)
-        {
-            progress++;
-            setChanged();
-
-            if (progress >= maxProgress)
+        else
+            if (maxProgress > 0)
             {
-                generateProduct();
+                progress++;
+                setChanged();
+
+                if (progress >= maxProgress)
+                {
+                    generateProduct();
+                }
             }
-        }
     }
 
     private void matchRecipe()
@@ -205,12 +205,12 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
             {
                 for(int i = 0; i < processedResult.inputItemStacks().size(); i++)
                 {
-                    itemHandler.setStackInSlot(i, processedResult.inputItemStacks().get(i));
+                    itemHandler.extractItem(i, processedResult.inputItemStacks().get(i).getCount(), false);
                 }
 
                 for(int i = 0; i < processedResult.inputFluidStacks().size(); i++)
                 {
-                    fluidTanks[i].setFluid(processedResult.inputFluidStacks().get(i));
+                    fluidTanks[i].drain(processedResult.inputFluidStacks().get(i), IFluidHandler.FluidAction.EXECUTE);
                 }
 
                 currentRecipeOutput = processedResult.outputItemStacks();
@@ -223,8 +223,19 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
 
     private void generateProduct()
     {
-        itemHandler.setStackInSlot(2, currentRecipeOutput.get(0));
-        itemHandler.setStackInSlot(3, currentRecipeOutput.get(1));
+        for(int i = 0; i < 2; i++)
+        {
+            if(itemHandler.getStackInSlot(i + 2).isEmpty())
+            {
+                itemHandler.setStackInSlot(i + 2, currentRecipeOutput.get(i));
+            }
+            else
+            {
+                ItemStack buffer = new ItemStack(itemHandler.getStackInSlot(i + 2).getItem(), itemHandler.getStackInSlot(i + 2).getCount() + currentRecipeOutput.get(i).getCount());
+                buffer.setTag(itemHandler.getStackInSlot(i + 2).getTag());
+                itemHandler.setStackInSlot(i + 2, buffer);
+            }
+        }
 
         progress = 0;
         maxProgress = 0;

@@ -233,7 +233,7 @@ public class WeaponWorkshopCraftingTableBlockEntity extends BlockEntity implemen
             {
                 for(int i = 0; i < processedResult.inputItemStacks().size(); i++)
                 {
-                    itemHandler.setStackInSlot(i, processedResult.inputItemStacks().get(i));
+                    itemHandler.extractItem(i, processedResult.inputItemStacks().get(i).getCount(), false);
                 }
                 itemHandler.setStackInSlot(5, processedResult.enhanceStone());
                 itemHandler.setStackInSlot(6, processedResult.outputItemStack());
