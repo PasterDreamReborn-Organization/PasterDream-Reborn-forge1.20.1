@@ -275,10 +275,7 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
         ListTag outputList = new ListTag();
         for (ItemStack itemStack : currentRecipeOutput)
         {
-            if (!itemStack.isEmpty())
-            {
-                outputList.add(itemStack.save(new CompoundTag()));
-            }
+            outputList.add(itemStack.save(new CompoundTag()));
         }
         tag.put("CurrentOutputs", outputList);
         tag.putInt("Progress", progress);
@@ -296,10 +293,7 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
         for (int i = 0; i < outputList.size(); i++)
         {
             ItemStack itemStack = ItemStack.of(outputList.getCompound(i));
-            if (!itemStack.isEmpty())
-            {
-                currentRecipeOutput.add(itemStack);
-            }
+            currentRecipeOutput.add(itemStack);
         }
         progress = tag.getInt("Progress");
         maxProgress = tag.getInt("MaxProgress");
