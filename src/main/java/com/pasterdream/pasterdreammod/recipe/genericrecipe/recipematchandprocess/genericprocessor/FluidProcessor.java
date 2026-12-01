@@ -4,6 +4,7 @@ import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredie
 import net.minecraftforge.fluids.FluidStack;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class FluidProcessor
@@ -11,7 +12,7 @@ public class FluidProcessor
     public static List<FluidStack> processor(List<FluidStack> matchedFluidStacks, List<FluidStack> machineFluidStacks, Boolean isAdd, int maxOutputTankCapacity)
     {
         List<FluidStack> remainingFluidStacks = new ArrayList<>(matchedFluidStacks);
-        List<FluidStack> processedFluidStacks = new ArrayList<>(machineFluidStacks);
+        List<FluidStack> processedFluidStacks = new ArrayList<>(Collections.nCopies(machineFluidStacks.size(), FluidStack.EMPTY));
 
         for(int i = 0; i < matchedFluidStacks.size(); i++)
         {
@@ -20,7 +21,7 @@ public class FluidProcessor
                 FluidStack matchedFluidStack = remainingFluidStacks.get(i);
                 int matchedFluidAmount = matchedFluidStack.getAmount();
 
-                FluidStack machineFluidStack = processedFluidStacks.get(j);
+                FluidStack machineFluidStack = machineFluidStacks.get(j);
                 int machineFluidAmount = machineFluidStack.getAmount();
 
                 if(isAdd)
@@ -29,13 +30,15 @@ public class FluidProcessor
                     {
                         if(machineFluidAmount + matchedFluidAmount <= maxOutputTankCapacity)
                         {
-                            machineFluidStack.grow(matchedFluidAmount);
+                            processedFluidStacks.set(j, matchedFluidStack.copy());
                             remainingFluidStacks.set(i, FluidStack.EMPTY);
                             break;
                         }
                             else
                             {
-                                machineFluidStack.setAmount(maxOutputTankCapacity);
+                                FluidStack buffer = new FluidStack(matchedFluidStack.getFluid(), maxOutputTankCapacity - machineFluidAmount);
+                                buffer.setTag(matchedFluidStack.getTag());
+                                processedFluidStacks.set(j, buffer);
                                 matchedFluidStack.shrink(maxOutputTankCapacity - machineFluidAmount);
                             }
                     }
@@ -50,7 +53,9 @@ public class FluidProcessor
                             }
                                 else
                                 {
-                                    machineFluidStack.setAmount(maxOutputTankCapacity);
+                                    FluidStack buffer = new FluidStack(matchedFluidStack.getFluid(), maxOutputTankCapacity = machineFluidAmount);
+                                    buffer.setTag(matchedFluidStack.getTag());
+                                    processedFluidStacks.set(j, buffer);
                                     matchedFluidStack.shrink(maxOutputTankCapacity);
                                 }
                         }
@@ -61,13 +66,13 @@ public class FluidProcessor
                         {
                             if(machineFluidAmount >= matchedFluidAmount)
                             {
-                                machineFluidStack.shrink(matchedFluidAmount);
+                                processedFluidStacks.set(j, matchedFluidStack.copy());
                                 remainingFluidStacks.set(i, FluidStack.EMPTY);
                                 break;
                             }
                                 else
                                 {
-                                    processedFluidStacks.set(j, FluidStack.EMPTY);
+                                    processedFluidStacks.set(j, machineFluidStack.copy());
                                     matchedFluidStack.shrink(machineFluidAmount);
                                 }
                         }

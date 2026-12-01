@@ -16,6 +16,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
@@ -222,22 +223,40 @@ public class MortarMenu extends AbstractContainerMenuWithFluidSlot
             {
                 for(int i = 0; i < processedResult.inputItemStacks().size(); i++)
                 {
-                    itemHandler.setStackInSlot(i, processedResult.inputItemStacks().get(i));
+                    itemHandler.extractItem(i, processedResult.inputItemStacks().get(i).getCount(), false);
                 }
 
                 for(int i = 0; i < processedResult.inputFluidStacks().size(); i++)
                 {
-                    fluidTanks[i].setFluid(processedResult.inputFluidStacks().get(i));
+                    fluidTanks[i].drain(processedResult.inputFluidStacks().get(i).getAmount(), IFluidHandler.FluidAction.EXECUTE);
                 }
 
                 for(int i = 0; i < processedResult.outputItemStacks().size(); i++)
                 {
-                    itemHandler.setStackInSlot(i + 8, processedResult.outputItemStacks().get(i));
+                    if(itemHandler.getStackInSlot(i + 8).isEmpty())
+                    {
+                        itemHandler.setStackInSlot(i + 8, processedResult.outputItemStacks().get(i));
+                    }
+                        else
+                        {
+                            ItemStack buffer = new ItemStack(itemHandler.getStackInSlot(i + 8).getItem(), itemHandler.getStackInSlot(i + 8).getCount() + processedResult.outputItemStacks().get(i).getCount());
+                            buffer.setTag(itemHandler.getStackInSlot(i + 8).getTag());
+                            itemHandler.setStackInSlot(i + 8, buffer);
+                        }
                 }
 
                 for(int i = 0; i < processedResult.outputFluidStacks().size(); i++)
                 {
-                    fluidTanks[i + 4].setFluid(processedResult.outputFluidStacks().get(i));
+                    if(fluidTanks[i + 4].getFluid().isEmpty())
+                    {
+                        fluidTanks[i + 4].setFluid(processedResult.outputFluidStacks().get(i));
+                    }
+                        else
+                        {
+                            FluidStack buffer = new FluidStack(fluidTanks[i + 4].getFluid().getFluid(), fluidTanks[i + 4].getFluid().getAmount() + processedResult.outputFluidStacks().get(i).getAmount());
+                            buffer.setTag(fluidTanks[i + 4].getFluid().getTag());
+                            fluidTanks[i + 4].setFluid(buffer);
+                        }
                 }
 
                 //同步
