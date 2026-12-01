@@ -295,6 +295,12 @@ public class ShadowBlastFurnaceBlockEntity extends BlockEntity implements MenuPr
             ItemStack itemStack = ItemStack.of(outputList.getCompound(i));
             currentRecipeOutput.add(itemStack);
         }
+
+        while(currentRecipeOutput.size() < 2)
+        {
+            currentRecipeOutput.add(ItemStack.EMPTY);
+        }
+
         progress = tag.getInt("Progress");
         maxProgress = tag.getInt("MaxProgress");
     }

@@ -201,7 +201,7 @@ public class ClaypanBlockEntity extends BlockEntity implements MenuProvider, IFl
         tag.putInt("MaxProgress", maxProgress);
         if (currentRecipeOutput != null)
         {
-            currentRecipeOutput.save(new CompoundTag());
+            tag.put("CurrentRecipeOutput", currentRecipeOutput.save(new CompoundTag()));
         }
     }
 

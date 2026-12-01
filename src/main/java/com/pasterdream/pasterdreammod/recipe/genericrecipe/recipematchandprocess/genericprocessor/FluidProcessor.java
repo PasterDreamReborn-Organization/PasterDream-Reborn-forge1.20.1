@@ -53,7 +53,7 @@ public class FluidProcessor
                             }
                                 else
                                 {
-                                    FluidStack buffer = new FluidStack(matchedFluidStack.getFluid(), maxOutputTankCapacity = machineFluidAmount);
+                                    FluidStack buffer = new FluidStack(matchedFluidStack.getFluid(), maxOutputTankCapacity - machineFluidAmount);
                                     buffer.setTag(matchedFluidStack.getTag());
                                     processedFluidStacks.set(j, buffer);
                                     matchedFluidStack.shrink(maxOutputTankCapacity);
