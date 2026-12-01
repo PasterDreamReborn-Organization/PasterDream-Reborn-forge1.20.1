@@ -1078,7 +1078,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("book.pasterdream.title.星河果冻和浮空岛", "星河果冻和浮空岛");
         add("book.pasterdream.title.融梦釜与融梦炼金术", "融梦釜与融梦炼金术");
         add("book.pasterdream.title.关于美梦世界的研究", "关于美梦世界的研究");
-        add("book.pasterdream.title.染梦世界跃迁石", "染梦世界跃迁石");
+        add("book.pasterdream.title.染梦世界跃迁石", "染梦世界跃迁石（暂时不可获取）");
         add("book.pasterdream.title.梦境世界的本质", "梦境世界的本质");
         add("book.pasterdream.title.苍白雪莲与苍白骨针", "苍白雪莲与苍白骨针");
         add("book.pasterdream.title.魔法使的记录 其一", "魔法使的记录 其一");

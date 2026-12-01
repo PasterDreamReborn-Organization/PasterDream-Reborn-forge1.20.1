@@ -1074,7 +1074,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("book.pasterdream.title.星河果冻和浮空岛", "Galaxy Jelly and the Floating Island");
         add("book.pasterdream.title.融梦釜与融梦炼金术", "The Dream Cauldron and Melt Dream Alchemy");
         add("book.pasterdream.title.关于美梦世界的研究", "Research on the Sweet Dream World");
-        add("book.pasterdream.title.染梦世界跃迁石", "The Dyedream World Leapstone");
+        add("book.pasterdream.title.染梦世界跃迁石", "The Dyedream World Leapstone（暂时不可获取）");
         add("book.pasterdream.title.梦境世界的本质", "The Essence of the Dream World");
         add("book.pasterdream.title.苍白雪莲与苍白骨针", "The Pale Snow Lotus and the Pale Boneneedle");
         add("book.pasterdream.title.魔法使的记录 其一", "Records of the Mage I");
