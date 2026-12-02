@@ -1,0 +1,17 @@
+{
+  "type": "pasterdream:dream_accumulator",
+  "biomeTags":
+  [
+    "pasterdream:wind_journey_world_biome"
+  ],
+  "time": 6000,
+  "catalyst":
+  {
+    "item": "pasterdream:sorbent"
+  },
+  "catalystMultiplier": 10.0,
+  "output":
+  {
+    "item": "pasterdream:congeal_wind"
+  }
+}
