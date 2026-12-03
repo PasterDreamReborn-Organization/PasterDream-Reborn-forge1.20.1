@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.DispenserBlock;
  * 自定义箭矢的发射器行为注册。
  * <p>
  * 使发射器能射出对应的自定义箭矢：在朝向方向生成箭矢实体（由各箭矢的坐标构造函数创建），
- * 并允许回收。行为逻辑沿用 {@link PotionBottleRegistry#registerDispenserBehavior()} 的写法。
+ * 并允许回收。
  */
 public final class ArrowDispenserBehaviors {
 

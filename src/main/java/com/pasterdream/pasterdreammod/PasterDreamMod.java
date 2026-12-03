@@ -21,7 +21,9 @@ import com.pasterdream.pasterdreammod.event.PlayerEvents;
 import com.pasterdream.pasterdreammod.event.RecipeUnlockHandler;
 import com.pasterdream.pasterdreammod.init.*;
 import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
+import com.pasterdream.pasterdreammod.world.item.PebbleItem;
 import com.pasterdream.pasterdreammod.world.item.PotionBottleRegistry;
+import com.pasterdream.pasterdreammod.world.item.SnowballPebbleItem;
 import com.pasterdream.pasterdreammod.world.item.arrows.ArrowDispenserBehaviors;
 import com.pasterdream.pasterdreammod.world.item.armoritem.qym.QymArmorEvents;
 import com.pasterdream.pasterdreammod.world.conditions.DyedreamWorldLeapstoneEnabledCondition;
@@ -169,6 +171,12 @@ public class PasterDreamMod
 
         // 自定义箭矢：发射器行为
         ArrowDispenserBehaviors.register();
+
+        // 雪球（塞了石头）：发射器行为
+        SnowballPebbleItem.registerDispenserBehavior();
+
+        // 小石子：发射器行为
+        PebbleItem.registerDispenserBehavior();
     }
 
     //在这里输入客户端注册内容
