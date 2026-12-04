@@ -940,6 +940,25 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 // 暗影高炉核心
                 .add(ModBlocks.SHADOW_BLAST_FURNACE_CORE.get());
 
+        // ===== 振动阻尼 / 振动信号遮挡（云朵与阴影类方块） =====
+        // dampens_vibrations：在这些方块上做动作（踩踏/放置/破坏）不产生可被幽匿传感器检测的振动
+        tag(BlockTags.DAMPENS_VIBRATIONS)
+                .add(ModBlocks.CLOUD.get())
+                .add(ModBlocks.THICK_CLOUD.get())
+                .add(ModBlocks.DARK_CLOUD.get())
+                .add(ModBlocks.CONGEAL_WIND_ORE.get())
+                .add(ModBlocks.SHADOW.get())
+                .add(ModBlocks.THICK_SHADOW.get());
+
+        // occludes_vibration_signals：挡在声源与传感器之间时，完全阻断振动信号传播
+        tag(BlockTags.OCCLUDES_VIBRATION_SIGNALS)
+                .add(ModBlocks.CLOUD.get())
+                .add(ModBlocks.THICK_CLOUD.get())
+                .add(ModBlocks.DARK_CLOUD.get())
+                .add(ModBlocks.CONGEAL_WIND_ORE.get())
+                .add(ModBlocks.SHADOW.get())
+                .add(ModBlocks.THICK_SHADOW.get());
+
     }
 
     private void addBuildingFamilyToTags(BuildingBlockFamily family) {
