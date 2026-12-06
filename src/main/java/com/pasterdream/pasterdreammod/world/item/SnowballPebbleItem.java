@@ -1,18 +1,35 @@
 package com.pasterdream.pasterdreammod.world.item;
 
+import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.entity.PebbleProjectile;
+import net.minecraft.core.Position;
+import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DispenserBlock;
 
 public class SnowballPebbleItem extends Item {
     public SnowballPebbleItem(Properties properties) {
         super(properties);
+    }
+
+    public static void registerDispenserBehavior() {
+        DispenserBlock.registerBehavior(ModItems.SNOWBALL_PEBBLE.get(),
+                new AbstractProjectileDispenseBehavior() {
+                    @Override
+                    protected Projectile getProjectile(Level level, Position pos, ItemStack stack) {
+                        PebbleProjectile projectile = new PebbleProjectile(level, pos.x(), pos.y(), pos.z());
+                        projectile.setItem(stack);
+                        return projectile;
+                    }
+                });
     }
 
     @Override
