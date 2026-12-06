@@ -34,6 +34,9 @@ textures/block/medium_dyedream_bud.png
 textures/block/small_dyedream_bud.png
 textures/block/molten_gold_block.png
 textures/block/molten_gold_ore.png
+textures/block/pink_mushroom.png
+textures/block/tall_pink_mushroom_bottom.png
+textures/block/tall_pink_mushroom_top.png
 textures/entities/terrasword_wave.png
 textures/gui/pasterdream_inventory.png
 textures/item/attack_enhance_stone.png
@@ -75,6 +78,7 @@ textures/item/molten_gold_shovel.png
 textures/item/molten_gold_sword.png
 textures/item/murakumo_kusanagi.png
 textures/item/potion_bottle_of_inferno.png
+textures/item/pink_mushroom.png
 textures/item/prophecy_card_balance.png
 textures/item/prophecy_card_chaos.png
 textures/item/prophecy_card_conflict.png
@@ -103,6 +107,7 @@ textures/item/qym_cloud_boots.png
 textures/item/qym_swaying_skirt.png
 textures/item/qym_wind_shirt.png
 textures/item/strawberry_heart.png
+textures/item/tall_pink_mushroom.png
 textures/item/terra_blade.png
 textures/item/tide_sword.png
 textures/item/white_sword.png
