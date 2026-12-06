@@ -460,9 +460,9 @@ public class ModItemModelsProvider extends ItemModelProvider {
         basicItem(ModItems.SHADOW_ALLOY_INGOT.get());
 
         withExistingParent(ModItems.PINK_MUSHROOM.getId().getPath(), mcLoc("item/generated"))
-                .texture("layer0", modLoc("block/pink_mushroom"));
+                .texture("layer0", modLoc("item/pink_mushroom"));
         withExistingParent(ModItems.TALL_PINK_MUSHROOM.getId().getPath(), mcLoc("item/generated"))
-                .texture("layer0", modLoc("block/pink_mushroom"));
+                .texture("layer0", modLoc("item/tall_pink_mushroom"));
 
         withExistingParent(ModItems.DYEDREAM_SAPLING.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/dyedream_sapling"));
