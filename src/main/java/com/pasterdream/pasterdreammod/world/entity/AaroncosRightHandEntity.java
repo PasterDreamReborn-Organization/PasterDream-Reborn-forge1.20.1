@@ -96,7 +96,6 @@ public class AaroncosRightHandEntity extends Monster implements GeoEntity, IShad
     private int tunetotemCd = 0;
     private boolean bloodLock = false;
     private final BossDamageLimiter damageLimiter;
-    private boolean sisterNearby = true;
     private int sisterScanTick = 0;
     private static final java.util.UUID SYNERGY_SPEED_ID = java.util.UUID.fromString("d9f4b3c2-5e6f-7081-9b0a-1d2e3f4a5b6c");
 
@@ -546,19 +545,23 @@ public class AaroncosRightHandEntity extends Monster implements GeoEntity, IShad
             return;
         }
         sisterScanTick = 20;
+        // 属性只在服务端修改，客户端由属性同步包获得结果
+        if (level().isClientSide())
+            return;
+        var attr = getAttribute(Attributes.ATTACK_SPEED);
+        if (attr == null)
+            return;
         boolean found = !level().getEntitiesOfClass(AaroncosLeftHandEntity.class,
                 this.getBoundingBox().inflate(SIBLING_PERCEPTION_DIST), e -> e.isAlive()).isEmpty();
-        if (found != sisterNearby) {
-            sisterNearby = found;
-            var attr = getAttribute(Attributes.ATTACK_SPEED);
-            if (attr != null) {
-                if (found) {
-                    attr.removeModifier(SYNERGY_SPEED_ID);
-                } else {
-                    attr.addPermanentModifier(new AttributeModifier(SYNERGY_SPEED_ID,
-                            "Sister synergy speed", 0.5, AttributeModifier.Operation.MULTIPLY_BASE));
-                }
+        // 跟丢姐妹时给自己挂攻速加成；固定 UUID 的 modifier 可能已由同步/存档恢复存在，必须先判重，
+        // 否则 addModifier 抛 IllegalArgumentException
+        if (!found) {
+            if (attr.getModifier(SYNERGY_SPEED_ID) == null) {
+                attr.addTransientModifier(new AttributeModifier(SYNERGY_SPEED_ID,
+                        "Sister synergy speed", 0.5, AttributeModifier.Operation.MULTIPLY_BASE));
             }
+        } else {
+            attr.removeModifier(SYNERGY_SPEED_ID);
         }
     }
 
