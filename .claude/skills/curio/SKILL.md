@@ -25,7 +25,7 @@ description: 新增/修改饰品（Curios）。覆盖 ICurioItem 实现、ModRar
 | 方式 | 适用场景 | 注意 |
 |------|---------|------|
 | `getAttributeModifiers()` | 静态属性加成 | 自动生成 tooltip，**不要**再手动加描述 |
-| `curioTick()` | 每 tick 持续效果 | 检查 `!level.isClientSide()` |
+| `curioTick()` | 每 tick 持续效果 | 检查 `!level.isClientSide()`；生命恢复等周期效果有最短生效时长，续期写法定式见 `程序规范文档` 易犯错误记录「生命恢复等周期效果…」 |
 | `onEquip()` / `onUnequip()` | 装备/卸下一次属性变更 | `AttributeInstance.addPermanentModifier/removeModifier` |
 | `makesPiglinsNeutral()` | 猪灵中立 | 仅覆写，无额外 tooltip |
 | `canEquip()` | 禁止重复装备同类饰品 | 直接 `return CurioEquipHelper.allowsSingleCopy(slotContext, stack);`（**不要**自己写 `findFirstCurio().isEmpty()`，见下方警告） |

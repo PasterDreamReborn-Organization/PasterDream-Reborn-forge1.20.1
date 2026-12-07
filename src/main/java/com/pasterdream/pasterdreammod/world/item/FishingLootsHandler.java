@@ -2,6 +2,7 @@ package com.pasterdream.pasterdreammod.world.item;
 
 import com.mojang.logging.LogUtils;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.worldgen.biome.ModBiomes;
 import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -49,9 +50,27 @@ public class FishingLootsHandler {
     private static final ResourceKey<Level> LAMP_SHADOW_WORLD =
             ResourceKey.create(Registries.DIMENSION,
                     ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "lamp_shadow_world"));
-    private static final ResourceKey<Biome> SHADOW_OCEAN =
-            ResourceKey.create(Registries.BIOME,
-                    ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_ocean"));
+    private static final ResourceKey<Biome> SHADOW_OCEAN = ModBiomes.SHADOW_OCEAN;
+
+    /**
+     * 主世界全部 9 个海洋变体群系 —— 深海秘宝表与钓鱼主池共用此列表。
+     * <p>
+     * 钓鱼主池里的秘宝引用必须只在秘宝表真正覆盖的群系中出现：否则引用会解析成空表，
+     * 表现为「有咬钩动画但钓不上任何东西」（空军）。
+     */
+    public static final List<ResourceKey<Biome>> OVERWORLD_OCEAN_BIOMES = List.of(
+            vanillaOcean("ocean"), vanillaOcean("deep_ocean"), vanillaOcean("warm_ocean"),
+            vanillaOcean("lukewarm_ocean"), vanillaOcean("cold_ocean"),
+            vanillaOcean("deep_lukewarm_ocean"), vanillaOcean("deep_cold_ocean"),
+            vanillaOcean("frozen_ocean"), vanillaOcean("deep_frozen_ocean"));
+
+    /** 染梦维度全部 3 个海洋群系 —— 深海秘宝表与钓鱼主池共用此列表。 */
+    public static final List<ResourceKey<Biome>> DYEDREAM_OCEAN_BIOMES = List.of(
+            ModBiomes.DYEDREAM_FROZEN_OCEAN, ModBiomes.DYEDREAM_COLD_OCEAN, ModBiomes.DYEDREAM_OCEAN);
+
+    private static ResourceKey<Biome> vanillaOcean(String name) {
+        return ResourceKey.create(Registries.BIOME, ResourceLocation.withDefaultNamespace(name));
+    }
 
     @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent event) {
@@ -64,18 +83,20 @@ public class FishingLootsHandler {
         if (originalEntries.length == 0) return;
 
         event.setTable(LootTable.lootTable()
-                // 主世界池 — 保留原版/其他模组注入的条目，追加深海秘宝
+                // 主世界池 — 保留原版/其他模组注入的条目；仅海洋群系追加深海秘宝
                 .withPool(createPoolWithExtraEntry(originalEntries,
                         LocationCheck.checkLocation(
                                 LocationPredicate.Builder.location().setDimension(Level.OVERWORLD)),
                         LootTableReference.lootTableReference(DEEP_SEA_TREASURE)
-                                .setWeight(10).setQuality(2)))
-                // 染梦维度池 — 保留原版条目，追加染梦深海秘宝
+                                .setWeight(10).setQuality(2)
+                                .when(oceanBiomeCheck(OVERWORLD_OCEAN_BIOMES))))
+                // 染梦维度池 — 保留原版条目；仅染梦海洋群系追加染梦深海秘宝
                 .withPool(createPoolWithExtraEntry(originalEntries,
                         LocationCheck.checkLocation(
                                 LocationPredicate.Builder.location().setDimension(DYEDREAM_WORLD)),
                         LootTableReference.lootTableReference(DYEDREAM_DEEP_SEA_TREASURE)
-                                .setWeight(10).setQuality(2)))
+                                .setWeight(10).setQuality(2)
+                                .when(oceanBiomeCheck(DYEDREAM_OCEAN_BIOMES))))
                 // 浸影维度·垃圾池 — 灯影维度所有群系
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
@@ -107,6 +128,19 @@ public class FishingLootsHandler {
                         null))
                 .build());
         LOGGER.info("[FishingLoots] Replaced fishing loot table with dimension-aware pools");
+    }
+
+    /**
+     * 构造「位于列表内任一海洋群系」的条件。
+     * <p>
+     * 1.20.1 的 {@link LocationPredicate} 一次只能匹配单个群系，因此用 AnyOf 组合。
+     * 条件挂在条目上而非池上：不满足时该条目不参与权重抽取（而不是抽中后产出空）。
+     */
+    private static LootItemCondition.Builder oceanBiomeCheck(List<ResourceKey<Biome>> biomes) {
+        return AnyOfCondition.anyOf(biomes.stream()
+                .map(biome -> LocationCheck.checkLocation(
+                        LocationPredicate.Builder.location().setBiome(biome)))
+                .toArray(LootItemCondition.Builder[]::new));
     }
 
     /**

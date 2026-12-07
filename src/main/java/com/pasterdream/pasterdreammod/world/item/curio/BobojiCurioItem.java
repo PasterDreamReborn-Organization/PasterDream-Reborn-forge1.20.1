@@ -4,6 +4,7 @@ import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
 import com.pasterdream.pasterdreammod.world.item.ModRarities;
+import com.pasterdream.pasterdreammod.world.skill.BlinkSkill;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -84,12 +85,14 @@ public class BobojiCurioItem extends Item implements ICurioItem {
         var entity = slotContext.entity();
         var evasion = entity.getEffect(ModEffects.EVASION.get());
 
-        // Detect fresh blink: only match BlinkSkill's original 6-tick evasion
-        if (evasion != null && evasion.getDuration() == 6) {
-            long now = entity.level().getGameTime();
-            long lastBlink = stack.getOrCreateTag().getLong(TAG_LAST_BLINK);
-            if (now - lastBlink > 10) {
-                stack.getOrCreateTag().putLong(TAG_LAST_BLINK, now);
+        // Detect a fresh blink: BlinkSkill records the cast time, so the evasion's exact
+        // duration does not matter (the cross necklace may have extended it already).
+        if (evasion != null && level instanceof ServerLevel sl) {
+            long now = sl.getGameTime();
+            long blinkAt = BlinkSkill.getLastBlinkGameTime(entity);
+            if (blinkAt > 0 && now - blinkAt <= 2
+                    && blinkAt > stack.getOrCreateTag().getLong(TAG_LAST_BLINK)) {
+                stack.getOrCreateTag().putLong(TAG_LAST_BLINK, blinkAt);
                 onBlink(level, entity);
             }
         }
