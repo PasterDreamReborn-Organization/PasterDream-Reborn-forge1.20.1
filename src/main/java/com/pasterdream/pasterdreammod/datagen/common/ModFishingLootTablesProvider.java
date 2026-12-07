@@ -2,6 +2,8 @@ package com.pasterdream.pasterdreammod.datagen.common;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModItems;
+import com.pasterdream.pasterdreammod.world.item.FishingLootsHandler;
+import com.pasterdream.pasterdreammod.worldgen.biome.ModBiomes;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.LocationPredicate;
 import net.minecraft.core.registries.Registries;
@@ -51,11 +53,9 @@ public class ModFishingLootTablesProvider implements LootTableSubProvider {
     @Override
     public void generate(BiConsumer<ResourceLocation, LootTable.Builder> consumer) {
         // 深海秘宝 —— 主世界全部 9 个 ocean 变体群系
+        // 群系列表与钓鱼主池注入共用 FishingLootsHandler 中的常量，避免两处列表漂移
         LootTable.Builder deepSea = LootTable.lootTable();
-        for (String biome : new String[]{"ocean", "deep_ocean", "warm_ocean", "lukewarm_ocean", "cold_ocean",
-                "deep_lukewarm_ocean", "deep_cold_ocean", "frozen_ocean", "deep_frozen_ocean"}) {
-            ResourceKey<Biome> biomeKey = ResourceKey.create(Registries.BIOME,
-                    ResourceLocation.fromNamespaceAndPath("minecraft", biome));
+        for (ResourceKey<Biome> biomeKey : FishingLootsHandler.OVERWORLD_OCEAN_BIOMES) {
             deepSea.withPool(basePool(ModItems.DEEP_SEA_TREASURE.get(), Level.OVERWORLD, biomeKey));
             deepSea.withPool(starRodPool(ModItems.DEEP_SEA_TREASURE.get(), Level.OVERWORLD, biomeKey));
         }
@@ -64,11 +64,9 @@ public class ModFishingLootTablesProvider implements LootTableSubProvider {
                 deepSea
         );
 
-        // 染梦深海秘宝 —— 染梦维度 2 个海洋群系
+        // 染梦深海秘宝 —— 染梦维度全部 3 个海洋群系
         LootTable.Builder dyedreamDeepSea = LootTable.lootTable();
-        for (String biome : new String[]{"dyedream_frozen_ocean", "dyedream_ocean"}) {
-            ResourceKey<Biome> biomeKey = ResourceKey.create(Registries.BIOME,
-                    ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, biome));
+        for (ResourceKey<Biome> biomeKey : FishingLootsHandler.DYEDREAM_OCEAN_BIOMES) {
             dyedreamDeepSea.withPool(basePool(ModItems.DYEDREAM_DEEP_SEA_TREASURE.get(), DYEDREAM_WORLD, biomeKey));
             dyedreamDeepSea.withPool(starRodPool(ModItems.DYEDREAM_DEEP_SEA_TREASURE.get(), DYEDREAM_WORLD, biomeKey));
         }
@@ -82,8 +80,7 @@ public class ModFishingLootTablesProvider implements LootTableSubProvider {
                 ResourceKey.create(Registries.DIMENSION,
                         ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "lamp_shadow_world"));
         LootTable.Builder shadowDeepSea = LootTable.lootTable();
-        ResourceKey<Biome> shadowOceanKey = ResourceKey.create(Registries.BIOME,
-                ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_ocean"));
+        ResourceKey<Biome> shadowOceanKey = ModBiomes.SHADOW_OCEAN;
         shadowDeepSea.withPool(basePool(ModItems.SHADOW_DEEP_SEA_TREASURE.get(), SHADOW_WORLD, shadowOceanKey));
         shadowDeepSea.withPool(starRodPool(ModItems.SHADOW_DEEP_SEA_TREASURE.get(), SHADOW_WORLD, shadowOceanKey));
         consumer.accept(
