@@ -46,12 +46,24 @@ public class HealthNecklaceItem extends Item implements ICurioItem {
         }
     }
 
+    /** 生命恢复 I 每 50 tick 结算一次，时长必须覆盖至少一个节拍；给 100 tick（5 秒）留足余量。 */
+    private static final int REGEN_DURATION = 100;
+    /** 剩余时长降到 1 tick 时续期，避免每 tick 续期把剩余时长锁死在节拍整数倍上。 */
+    private static final int REGEN_REFRESH_THRESHOLD = 1;
+
     @Override
     public void curioTick(SlotContext slotContext, ItemStack stack) {
         LivingEntity entity = slotContext.entity();
         if (entity == null || entity.level().isClientSide()) return;
 
-        entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 2, 0, false, false));
+        MobEffectInstance regen = entity.getEffect(MobEffects.REGENERATION);
+        boolean needsRefresh = regen == null
+                || (regen.getAmplifier() == 0
+                    && !regen.isInfiniteDuration()
+                    && regen.getDuration() <= REGEN_REFRESH_THRESHOLD);
+        if (needsRefresh) {
+            entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, REGEN_DURATION, 0, false, false));
+        }
     }
 
     @Override
