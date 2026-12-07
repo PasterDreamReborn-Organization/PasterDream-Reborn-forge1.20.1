@@ -3109,6 +3109,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("painting.pasterdream.pasterdream_dyedream_station.author", "煮饭婆");
         add("painting.pasterdream.pasterdream_pink_yellow_house.title", "Pink and Yellow House");
         add("painting.pasterdream.pasterdream_pink_yellow_house.author", "煮饭婆");
+        add("painting.pasterdream.sleeping_fox_in_the_dyedream_world.title", "Sleeping Fox in the Dyedream World");
+        add("painting.pasterdream.sleeping_fox_in_the_dyedream_world.author", "Garam");
 
         // Spell Factory (Dream Cauldron) potion module
         add("pasterdream.cauldron.brew", "§dBrewed %s ml potion");

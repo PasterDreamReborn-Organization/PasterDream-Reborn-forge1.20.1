@@ -28,6 +28,8 @@ public class ModPaintings {
             PAINTINGS.register("pasterdream_dyedream_station", () -> new PaintingVariant(32, 32));
     public static final RegistryObject<PaintingVariant> PASTERDREAM_PINK_YELLOW_HOUSE =
             PAINTINGS.register("pasterdream_pink_yellow_house", () -> new PaintingVariant(32, 16));
+    public static final RegistryObject<PaintingVariant> SLEEPING_FOX_IN_THE_DYEDREAM_WORLD =
+            PAINTINGS.register("sleeping_fox_in_the_dyedream_world", () -> new PaintingVariant(32, 16));
 
     public static void register(IEventBus eventBus) {
         PAINTINGS.register(eventBus);
