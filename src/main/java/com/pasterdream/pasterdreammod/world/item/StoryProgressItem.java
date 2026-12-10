@@ -45,9 +45,10 @@ public class StoryProgressItem extends Item {
                     id("story/shadow_dungeon"),
                     id("story/deception"),
                     id("story/bargain"),
-                    id("story/shattered")
+                    id("story/shattered"),
+                    id("story/mage_record_3")
             },
-            new String[]{"沉淀阴影", "灯影游记 其一", "暗影地牢", "欺诈", "交易", "破碎"},
+            new String[]{"沉淀阴影", "灯影游记 其一", "暗影地牢", "欺诈", "交易", "破碎", "魔法使的记录 其三"},
             "message.pasterdream.story_guide.not_entered_lamp_shadow",
             "message.pasterdream.story_guide.all_done");
 
