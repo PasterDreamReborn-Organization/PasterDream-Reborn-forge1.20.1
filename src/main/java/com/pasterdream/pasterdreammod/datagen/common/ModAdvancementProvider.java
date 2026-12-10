@@ -690,6 +690,13 @@ public class ModAdvancementProvider extends ForgeAdvancementProvider {
                     .save(saver, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID,
                             "story/shattered"), existingFileHelper);
 
+            Advancement mageRecord3 = Advancement.Builder.advancement()
+                    .parent(shattered)
+                    .addCriterion("read_mage_record_3_note",
+                            ReadDreamNoteTrigger.TriggerInstance.forContent("魔法使的记录 其三"))
+                    .save(saver, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID,
+                            "story/mage_record_3"), existingFileHelper);
+
             // ========== 染梦世界剧情线（纯逻辑进度，不在进度界面显示）==========
             Advancement researchOnSweetDreamWorld = Advancement.Builder.advancement()
                     .parent(dyedreamWorld)
