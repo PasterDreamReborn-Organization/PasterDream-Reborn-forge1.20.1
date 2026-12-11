@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:oats"
+  },
+  "categories":
+  [
+    "dirt"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:oats"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:oats"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

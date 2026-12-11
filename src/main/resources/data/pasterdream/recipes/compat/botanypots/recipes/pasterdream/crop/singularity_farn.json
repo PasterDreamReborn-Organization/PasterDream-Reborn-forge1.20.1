@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:singularity_farn"
+  },
+  "categories":
+  [
+    "dyedream_dirt"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:singularity_farn"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:singularity_farn"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

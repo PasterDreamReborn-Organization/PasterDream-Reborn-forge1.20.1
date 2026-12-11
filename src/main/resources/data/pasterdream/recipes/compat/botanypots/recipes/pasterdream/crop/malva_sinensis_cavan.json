@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:malva_sinensis_cavan"
+  },
+  "categories":
+  [
+    "dirt"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:malva_sinensis_cavan"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:malva_sinensis_cavan"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

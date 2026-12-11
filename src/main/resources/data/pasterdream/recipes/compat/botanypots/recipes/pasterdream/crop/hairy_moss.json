@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:hairy_moss"
+  },
+  "categories":
+  [
+    "cyan_stone"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:hairy_moss"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:hairy_moss"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}
