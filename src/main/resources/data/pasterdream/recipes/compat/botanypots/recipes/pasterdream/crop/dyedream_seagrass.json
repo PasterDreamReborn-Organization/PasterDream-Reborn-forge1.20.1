@@ -3,7 +3,7 @@
   "type":"botanypots:crop",
   "seed":
   {
-    "item":"pasterdream:dyedream_sea_grass"
+    "item":"pasterdream:dyedream_seagrass"
   },
   "categories":
   [
@@ -12,7 +12,7 @@
   "growthTicks":1200,
   "display":
   {
-    "block":"pasterdream:dyedream_sea_grass"
+    "block":"pasterdream:dyedream_seagrass"
   },
   "drops":
   [
@@ -20,7 +20,7 @@
       "chance":1.00,
       "output":
       {
-        "item":"pasterdream:dyedream_sea_grass"
+        "item":"pasterdream:dyedream_seagrass"
       },
       "minRolls":1,
       "maxRolls":2

@@ -3,7 +3,7 @@
   "type":"botanypots:crop",
   "seed":
   {
-    "item":"pasterdream:singularity_farn"
+    "item":"pasterdream:singularity_fern"
   },
   "categories":
   [
@@ -12,7 +12,7 @@
   "growthTicks":1200,
   "display":
   {
-    "block":"pasterdream:singularity_farn"
+    "block":"pasterdream:singularity_fern"
   },
   "drops":
   [
@@ -20,7 +20,7 @@
       "chance":1.00,
       "output":
       {
-        "item":"pasterdream:singularity_farn"
+        "item":"pasterdream:singularity_fern"
       },
       "minRolls":1,
       "maxRolls":2
