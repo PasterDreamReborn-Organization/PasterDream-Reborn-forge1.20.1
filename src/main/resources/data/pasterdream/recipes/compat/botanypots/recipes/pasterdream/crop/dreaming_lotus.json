@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:dreaming_lotus"
+  },
+  "categories":
+  [
+    "dyedream_dirt"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:dreaming_lotus"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:dreaming_lotus"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

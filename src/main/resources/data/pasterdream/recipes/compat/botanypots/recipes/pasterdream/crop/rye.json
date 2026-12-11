@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:rye"
+  },
+  "categories":
+  [
+    "dirt"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:rye"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:rye"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

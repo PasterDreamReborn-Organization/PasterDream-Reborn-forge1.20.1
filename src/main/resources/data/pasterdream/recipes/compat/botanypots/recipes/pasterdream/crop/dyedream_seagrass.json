@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:dyedream_seagrass"
+  },
+  "categories":
+  [
+    "water"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:dyedream_seagrass"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:dyedream_seagrass"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

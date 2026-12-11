@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:crimson_thorns"
+  },
+  "categories":
+  [
+    "crimson_nylium"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:crimson_thorns"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:crimson_thorns"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}
