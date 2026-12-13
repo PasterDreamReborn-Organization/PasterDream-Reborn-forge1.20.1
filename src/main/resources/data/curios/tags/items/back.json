@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft:air",
     "pasterdream:angel_wing",
     "pasterdream:forsakens_wing",
     "pasterdream:machine_light_wing",
