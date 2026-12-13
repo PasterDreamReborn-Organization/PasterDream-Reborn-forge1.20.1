@@ -89,7 +89,7 @@ description: 客户端渲染（RenderType、HUD、粒子、音效、GeckoLib 动
 | 动画文件 | `assets/pasterdream/animations/` |
 | 模型 | `client/model/` |
 | 渲染器 | `client/renderer/` |
-| 泰拉剑气双面加亮纹理渲染 | `client/renderer/TerraswordWaveRenderer.java` + `helper/renderhelper/CustomRenderTypes.java` + `textures/entities/terrasword_wave.png` |
+| 泰拉剑气刀光与光影兼容 | `client/renderer/TerraswordWaveRenderer.java` + `helper/renderhelper/CustomRenderTypes.java`（见程序规范「光影下的半透明发光实体渲染」） |
 | GUI 渲染辅助 | `helper/renderhelper/` |
 | GUI 组件 | `component/` |
 | 美术资产清单 | `src/main/resources/ASSETS_MANIFEST.md` |
