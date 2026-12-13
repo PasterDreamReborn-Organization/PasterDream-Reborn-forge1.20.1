@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft:air",
     "pasterdream:embryo_charm",
     "pasterdream:gold_charm",
     "pasterdream:endeye_charm",
