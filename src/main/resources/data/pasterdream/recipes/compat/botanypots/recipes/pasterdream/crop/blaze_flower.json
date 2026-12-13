@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:blaze_flower"
+  },
+  "categories":
+  [
+    "crimson_nylium"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:blaze_flower"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:blaze_flower"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:tall_stem_grass"
+  },
+  "categories":
+  [
+    "dyedream_dirt"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:tall_stem_grass"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:tall_stem_grass"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

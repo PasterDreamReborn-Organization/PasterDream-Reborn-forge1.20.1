@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:wind_cleaving_grass"
+  },
+  "categories":
+  [
+    "cyan_stone"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:wind_cleaving_grass"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:wind_cleaving_grass"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

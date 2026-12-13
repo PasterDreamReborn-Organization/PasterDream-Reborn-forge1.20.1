@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:fourleaf_clover"
+  },
+  "categories":
+  [
+    "dirt"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:fourleaf_clover"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:fourleaf_clover"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

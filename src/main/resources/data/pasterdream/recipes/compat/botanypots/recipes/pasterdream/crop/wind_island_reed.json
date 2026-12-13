@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:wind_island_reed"
+  },
+  "categories":
+  [
+    "cyan_stone"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:wind_island_reed"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:wind_island_reed"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}

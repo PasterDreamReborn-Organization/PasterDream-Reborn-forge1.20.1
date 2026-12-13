@@ -1,0 +1,29 @@
+{
+  "conditions":[{"type":"forge:mod_loaded","modid":"botanypots"}],
+  "type":"botanypots:crop",
+  "seed":
+  {
+    "item":"pasterdream:dyedream_vine"
+  },
+  "categories":
+  [
+    "dyedream_dirt"
+  ],
+  "growthTicks":1200,
+  "display":
+  {
+    "block":"pasterdream:dyedream_vine"
+  },
+  "drops":
+  [
+    {
+      "chance":1.00,
+      "output":
+      {
+        "item":"pasterdream:dyedream_vine"
+      },
+      "minRolls":1,
+      "maxRolls":2
+    }
+  ]
+}
