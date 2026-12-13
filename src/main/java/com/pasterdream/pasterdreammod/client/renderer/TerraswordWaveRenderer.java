@@ -3,17 +3,22 @@ package com.pasterdream.pasterdreammod.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.compat.shaders.ShaderCompat;
 import com.pasterdream.pasterdreammod.helper.renderhelper.CustomRenderTypes;
 import com.pasterdream.pasterdreammod.world.entity.TerraswordWaveEntity;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+
+import javax.annotation.Nullable;
 
 /**
  * 泰拉剑气刀光：将绘制好的透明月牙纹理放在飞行方向与高度轴构成的平面内。
@@ -24,6 +29,7 @@ public class TerraswordWaveRenderer extends EntityRenderer<TerraswordWaveEntity>
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
             PasterDreamMod.MOD_ID, "textures/entities/terrasword_wave.png");
     private static final RenderType WAVE_RENDER_TYPE = CustomRenderTypes.swordWave(TEXTURE);
+    private static final RenderType SHADER_WAVE_RENDER_TYPE = RenderType.entityTranslucentEmissive(TEXTURE, false);
     private static final double HALF_HEIGHT = 2.5;
     private static final double BACK_EDGE = -0.5;
     private static final double FRONT_EDGE = 1.5;
@@ -51,14 +57,17 @@ public class TerraswordWaveRenderer extends EntityRenderer<TerraswordWaveEntity>
             return;
         }
 
-        Matrix4f matrix = poseStack.last().pose();
-        VertexConsumer vc = buffer.getBuffer(WAVE_RENDER_TYPE);
+        PoseStack.Pose pose = poseStack.last();
+        boolean shaderPackInUse = ShaderCompat.isShaderPackInUse();
+        VertexConsumer vc = buffer.getBuffer(shaderPackInUse ? SHADER_WAVE_RENDER_TYPE : WAVE_RENDER_TYPE);
         Vec3 topBack = heightAxis.scale(HALF_HEIGHT).add(moveDir.scale(BACK_EDGE));
         Vec3 bottomBack = heightAxis.scale(-HALF_HEIGHT).add(moveDir.scale(BACK_EDGE));
         Vec3 bottomFront = heightAxis.scale(-HALF_HEIGHT).add(moveDir.scale(FRONT_EDGE));
         Vec3 topFront = heightAxis.scale(HALF_HEIGHT).add(moveDir.scale(FRONT_EDGE));
-        renderQuad(vc, matrix, topBack, bottomBack, bottomFront, topFront, lifeFade);
-        renderQuad(vc, matrix, topBack, bottomBack, bottomFront, topFront, lifeFade * EXTRA_GLOW_ALPHA);
+        renderQuad(vc, pose, topBack, bottomBack, bottomFront, topFront, lifeFade, shaderPackInUse ? side : null);
+        if (!shaderPackInUse) {
+            renderQuad(vc, pose, topBack, bottomBack, bottomFront, topFront, lifeFade * EXTRA_GLOW_ALPHA, null);
+        }
 
         // F3+B 开启时，绘制实际的定向碰撞盒(OBB)与飞行方向轴，便于核对命中范围
         if (Minecraft.getInstance().getEntityRenderDispatcher().shouldRenderHitBoxes()) {
@@ -108,19 +117,25 @@ public class TerraswordWaveRenderer extends EntityRenderer<TerraswordWaveEntity>
                 .endVertex();
     }
 
-    private static void renderQuad(VertexConsumer vc, Matrix4f matrix, Vec3 topBack, Vec3 bottomBack,
-                                   Vec3 bottomFront, Vec3 topFront, float alpha) {
-        vertex(vc, matrix, topBack, 0.0f, 0.0f, alpha);
-        vertex(vc, matrix, bottomBack, 0.0f, 1.0f, alpha);
-        vertex(vc, matrix, bottomFront, 1.0f, 1.0f, alpha);
-        vertex(vc, matrix, topFront, 1.0f, 0.0f, alpha);
+    private static void renderQuad(VertexConsumer vc, PoseStack.Pose pose, Vec3 topBack, Vec3 bottomBack,
+                                   Vec3 bottomFront, Vec3 topFront, float alpha, @Nullable Vec3 normal) {
+        vertex(vc, pose, topBack, 0.0f, 0.0f, alpha, normal);
+        vertex(vc, pose, bottomBack, 0.0f, 1.0f, alpha, normal);
+        vertex(vc, pose, bottomFront, 1.0f, 1.0f, alpha, normal);
+        vertex(vc, pose, topFront, 1.0f, 0.0f, alpha, normal);
     }
 
-    private static void vertex(VertexConsumer vc, Matrix4f matrix, Vec3 pos, float u, float v, float alpha) {
-        vc.vertex(matrix, (float) pos.x, (float) pos.y, (float) pos.z)
+    private static void vertex(VertexConsumer vc, PoseStack.Pose pose, Vec3 pos, float u, float v,
+                               float alpha, @Nullable Vec3 normal) {
+        vc.vertex(pose.pose(), (float) pos.x, (float) pos.y, (float) pos.z)
                 .color(1.0f, 1.0f, 1.0f, alpha)
-                .uv(u, v)
-                .endVertex();
+                .uv(u, v);
+        if (normal != null) {
+            vc.overlayCoords(OverlayTexture.NO_OVERLAY)
+                    .uv2(LightTexture.FULL_BRIGHT)
+                    .normal(pose.normal(), (float) normal.x, (float) normal.y, (float) normal.z);
+        }
+        vc.endVertex();
     }
 
     /** 刀光生命周期透明度：生成淡入、结束前淡出。 */
