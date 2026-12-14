@@ -3249,5 +3249,102 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("travelerstitles.pasterdream.wind_journey_world.color", "7ce8ab");
         add("travelerstitles.pasterdream.aaroncos_arena_world", "亚伦柯斯竞技场");
         add("travelerstitles.pasterdream.aaroncos_arena_world.color", "900a0a");
+
+        // 加载界面提示
+        add("tip.pasterdream.title", "PasterDream Tip:");
+        add("tip.pasterdream.blink_key", "默认按[C]键使用瞬身术！");
+        add("tip.pasterdream.blink_dodge", "瞬身术有一段极短的回避无敌帧，利用好它！");
+        add("tip.pasterdream.hud_positions", "融梦能量条和精神值条的位置可以在配置文件调整！");
+        add("tip.pasterdream.beetle_backflip", "厚翅甲虫会后空翻，前提是你得给它取个特别的名字！");
+        add("tip.pasterdream.luck", "幸运值是真实有用的！");
+        add("tip.pasterdream.fisherman_huts", "海岸会刷新一些渔民小屋");
+        add("tip.pasterdream.ocean_fishing", "在特定的群系和环境下，可以在海洋里钓出来一些深海的宝藏！");
+        add("tip.pasterdream.ruin_chests", "遗迹可不会把箱子摆到特别明显的位置……你应该仔细寻找！");
+        add("tip.pasterdream.mcmod_wiki", "有什么不懂的就去查MC百科吧！");
+        add("tip.pasterdream.keep_updating", "我会一直更新这个模组！直到……");
+        add("tip.pasterdream.bug_reports", "反馈模组bug请给开发者看崩溃/游戏日志！");
+        add("tip.pasterdream.cheer_up", "拜托朋友，开心起来  你真的很棒！");
+        add("tip.pasterdream.cherish_loved_ones", "珍惜那些爱你的人！");
+        add("tip.pasterdream.try_manametal", "去试试魔法金属吧！");
+        add("tip.pasterdream.try_aurorian", "去试试极光幽境吧！");
+        add("tip.pasterdream.baa_wolf_tail", "咩咩狼的尾巴有多长？");
+        add("tip.pasterdream.join_development", "想来一起开发帕斯特之梦吗？");
+        add("tip.pasterdream.build_a_ruin", "想不想在帕斯特里留下自己的遗迹建筑呢？来试试看吧！");
+        add("tip.pasterdream.qinyumeng_daughter", "琴雨梦是我的赛博亲女儿！");
+        add("tip.pasterdream.qinyumeng_cute", "琴雨梦敲可爱！");
+        add("tip.pasterdream.youyouzi_cute", "幼幼紫也敲可爱！");
+        add("tip.pasterdream.birthday", "生日是2002/11/28！");
+
+        // Reborn
+        // 梦境探索
+        add("tip.pasterdream.dyedream_safety", "染梦世界是没有危险的……除非你非得去作死。");
+        add("tip.pasterdream.entering_dreams", "不同的梦境有不同进入的方法，前辈的笔记会帮到你！");
+        add("tip.pasterdream.dream_traits", "了解不同梦境独特的特性对你探索是有所帮助的。");
+        add("tip.pasterdream.seniors_dream", "旧梦归引会给你很大的帮助！");
+
+        // 精神值与理智
+        add("tip.pasterdream.darkness_sanity", "不要在黑暗的地方待得太久，过于黑暗的环境会导致掉san！");
+        add("tip.pasterdream.campfire_sanity", "你知道站在营火边可以让你恢复san吗？");
+        add("tip.pasterdream.food_sanity", "部分食物会给予恢复san的增益。");
+        add("tip.pasterdream.face_the_dark", "当你决心面对那深邃的黑暗，请一定要记得保持自己的理智，祝你好运……");
+
+        // 战斗、装备与瞬身术
+        add("tip.pasterdream.sheathed_sword", "你知道你其实是可以不拔剑的吗？");
+        add("tip.pasterdream.weapon_skills", "有的武器有它独特的战技！");
+        add("tip.pasterdream.armor_sets", "有的盔甲是有它独特的套装效果的。");
+        add("tip.pasterdream.blink_reach", "瞬身术会帮助你到达一些原本到达不了的地方");
+        add("tip.pasterdream.blink_directions", "不同情况下，瞬身术有不同的效果，正常是向前冲刺，潜行向后撤步，游泳状态则是向指针冲刺。");
+
+        // 道具与资源
+        add("tip.pasterdream.pliers_saplings", "想要更多树苗却无从获取更多？园艺钳可以帮到你！");
+        add("tip.pasterdream.pliers_crops", "园艺钳可以修剪一部分作物来获得一些材料。");
+        add("tip.pasterdream.too_much_galaxy_jelly", "请不要吃过多星河果冻，除非你想被摔成粉末。");
+        add("tip.pasterdream.crystal_chest_energy", "啊……你个只会吃白融梦能量的融梦水晶箱！");
+
+        // 角色与生物彩蛋
+        add("tip.pasterdream.qinyumeng_doll", "请对琴雨梦玩偶好一点。");
+        add("tip.pasterdream.sherry_post", "北旭今天发橘雪莉了吗？");
+        add("tip.pasterdream.bat_command", "/kill @e[type=minecraft:bat]");
+        add("tip.pasterdream.white_fox_pesticide", "白狐牌杀虫剂，专业消杀小精灵，海鸥和各种出生1000年！");
+        add("tip.pasterdream.pink_slime", "你看这个粉红史莱姆……欸你有看见它吗？我看不见。");
+        add("tip.pasterdream.pink_sheep", "方块人可以梦到粉红羊吗？");
+
+        // 梦境短句
+        add("tip.pasterdream.fall_into_dreams", "人类坠入梦境。");
+        add("tip.pasterdream.reversed_name", "梦之特斯帕");
+        add("tip.pasterdream.shock_to_the_heart", "Give me this shock to the heart.");
+        add("tip.pasterdream.believe_in_my_dream", "I believe in my dream!");
+        add("tip.pasterdream.approaching_dream", "I am the dream that is approaching!");
+        add("tip.pasterdream.guiding_star", "My guiding star.");
+
+        // 项目与社区
+        add("tip.pasterdream.repository_birthday", "你知道吗？帕斯特重生于2026/6/13正式建立仓库。");
+        add("tip.pasterdream.artists_wanted", "AAA急需美工");
+        add("tip.pasterdream.aurorian_2", "极光幽境2：孩子们问了吗？");
+        add("tip.pasterdream.white_fox_code", "本模组部分代码是某个白狐狸拿扬声器吼出来的。");
+        add("tip.pasterdream.legacy_code", "本重制版已击毙盲肠人逆天代码。");
+
+        // 代码与界面梗
+        add("tip.pasterdream.pink_chicken_overflow", "你看这个粉红鸡，它已经吃了2147483647个染梦果了……欸怎么变成-1个了？");
+        add("tip.pasterdream.floating_grass", "本模组不包含任何bug，例如浮空草一类的均为游戏特性（）");
+        add("tip.pasterdream.flower_and_grass_ids", "不……不要flower_x，grass_x也不行……");
+        add("tip.pasterdream.null_tip", "java.lang.NullPointerException:Tooltip for the mod is Null");
+        add("tip.pasterdream.repeated_title", "PasterDream Tip: PasterDream Tip: PasterDream Tip: PasterDream Tip:");
+        add("tip.pasterdream.click_to_enter_text", "点击输入文本");
+
+        // 人生哲理
+        add("tip.pasterdream.place_to_return", "有的事物依然不变，也有的却已经改变。即便如此——也有想要回到的地方。");
+        add("tip.pasterdream.keep_hope", "如果有人说抱有希望是错误的，那么就会有人无数次地反驳：不是这样的。");
+        add("tip.pasterdream.trust_yourself", "你们的故事绝不会以绝望作结，所以直到最后一刻也请相信自己。");
+        add("tip.pasterdream.world_changes_color", "把平静无趣的生活归咎于他人，其实并不是这样，只要有那份心意，世界的色彩将瞬间变换！");
+        add("tip.pasterdream.rain_of_petals", "花瓣之雨后，虹桥架于空。");
+        add("tip.pasterdream.teary_sky", "难过的时候，去哪里天空都挂着泪水。后来发现，因为这样，所以天空格外明亮。明亮到可以看见自己。");
+        add("tip.pasterdream.overcoming_obstacles", "人最能感到幸福的，是将要跨越障碍的那个瞬间。");
+        add("tip.pasterdream.camera_story", "相机喜欢镜头里的故事，而我喜欢镜头里的你。");
+        add("tip.pasterdream.your_own_light", "不要在意他人对你说什么，你独一无二，你是你自己的光。");
+        add("tip.pasterdream.love", "比希望更炽热，比绝望更深沉的，是爱啊。");
+        add("tip.pasterdream.one_of_a_kind_life", "就算有来世转生，属于你的人生依旧是独一无二的。");
+        add("tip.pasterdream.happiness_will_come", "在这世上虽然有着各种各样的不幸，但一定会有迎来幸福的时刻。");
+        add("tip.pasterdream.glad_you_are_here", "你能来到这个世界，真是太好了。");
     }
 }

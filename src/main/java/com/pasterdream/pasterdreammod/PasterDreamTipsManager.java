@@ -8,7 +8,7 @@ import java.util.Random;
 /**
  * 加载界面 TIPS 数据管理器（双端通用）。
  * <p>
- * 默认包含原模组的 22 条中文 TIPS，可通过 {@link #addTip(String)} 等方法在运行时修改。
+ * 默认 TIPS 存储翻译键。自定义 TIPS 可通过 {@link #addTip(String)} 添加翻译键或纯文本。
  * KubeJS 兼容层通过 {@code PasterDreamTips} 绑定暴露此 API。
  */
 public class PasterDreamTipsManager {
@@ -16,69 +16,100 @@ public class PasterDreamTipsManager {
     public static final PasterDreamTipsManager INSTANCE = new PasterDreamTipsManager();
 
     private static final List<String> DEFAULT_TIPS = List.of(
-            "默认按[C]键使用瞬身术！",
-            "瞬身术有一段极短的回避无敌帧，利用好它！",
-            "融梦能量条和精神值条的位置可以在配置文件调整！",
-            "厚翅甲虫会后空翻，前提是你得给它取个特别的名字！",
-            "幸运值是真实有用的！",
-            "海岸会刷新一些渔民小屋",
-            "在特定的群系和环境下，可以在海洋里钓出来一些深海的宝藏！",
-            "遗迹可不会把箱子摆到特别明显的位置...你应该仔细寻找！",
-            "有什么不懂的就去查MC百科吧！",
-            "我会一直更新这个模组！直到...",
-            "反馈模组bug请给开发者看崩溃/游戏日志！",
-            "拜托朋友，开心起来  你真的很棒！",
-            "珍惜那些爱你的人！",
-            "去试试魔法金属吧！",
-            "去试试极光幽境吧！",
-            "咩咩狼的尾巴有多长？",
-            "想来一起开发帕斯特之梦吗？",
-            "想不想在帕斯特里留下自己的遗迹建筑呢？来试试看吧！",
-            "琴雨梦是我的赛博亲女儿！",
-            "琴雨梦敲可爱！",
-            "幼幼紫也敲可爱！",
-            "生日是2002/11/28！",
-            // RE
-            "本模组不包含任何bug，例如浮空草一类的均为游戏特性（）",
-            "染梦世界是没有危险的…除非你非得去作死。",
-            "极光幽境2：孩子们问了吗？",
-            "本模组部分代码是某个白狐狸拿扬声器吼出来的。",
-            "请对琴雨梦玩偶好一点。",
-            "AAA急需美工",
-            "Give me this shock to the heart. ",
-            "I believe in my dream!",
-            "旧梦归引会给你很大的帮助！",
-            "你知道你其实是可以不拔剑的吗？",
-            "本重制版已击毙盲肠人逆天代码。",
-            "请不要吃过多星河果冻，除非你想被摔成粉末。",
-            "/kill @e[type=minecraft:bat]",
-            "人类坠入梦境。",
-            "你知道站在营火边可以让你恢复san吗？",
-            "部分食物会给予恢复san的增益。",
-            "不同的梦境有不同进入的方法，前辈的笔记会帮到你！",
-            "梦之特斯帕",
-            "java.lang.NullPointerException:Tooltip for the mod is Null",
-            "PasterDream Tip: PasterDream Tip: PasterDream Tip: PasterDream Tip:",
-            "I am the dream that is approaching!",
-            "My guiding star.",
-            "当你决心面对那深邃的黑暗，请一定要记得保持自己的理智，祝你好运...",
-            "不要在黑暗的地方待得太久，过于黑暗的环境会导致掉san！",
-            "想要更多树苗却无从获取更多？园艺钳可以帮到你！",
-            "你知道吗？帕斯特重生于2026/6/13正式建立仓库。",
-            "不...不要flower_x，grass_x也不行...",
-            "了解不同梦境独特的特性对你探索是有所帮助的。",
-            "瞬身术会帮助你到达一些原本到达不了的地方",
-            "啊...你个只会吃白融梦能量的融梦水晶箱！",
-            "点击输入文本",
-            "有的武器有它独特的战技！",
-            "有的盔甲是有它独特的套装效果的。",
-            "不同情况下，瞬身术有不同的效果，正常是向前冲刺，潜行向后撤步，游泳状态则是向指针冲刺。",
-            "园艺钳可以修剪一部分作物来获得一些材料。",
-            "白狐牌杀虫剂，专业消杀小精灵，海鸥和各种出生1000年！",
-            "北旭今天发橘雪莉了吗？",
-            "你看这个粉红鸡，它已经吃了2147483647个染梦果了...欸怎么变成-1个了？",
-            "你看这个粉红史莱姆...欸你有看见它吗？我看不见。",
-            "方块人可以梦到粉红羊吗？"
+            "tip.pasterdream.blink_key",
+            "tip.pasterdream.blink_dodge",
+            "tip.pasterdream.hud_positions",
+            "tip.pasterdream.beetle_backflip",
+            "tip.pasterdream.luck",
+            "tip.pasterdream.fisherman_huts",
+            "tip.pasterdream.ocean_fishing",
+            "tip.pasterdream.ruin_chests",
+            "tip.pasterdream.mcmod_wiki",
+            "tip.pasterdream.keep_updating",
+            "tip.pasterdream.bug_reports",
+            "tip.pasterdream.cheer_up",
+            "tip.pasterdream.cherish_loved_ones",
+            "tip.pasterdream.try_manametal",
+            "tip.pasterdream.try_aurorian",
+            "tip.pasterdream.baa_wolf_tail",
+            "tip.pasterdream.join_development",
+            "tip.pasterdream.build_a_ruin",
+            "tip.pasterdream.qinyumeng_daughter",
+            "tip.pasterdream.qinyumeng_cute",
+            "tip.pasterdream.youyouzi_cute",
+            "tip.pasterdream.birthday",
+
+            // Reborn
+            // 梦境探索
+            "tip.pasterdream.dyedream_safety",
+            "tip.pasterdream.entering_dreams",
+            "tip.pasterdream.dream_traits",
+            "tip.pasterdream.seniors_dream",
+
+            // 精神值与理智
+            "tip.pasterdream.darkness_sanity",
+            "tip.pasterdream.campfire_sanity",
+            "tip.pasterdream.food_sanity",
+            "tip.pasterdream.face_the_dark",
+
+            // 战斗、装备与瞬身术
+            "tip.pasterdream.sheathed_sword",
+            "tip.pasterdream.weapon_skills",
+            "tip.pasterdream.armor_sets",
+            "tip.pasterdream.blink_reach",
+            "tip.pasterdream.blink_directions",
+
+            // 道具与资源
+            "tip.pasterdream.pliers_saplings",
+            "tip.pasterdream.pliers_crops",
+            "tip.pasterdream.too_much_galaxy_jelly",
+            "tip.pasterdream.crystal_chest_energy",
+
+            // 角色与生物彩蛋
+            "tip.pasterdream.qinyumeng_doll",
+            "tip.pasterdream.sherry_post",
+            "tip.pasterdream.bat_command",
+            "tip.pasterdream.white_fox_pesticide",
+            "tip.pasterdream.pink_slime",
+            "tip.pasterdream.pink_sheep",
+
+            // 梦境短句
+            "tip.pasterdream.fall_into_dreams",
+            "tip.pasterdream.reversed_name",
+            "tip.pasterdream.shock_to_the_heart",
+            "tip.pasterdream.believe_in_my_dream",
+            "tip.pasterdream.approaching_dream",
+            "tip.pasterdream.guiding_star",
+
+            // 项目与社区
+            "tip.pasterdream.repository_birthday",
+            "tip.pasterdream.artists_wanted",
+            "tip.pasterdream.aurorian_2",
+            "tip.pasterdream.white_fox_code",
+            "tip.pasterdream.legacy_code",
+
+            // 代码与界面梗
+            "tip.pasterdream.pink_chicken_overflow",
+            "tip.pasterdream.floating_grass",
+            "tip.pasterdream.flower_and_grass_ids",
+            "tip.pasterdream.null_tip",
+            "tip.pasterdream.repeated_title",
+            "tip.pasterdream.click_to_enter_text",
+
+            // 人生哲理
+            "tip.pasterdream.place_to_return",
+            "tip.pasterdream.keep_hope",
+            "tip.pasterdream.trust_yourself",
+            "tip.pasterdream.world_changes_color",
+            "tip.pasterdream.rain_of_petals",
+            "tip.pasterdream.teary_sky",
+            "tip.pasterdream.overcoming_obstacles",
+            "tip.pasterdream.camera_story",
+            "tip.pasterdream.your_own_light",
+            "tip.pasterdream.love",
+            "tip.pasterdream.one_of_a_kind_life",
+            "tip.pasterdream.happiness_will_come",
+            "tip.pasterdream.glad_you_are_here"
     );
 
     private final List<String> customTips = new ArrayList<>();
@@ -94,7 +125,7 @@ public class PasterDreamTipsManager {
         return customTips.isEmpty() ? DEFAULT_TIPS : Collections.unmodifiableList(customTips);
     }
 
-    /** 返回原模组的默认 TIPS（不可修改）。 */
+    /** 返回默认 TIPS 的翻译键（不可修改）。 */
     public List<String> getDefaultTips() {
         return DEFAULT_TIPS;
     }
@@ -104,7 +135,7 @@ public class PasterDreamTipsManager {
         return customTips;
     }
 
-    /** 添加一条自定义 TIP。 */
+    /** 添加一条自定义 TIP（翻译键或纯文本）。 */
     public void addTip(String tip) {
         customTips.add(tip);
     }

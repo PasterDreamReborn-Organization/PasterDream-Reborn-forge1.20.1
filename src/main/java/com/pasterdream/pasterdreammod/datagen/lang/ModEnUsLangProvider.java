@@ -3142,5 +3142,101 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("travelerstitles.pasterdream.aaroncos_arena_world", "Aaroncos Arena");
         add("travelerstitles.pasterdream.aaroncos_arena_world.color", "900a0a");
 
+        // Loading screen tips
+        add("tip.pasterdream.title", "PasterDream Tip:");
+        add("tip.pasterdream.blink_key", "The default key for Blink is [C]!");
+        add("tip.pasterdream.blink_dodge", "Blink makes you invulnerable for a split second. Time it well!");
+        add("tip.pasterdream.hud_positions", "You can move the Melt Dream Energy and SAN bars in the client config!");
+        add("tip.pasterdream.beetle_backflip", "Black Beetles can do backflips if you give them a special name!");
+        add("tip.pasterdream.luck", "Luck really does matter!");
+        add("tip.pasterdream.fisherman_huts", "Look for Fisherman Huts along the coast.");
+        add("tip.pasterdream.ocean_fishing", "Fish in the right ocean biomes and under the right conditions to reel in Deep Sea Treasure!");
+        add("tip.pasterdream.ruin_chests", "Chests in ruins aren't always out in the open... Look closely!");
+        add("tip.pasterdream.mcmod_wiki", "Stuck on something? Check the MCMod wiki!");
+        add("tip.pasterdream.keep_updating", "I'll keep updating this mod! Until...");
+        add("tip.pasterdream.bug_reports", "Include a crash report or game log when you report a bug!");
+        add("tip.pasterdream.cheer_up", "Chin up, friend. You're doing great!");
+        add("tip.pasterdream.cherish_loved_ones", "Cherish the people who love you!");
+        add("tip.pasterdream.try_manametal", "Give ManaMetal a try!");
+        add("tip.pasterdream.try_aurorian", "Give The Aurorian a try!");
+        add("tip.pasterdream.baa_wolf_tail", "How long is a Baa Wolf's tail?");
+        add("tip.pasterdream.join_development", "Want to help make PasterDream?");
+        add("tip.pasterdream.build_a_ruin", "Want to leave behind a ruin of your own in PasterDream? Give it a go!");
+        add("tip.pasterdream.qinyumeng_daughter", "Qinyumeng is my very own digital daughter!");
+        add("tip.pasterdream.qinyumeng_cute", "Qinyumeng is so cute!");
+        add("tip.pasterdream.youyouzi_cute", "幼幼紫 is so cute, too!");
+        add("tip.pasterdream.birthday", "Born on November 28, 2002!");
+
+        // Reborn
+        // 梦境探索
+        add("tip.pasterdream.dyedream_safety", "The Dyedream World is safe... unless you go looking for trouble.");
+        add("tip.pasterdream.entering_dreams", "Every dream has its own way in. Check the notes left by earlier Dreamseekers!");
+        add("tip.pasterdream.dream_traits", "Knowing what makes each dream unique will help you explore it.");
+        add("tip.pasterdream.seniors_dream", "The Seniors' Dream Guide can help you find your way!");
+
+        // 精神值与理智
+        add("tip.pasterdream.darkness_sanity", "Don't linger in the dark. Low light drains your SAN!");
+        add("tip.pasterdream.campfire_sanity", "Did you know you can restore SAN by standing near a campfire?");
+        add("tip.pasterdream.food_sanity", "Some foods give you a SAN-restoring buff.");
+        add("tip.pasterdream.face_the_dark", "If you choose to face the deep darkness, hold on to your sanity. Good luck...");
+
+        // 战斗、装备与瞬身术
+        add("tip.pasterdream.sheathed_sword", "Did you know you can keep your sword sheathed?");
+        add("tip.pasterdream.weapon_skills", "Some weapons have their own combat skills!");
+        add("tip.pasterdream.armor_sets", "Some armor sets grant unique bonuses.");
+        add("tip.pasterdream.blink_reach", "Blink can get you to places you couldn't reach before.");
+        add("tip.pasterdream.blink_directions", "Blink forward normally, back while sneaking, or toward your crosshair while swimming.");
+
+        // 道具与资源
+        add("tip.pasterdream.pliers_saplings", "Running short on saplings? Pliers can help!");
+        add("tip.pasterdream.pliers_crops", "Use Pliers to clip certain crops and harvest materials.");
+        add("tip.pasterdream.too_much_galaxy_jelly", "Go easy on the Galaxy Jelly, or the fall might turn you into dust.");
+        add("tip.pasterdream.crystal_chest_energy", "Ugh... all you ever eat is white Melt Dream Energy, you Melt Dream Crystal Chest!");
+
+        // 角色与生物彩蛋
+        add("tip.pasterdream.qinyumeng_doll", "Please be kind to the Qinyumeng Doll.");
+        add("tip.pasterdream.sherry_post", "Any Tachibana Sherry posts from bei_xu today?");
+        add("tip.pasterdream.bat_command", "/kill @e[type=minecraft:bat]");
+        add("tip.pasterdream.white_fox_pesticide", "White Fox Brand Pesticide wipes out fairies, seagulls, and all sorts of thousand-year-old pests!");
+        add("tip.pasterdream.pink_slime", "Look at this pink slime... Wait, do you see it? I don't.");
+        add("tip.pasterdream.pink_sheep", "Do blocky people dream of pink sheep?");
+
+        // 梦境短句
+        add("tip.pasterdream.fall_into_dreams", "Humanity falls into dreams.");
+        add("tip.pasterdream.reversed_name", "DreamPaster");
+        add("tip.pasterdream.shock_to_the_heart", "Give me this shock to the heart.");
+        add("tip.pasterdream.believe_in_my_dream", "I believe in my dream!");
+        add("tip.pasterdream.approaching_dream", "I am the dream that is approaching!");
+        add("tip.pasterdream.guiding_star", "My guiding star.");
+
+        // 项目与社区
+        add("tip.pasterdream.repository_birthday", "Did you know the PasterDream: Reborn repository was created on June 13, 2026?");
+        add("tip.pasterdream.artists_wanted", "Artists wanted ASAP!");
+        add("tip.pasterdream.aurorian_2", "The Aurorian 2: Who asked?");
+        add("tip.pasterdream.white_fox_code", "A white fox shouted some of this mod's code through a loudspeaker.");
+        add("tip.pasterdream.legacy_code", "This remake put the original mod's cursed MCR code out of its misery.");
+
+        // 代码与界面梗
+        add("tip.pasterdream.pink_chicken_overflow", "Look at that pink chicken! It's eaten 2147483647 Dyedream Fruit. Wait, how did that become -1?");
+        add("tip.pasterdream.floating_grass", "Floating grass? That's a feature. This mod has no bugs.");
+        add("tip.pasterdream.flower_and_grass_ids", "No... please, no flower_x. No grass_x either...");
+        add("tip.pasterdream.null_tip", "java.lang.NullPointerException:Tooltip for the mod is Null");
+        add("tip.pasterdream.repeated_title", "PasterDream Tip: PasterDream Tip: PasterDream Tip: PasterDream Tip:");
+        add("tip.pasterdream.click_to_enter_text", "Click to enter text");
+
+        // 人生哲理
+        add("tip.pasterdream.place_to_return", "Some things stay the same, and some change. Even so, there's still a place I want to return to.");
+        add("tip.pasterdream.keep_hope", "If anyone says it's wrong to hope, someone will keep telling them otherwise.");
+        add("tip.pasterdream.trust_yourself", "Your story won't end in despair. Believe in yourself until the very end.");
+        add("tip.pasterdream.world_changes_color", "It's easy to blame others for a dull life. Put your heart into it, and the world can change color in an instant!");
+        add("tip.pasterdream.rain_of_petals", "After a rain of petals, a rainbow spans the sky.");
+        add("tip.pasterdream.teary_sky", "When I was sad, every sky seemed to weep. Later I saw how those tears lit it up, bright enough to see myself.");
+        add("tip.pasterdream.overcoming_obstacles", "Happiness peaks just as you're about to clear a hurdle.");
+        add("tip.pasterdream.camera_story", "The camera loves the story in its frame. I love you, right there in that frame.");
+        add("tip.pasterdream.your_own_light", "Pay no mind to what others say. You're one of a kind. You're your own light.");
+        add("tip.pasterdream.love", "Love burns brighter than hope and runs deeper than despair.");
+        add("tip.pasterdream.one_of_a_kind_life", "Even if you're reborn, this life of yours is one of a kind.");
+        add("tip.pasterdream.happiness_will_come", "There's plenty of misfortune in this world, but happiness will find you someday.");
+        add("tip.pasterdream.glad_you_are_here", "I'm so glad you're in this world.");
     }
 }
