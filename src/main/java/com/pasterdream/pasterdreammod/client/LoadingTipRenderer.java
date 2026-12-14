@@ -7,10 +7,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ConnectScreen;
+import net.minecraft.client.gui.screens.GenericDirtMessageScreen;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.ProgressScreen;
+import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.locale.Language;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -30,7 +33,12 @@ public class LoadingTipRenderer {
     private static final Set<Class<? extends Screen>> LOADING_SCREENS = Set.of(
             ConnectScreen.class,
             LevelLoadingScreen.class,
-            ProgressScreen.class
+            ProgressScreen.class,
+            ReceivingLevelScreen.class
+    );
+    private static final Set<String> WORLD_MESSAGE_KEYS = Set.of(
+            "selectWorld.data_read",
+            "menu.savingLevel"
     );
 
     @SubscribeEvent
@@ -42,7 +50,7 @@ public class LoadingTipRenderer {
 
     public static void onScreenRenderPost(ScreenEvent.Render.Post event) {
         Screen screen = event.getScreen();
-        if (!LOADING_SCREENS.contains(screen.getClass())) {
+        if (!isLoadingScreen(screen)) {
             currentTip = "";
             return;
         }
@@ -58,5 +66,12 @@ public class LoadingTipRenderer {
         Language language = Language.getInstance();
         graphics.drawString(font, language.getOrDefault(currentTip), 10, height, 0xFFFFFFFF);
         graphics.drawString(font, language.getOrDefault("tip.pasterdream.title"), 10, height - 10, 0xFFFFFF00);
+    }
+
+    private static boolean isLoadingScreen(Screen screen) {
+        return LOADING_SCREENS.contains(screen.getClass())
+                || (screen instanceof GenericDirtMessageScreen
+                && screen.getTitle().getContents() instanceof TranslatableContents title
+                && WORLD_MESSAGE_KEYS.contains(title.getKey()));
     }
 }

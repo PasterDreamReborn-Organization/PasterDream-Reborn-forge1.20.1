@@ -57,6 +57,7 @@ description: 客户端渲染（RenderType、HUD、粒子、音效、GeckoLib 动
 
 ## 加载界面提示
 
+- `client/LoadingTipRenderer.java` 通过 `ScreenEvent.Render.Post` 绘制 Tips。世界读取、保存和接收地形的界面识别见 `document/rule/program/程序规范文档.md`「原版世界过渡界面的 Tips 绘制」。
 - `PasterDreamTipsManager.java` 维护默认提示的 `tip.pasterdream.*` 键。正文和标题通过两个语言 Provider 生成，由 `client/LoadingTipRenderer.java` 按客户端语言解析。
 - `PasterDreamTips.add(String)` 接受翻译键或纯文本。未找到对应翻译时显示传入的字符串。`getDefaultTips()` 返回默认提示的翻译键。
 
