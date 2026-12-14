@@ -37,6 +37,12 @@ import java.util.UUID;
 public class FoxFireEntity extends Entity implements GeoEntity {
 
     private int lifeTicks = 0;
+
+    /** 狐火力场给予玩家的生命恢复等级（III 级）与刷新时长；到期续期，避免每 tick 续期把触发频率锁成每 tick。 */
+    private static final int REGEN_AMPLIFIER = 2;
+    private static final int REGEN_DURATION = 300;
+    private static final int REGEN_REFRESH_THRESHOLD = 1;
+
     @Nullable
     private Player owner;
     @Nullable
@@ -146,7 +152,13 @@ public class FoxFireEntity extends Entity implements GeoEntity {
 
         for (LivingEntity living : targets) {
             if (living instanceof Player) {
-                living.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 1, false, false, true));
+                MobEffectInstance regen = living.getEffect(MobEffects.REGENERATION);
+                boolean needsRefresh = regen == null
+                        || (!regen.isInfiniteDuration() && regen.getDuration() <= REGEN_REFRESH_THRESHOLD);
+                if (needsRefresh) {
+                    living.addEffect(new MobEffectInstance(MobEffects.REGENERATION, REGEN_DURATION,
+                            REGEN_AMPLIFIER, false, false, true));
+                }
             } else if (!this.isOwnerOrOwnedPet(living)) {
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 4, false, false, true));
                 living.getPersistentData().putBoolean("pasterdream:fox_fire_vulnerable", true);

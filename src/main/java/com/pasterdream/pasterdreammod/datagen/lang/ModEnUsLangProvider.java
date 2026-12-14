@@ -1356,7 +1356,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.dream_traveler_belt.effect1", "§7▪ §9+3% Movement Speed");
         add("tooltip.pasterdream.dream_traveler_belt.effect2", "§7▪ §9+10% Blink Cooldown Reduction");
         //Embryo
-        add("tooltip.pasterdream.introduction.tooltip", "§f▪ §7Introduction");
+        add("tooltip.pasterdream.introduction.tooltip", "§7▪ §7Introduction");
         add("tooltip.pasterdream.embryo.tooltip1", "§7A curios embryo made from titanium and soul essence");
         add("tooltip.pasterdream.embryo.tooltip2", "§7Using titanium's life affinity and the spiritual connection of soul essence");
         add("tooltip.pasterdream.embryo.tooltip3", "§7Allow you to strengthen yourself through accessories made from physical materials");

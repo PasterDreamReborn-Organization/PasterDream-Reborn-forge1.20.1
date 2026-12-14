@@ -1535,7 +1535,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.dream_traveler_belt.effect2", "§7▪ §9+10% 瞬身术冷却缩减");
 
         //原胚
-        add("tooltip.pasterdream.introduction.tooltip", "§f▪ §7简介");
+        add("tooltip.pasterdream.introduction.tooltip", "§7▪ §7简介");
         add("tooltip.pasterdream.embryo.tooltip1", "§7钛金属和灵魂精华而制作的饰品原胚");
         add("tooltip.pasterdream.embryo.tooltip2", "§7利用钛的生命亲和性和灵魂精华的精神连携作用");
         add("tooltip.pasterdream.embryo.tooltip3", "§7使得可以通过用物质实体制作成的饰品来强化自身");
