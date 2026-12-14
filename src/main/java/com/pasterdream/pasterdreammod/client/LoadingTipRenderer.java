@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.ProgressScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.locale.Language;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.common.MinecraftForge;
@@ -54,7 +55,8 @@ public class LoadingTipRenderer {
         Font font = Minecraft.getInstance().font;
         int height = screen.height - 20;
 
-        graphics.drawString(font, currentTip, 10, height, 0xFFFFFFFF);
-        graphics.drawString(font, "PasterDream Tip:", 10, height - 10, 0xFFFFFF00);
+        Language language = Language.getInstance();
+        graphics.drawString(font, language.getOrDefault(currentTip), 10, height, 0xFFFFFFFF);
+        graphics.drawString(font, language.getOrDefault("tip.pasterdream.title"), 10, height - 10, 0xFFFFFF00);
     }
 }
