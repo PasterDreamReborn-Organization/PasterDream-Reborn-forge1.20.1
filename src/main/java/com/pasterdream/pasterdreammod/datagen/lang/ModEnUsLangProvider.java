@@ -2068,7 +2068,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("advancements.pasterdream.get_snow_vow_head.description", "Get The Snow Vow Head.");
         add("advancements.pasterdream.get_star_wish_rod.title", "Fish are like Countless Stars in the Vast Sky");
         add("advancements.pasterdream.get_star_wish_rod.description", "Get the Star Wish Rod. Look for more tempting treasures in the sea.");
-        add("advancements.pasterdream.get_blessing_of_cecilia.title", "I hate you like a block of wood");
+        add("advancements.pasterdream.get_blessing_of_cecilia.title", "You Still Can't Tell I Like You?!");
         add("advancements.pasterdream.get_blessing_of_cecilia.description", "Getting Blessing of Cecilia. It is an even stronger life-saving curios than the Undying Totem.");
         add("advancements.pasterdream.get_light_butterfly_curio.title", "Night Butterfly");
         add("advancements.pasterdream.get_light_butterfly_curio.description", "Get the night-glow butterfly, a special butterfly that provides night vision. Maybe you should look for something to upgrade it in the deepest darkness.");
@@ -3203,7 +3203,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
         // 梦境短句
         add("tip.pasterdream.fall_into_dreams", "Humanity falls into dreams.");
-        add("tip.pasterdream.reversed_name", "DreamPaster");
+        add("tip.pasterdream.reversed_name", "ɯɐǝɹᗡɹǝʇsɐԀ");
         add("tip.pasterdream.shock_to_the_heart", "Give me this shock to the heart.");
         add("tip.pasterdream.believe_in_my_dream", "I believe in my dream!");
         add("tip.pasterdream.approaching_dream", "I am the dream that is approaching!");
@@ -3234,7 +3234,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tip.pasterdream.overcoming_obstacles", "Happiness peaks just as you're about to clear a hurdle.");
         add("tip.pasterdream.camera_story", "The camera loves the story in its frame. I love you, right there in that frame.");
         add("tip.pasterdream.your_own_light", "Pay no mind to what others say. You're one of a kind. You're your own light.");
-        add("tip.pasterdream.love", "Love burns brighter than hope and runs deeper than despair.");
+        add("tip.pasterdream.love", "Hotter than hope and deeper than despair is love.");
         add("tip.pasterdream.one_of_a_kind_life", "Even if you're reborn, this life of yours is one of a kind.");
         add("tip.pasterdream.happiness_will_come", "There's plenty of misfortune in this world, but happiness will find you someday.");
         add("tip.pasterdream.glad_you_are_here", "I'm so glad you're in this world.");
