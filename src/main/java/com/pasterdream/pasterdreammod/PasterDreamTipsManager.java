@@ -109,7 +109,9 @@ public class PasterDreamTipsManager {
             "tip.pasterdream.love",
             "tip.pasterdream.one_of_a_kind_life",
             "tip.pasterdream.happiness_will_come",
-            "tip.pasterdream.glad_you_are_here"
+            "tip.pasterdream.glad_you_are_here",
+            "tip.pasterdream.frog_in_the_well",
+            "tip.pasterdream.quiet_beauty"
     );
 
     private final List<String> customTips = new ArrayList<>();

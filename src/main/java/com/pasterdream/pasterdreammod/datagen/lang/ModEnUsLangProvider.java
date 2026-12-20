@@ -2263,7 +2263,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.BLACK_BEETLE_VOCALCORD.get(), "Black Beetle Vocalcord");
         add("tooltip.pasterdream.black_beetle_vocalcord", "§7You can still faintly feel its vibration");
         add("message.pasterdream.black_beetle.easter_egg_1", "Come on, Xiao Liang, show us what you got!");
-        add("message.pasterdream.black_beetle.easter_egg_2", "Grass, walk, ignore! ጿ ኈ ቼ ዽ ጿ");
+        add("message.pasterdream.black_beetle.easter_egg_2", "F**k, walk, ignore! ጿ ኈ ቼ ዽ ጿ");
         add("entity.pasterdream.golden_fox.vanish", "After fulfilling the wish you made, the golden fox turned back into a statue...");
         add("entity.pasterdream.golden_fox_pet", "Golden Fox");
         add("entity.pasterdream.golden_fox.tamed", "The golden fox became your companion!");
@@ -3238,5 +3238,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tip.pasterdream.one_of_a_kind_life", "Even if you're reborn, this life of yours is one of a kind.");
         add("tip.pasterdream.happiness_will_come", "There's plenty of misfortune in this world, but happiness will find you someday.");
         add("tip.pasterdream.glad_you_are_here", "I'm so glad you're in this world.");
+        add("tip.pasterdream.frog_in_the_well", "The frog at the bottom of the well knows nothing of the vastness of the sea, yet it knows how blue the sky is.");
+        add("tip.pasterdream.quiet_beauty", "Some things are beautiful even when nothing happens.");
     }
 }
