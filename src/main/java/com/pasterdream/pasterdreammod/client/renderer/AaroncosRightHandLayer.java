@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.pasterdream.pasterdreammod.world.entity.AaroncosRightHandEntity;
+import com.pasterdream.pasterdreammod.world.entity.aaroncos.AaroncosRightHandEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;

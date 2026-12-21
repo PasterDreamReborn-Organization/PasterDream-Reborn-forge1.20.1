@@ -69,8 +69,6 @@ import java.util.Comparator;
 public class WindKnightEntity extends Monster implements GeoEntity {
     public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(WindKnightEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(WindKnightEntity.class, EntityDataSerializers.STRING);
-    private static final TagKey<EntityType<?>> SPECIAL_ENTITY = TagKey.create(Registries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "special_entity_tag"));
 
     // 可调参数
     private static final int XP_REWARD = 32;                    // 经验值
@@ -353,7 +351,7 @@ public class WindKnightEntity extends Monster implements GeoEntity {
         for (Entity e : level().getEntitiesOfClass(Entity.class,
                 new AABB(center, center).inflate(SKILL_RADIUS), e -> true).stream()
                 .sorted(Comparator.comparingDouble(en -> en.distanceToSqr(center))).toList()) {
-            if (!e.getType().is(SPECIAL_ENTITY) && !e.getType().is(ModEntityTypeTags.WIND_KNIGHT_MINION)
+            if (!e.getType().is(ModEntityTypeTags.SPECIAL_ENTITY) && !e.getType().is(ModEntityTypeTags.WIND_KNIGHT_MINION)
                     && !(e instanceof WindKnightEntity)
                     && !(e instanceof Player player && (player.isCreative() || player.isSpectator()))) {
                 e.hurt(damageSources().mobAttack(this), SKILL_DAMAGE * (isEnraged() ? ENRAGE_DAMAGE_MULTIPLIER : 1.0f));
