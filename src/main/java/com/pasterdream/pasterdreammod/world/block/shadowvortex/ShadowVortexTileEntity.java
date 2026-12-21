@@ -4,6 +4,7 @@ import com.pasterdream.pasterdreammod.helper.ShadowDifficultyHelper;
 import com.pasterdream.pasterdreammod.init.ModBlockEntities;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -44,11 +45,6 @@ public class ShadowVortexTileEntity extends BlockEntity implements GeoBlockEntit
     private int timer;
     private boolean friendly;
 
-    private static final TagKey<EntityType<?>> SHADOW_MOB = TagKey.create(Registries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath("pasterdream", "shadow_mob"));
-    private static final TagKey<EntityType<?>> SPECIAL_ENTITY = TagKey.create(Registries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath("pasterdream", "special_entity_tag"));
-
     public ShadowVortexTileEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SHADOW_VORTEX.get(), pos, state);
     }
@@ -81,7 +77,7 @@ public class ShadowVortexTileEntity extends BlockEntity implements GeoBlockEntit
         float attackMult = (float) ShadowDifficultyHelper.getAttackMultiplier(level);
         if (friendly) {
             for (LivingEntity target : entities) {
-                if (target.getType().is(SPECIAL_ENTITY) || target instanceof Player)
+                if (target.getType().is(ModEntityTypeTags.SPECIAL_ENTITY) || target instanceof Player)
                     continue;
                 target.hurt(new DamageSource(level.registryAccess()
                         .registryOrThrow(Registries.DAMAGE_TYPE)
@@ -90,7 +86,7 @@ public class ShadowVortexTileEntity extends BlockEntity implements GeoBlockEntit
             }
         } else {
             for (LivingEntity target : entities) {
-                if (target.getType().is(SPECIAL_ENTITY) || target.getType().is(SHADOW_MOB))
+                if (target.getType().is(ModEntityTypeTags.SPECIAL_ENTITY) || target.getType().is(ModEntityTypeTags.SHADOW_MOB))
                     continue;
                 if (target instanceof Player player
                         && (player.isCreative() || player.isSpectator()))

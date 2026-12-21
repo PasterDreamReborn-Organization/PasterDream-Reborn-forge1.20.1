@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModEntities;
+import com.pasterdream.pasterdreammod.tag.ModBiomeTags;
 import com.pasterdream.pasterdreammod.worldgen.ModPlacedFeatures;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -46,33 +47,25 @@ public class ModBiomeModifierProvider implements DataProvider
             HolderLookup.RegistryLookup<PlacedFeature> featureLookup = provider.lookupOrThrow(Registries.PLACED_FEATURE);
 
             // 小石子 — 原作 ground_overworld_0: surface_structures step, 主世界
-            addFeature(entries, "pebble_patch", ModPlacedFeatures.PEBBLE_PATCH, featureLookup, TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_pebble_spawn_biome")), GenerationStep.Decoration.SURFACE_STRUCTURES);
+            addFeature(entries, "pebble_patch", ModPlacedFeatures.PEBBLE_PATCH, featureLookup, ModBiomeTags.CAN_PEBBLE_SPAWN_BIOME, GenerationStep.Decoration.SURFACE_STRUCTURES);
 
-            addPatch(entries, "goldenrod_patch", ModPlacedFeatures.GOLDENROD_PATCH, featureLookup, TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_goldenrod_spawn_biome")));
-            addPatch(entries, "fourleaf_clover_patch", ModPlacedFeatures.FOURLEAF_CLOVER_PATCH, featureLookup, TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_fourleaf_clover_spawn_biome")));
-            TagKey<Biome> flowerFieldTag = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_flower_field_spawn_biome"));
-            addPatch(entries, "ferraria_crispa_patch", ModPlacedFeatures.FERRARIA_CRISPA_PATCH, featureLookup, flowerFieldTag);
-            addPatch(entries, "malva_sinensis_cavan_patch", ModPlacedFeatures.MALVA_SINENSIS_CAVAN_PATCH, featureLookup, flowerFieldTag);
+            addPatch(entries, "goldenrod_patch", ModPlacedFeatures.GOLDENROD_PATCH, featureLookup, ModBiomeTags.CAN_GOLDENROD_SPAWN_BIOME);
+            addPatch(entries, "fourleaf_clover_patch", ModPlacedFeatures.FOURLEAF_CLOVER_PATCH, featureLookup, ModBiomeTags.CAN_FOURLEAF_CLOVER_SPAWN_BIOME);
+            addPatch(entries, "ferraria_crispa_patch", ModPlacedFeatures.FERRARIA_CRISPA_PATCH, featureLookup, ModBiomeTags.CAN_FLOWER_FIELD_SPAWN_BIOME);
+            addPatch(entries, "malva_sinensis_cavan_patch", ModPlacedFeatures.MALVA_SINENSIS_CAVAN_PATCH, featureLookup, ModBiomeTags.CAN_FLOWER_FIELD_SPAWN_BIOME);
             addPatch(entries, "eustoma_patch", ModPlacedFeatures.EUSTOMA_PATCH, featureLookup, BiomeTags.IS_JUNGLE);
-            addPatch(entries, "oats_patch", ModPlacedFeatures.OATS_PATCH, featureLookup, TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_oats_spawn_biome")));
-            TagKey<Biome> ryeSpawnTag = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_rye_spawn_biome"));
-            addPatch(entries, "rye_patch", ModPlacedFeatures.RYE_PATCH, featureLookup, ryeSpawnTag);
-            addPatch(entries, "white_corolla_crop_patch", ModPlacedFeatures.WHITE_COROLLA_CROP_PATCH, featureLookup, TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_white_corolla_spawn_biome")));
-            TagKey<Biome> cottonSpawnTag = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_cotton_spawn_biome"));
-            addPatch(entries, "cotton_crop_patch", ModPlacedFeatures.COTTON_CROP_PATCH, featureLookup, cottonSpawnTag);
-
+            addPatch(entries, "oats_patch", ModPlacedFeatures.OATS_PATCH, featureLookup, ModBiomeTags.CAN_OATS_SPAWN_BIOME);
+            addPatch(entries, "rye_patch", ModPlacedFeatures.RYE_PATCH, featureLookup, ModBiomeTags.CAN_RYE_SPAWN_BIOME);
+            addPatch(entries, "white_corolla_crop_patch", ModPlacedFeatures.WHITE_COROLLA_CROP_PATCH, featureLookup, ModBiomeTags.CAN_WHITE_COROLLA_SPAWN_BIOME);
+            addPatch(entries, "cotton_crop_patch", ModPlacedFeatures.COTTON_CROP_PATCH, featureLookup, ModBiomeTags.CAN_COTTON_SPAWN_BIOME);
             addPatch(entries, "jungle_sporangium_patch", ModPlacedFeatures.JUNGLE_SPORANGIUM_PATCH, featureLookup, BiomeTags.IS_JUNGLE);
-
-            TagKey<Biome> reedSpawnTag = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_reed_spawn_biome"));
-            addPatch(entries, "reed_patch", ModPlacedFeatures.REED_PATCH, featureLookup, reedSpawnTag);
-
-            TagKey<Biome> crimsonForestTag = TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_spawn_in_crimson_forest"));
-            addPatch(entries, "blaze_flower_patch", ModPlacedFeatures.BLAZE_FLOWER_PATCH, featureLookup, crimsonForestTag);
-            addPatch(entries, "crimson_thorns_patch", ModPlacedFeatures.CRIMSON_THORNS_PATCH, featureLookup, crimsonForestTag);
+            addPatch(entries, "reed_patch", ModPlacedFeatures.REED_PATCH, featureLookup, ModBiomeTags.CAN_REED_SPAWN_BIOMD);
+            addPatch(entries, "blaze_flower_patch", ModPlacedFeatures.BLAZE_FLOWER_PATCH, featureLookup, ModBiomeTags.CAN_SPAWN_IN_CRIMSON_FOREST);
+            addPatch(entries, "crimson_thorns_patch", ModPlacedFeatures.CRIMSON_THORNS_PATCH, featureLookup, ModBiomeTags.CAN_SPAWN_IN_CRIMSON_FOREST);
 
             addPatch(entries, "deepslate_titanium_ore_patch", ModPlacedFeatures.DEEPSLATE_TITANIUM_ORE_PATCH, featureLookup, BiomeTags.IS_OVERWORLD);
             addPatch(entries, "molten_gold_ore_patch", ModPlacedFeatures.MOLTEN_GOLD_ORE_PATCH, featureLookup, BiomeTags.IS_NETHER);
-            addPatch(entries, "soul_ore_patch", ModPlacedFeatures.SOUL_ORE_PATCH, featureLookup, TagKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "can_soul_ore_spawn_biome")));
+            addPatch(entries, "soul_ore_patch", ModPlacedFeatures.SOUL_ORE_PATCH, featureLookup, ModBiomeTags.CAN_SOUL_ORE_SPAWN_BIOME);
 
             // ===== 染梦维度地物分组注入（标签见 ModBiomeTagsProvider） =====
             TagKey<Biome> tAll = dyeTag("dyedream_world_biome");

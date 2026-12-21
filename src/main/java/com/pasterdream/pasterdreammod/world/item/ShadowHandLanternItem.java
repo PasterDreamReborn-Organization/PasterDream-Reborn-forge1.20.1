@@ -6,6 +6,7 @@ import com.pasterdream.pasterdreammod.capability.san.SanHelper;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModSounds;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -166,8 +167,7 @@ public class ShadowHandLanternItem extends Item implements GeoItem {
                     new AABB(center, center).inflate(15 / 2d), e -> true)
                     .stream().sorted(Comparator.comparingDouble(entcnd -> entcnd.distanceToSqr(center))).toList();
             for (net.minecraft.world.entity.Entity entityiterator : entfound) {
-                if (entityiterator.getType().is(TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE,
-                        ResourceLocation.fromNamespaceAndPath("pasterdream", "shadow_mob")))) {
+                if (entityiterator.getType().is(ModEntityTypeTags.SHADOW_MOB)) {
                     if (entityiterator instanceof LivingEntity living && !living.level().isClientSide())
                         living.addEffect(new net.minecraft.world.effect.MobEffectInstance(ModEffects.VULNERABILITY.get(), 300, 1, false, false));
                 }

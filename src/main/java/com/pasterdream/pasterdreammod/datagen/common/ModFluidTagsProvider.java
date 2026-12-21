@@ -2,14 +2,11 @@ package com.pasterdream.pasterdreammod.datagen.common;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModFluids;
+import com.pasterdream.pasterdreammod.tag.ModFluidTags;
 import com.pasterdream.pasterdreammod.world.block.dreamcauldron.potion.CauldronPotionFluidTags;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.tags.TagKey;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,28 +23,28 @@ public class ModFluidTagsProvider extends FluidTagsProvider
     protected void addTags(HolderLookup.Provider provider)
     {
 
-        tag(TagKey.create(BuiltInRegistries.FLUID.key(), ResourceLocation.fromNamespaceAndPath("forge", "tea")))
+        tag(ModFluidTags.createForgeTag("tea"))
                 .add(ModFluids.DYEDREAM_FLOWER_TEA.get())
                 .add(ModFluids.GOLDENROD_TEA.get())
                 .add(ModFluids.UNCOOKED_DYEDREAM_FLOWER_TEA.get());
 
-        tag(TagKey.create(BuiltInRegistries.FLUID.key(), ResourceLocation.fromNamespaceAndPath("forge", "juice")))
+        tag(ModFluidTags.createForgeTag("tea"))
                 .add(ModFluids.APPLE_JUICE.get())
                 .add(ModFluids.DREAM_JUICE.get())
                 .add(ModFluids.DYEDREAM_JUICE.get())
                 .add(ModFluids.HONEY_JUICE.get())
                 .add(ModFluids.WATERMELON_JUICE.get());
 
-        tag(TagKey.create(BuiltInRegistries.FLUID.key(), ResourceLocation.fromNamespaceAndPath("forge", "apple_juice")))
+        tag(ModFluidTags.createForgeTag("apple_juice"))
                 .add(ModFluids.APPLE_JUICE.get());
 
-        tag(TagKey.create(BuiltInRegistries.FLUID.key(), ResourceLocation.fromNamespaceAndPath("forge", "melon_juice")))
+        tag(ModFluidTags.createForgeTag("melon_juice"))
                 .add(ModFluids.WATERMELON_JUICE.get());
 
-        tag(TagKey.create(BuiltInRegistries.FLUID.key(), ResourceLocation.fromNamespaceAndPath("forge", "honey")))
+        tag(ModFluidTags.createForgeTag("honey"))
                 .add(ModFluids.HONEY_JUICE.get());
 
-        tag(TagKey.create(BuiltInRegistries.FLUID.key(), ResourceLocation.fromNamespaceAndPath("forge", "ink")))
+        tag(ModFluidTags.createForgeTag("ink"))
                 .add(ModFluids.INK.get());
 
         // 法术工厂（融梦釜）药水模块流体标签
