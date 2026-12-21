@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.client.model;
 
-import com.pasterdream.pasterdreammod.world.entity.AaroncosRightHandEntity;
+import com.pasterdream.pasterdreammod.world.entity.aaroncos.AaroncosRightHandEntity;
 import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 

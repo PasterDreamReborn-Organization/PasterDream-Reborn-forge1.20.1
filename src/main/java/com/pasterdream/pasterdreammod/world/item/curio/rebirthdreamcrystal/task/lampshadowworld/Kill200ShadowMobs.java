@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.lampshadowworld;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamSingleTask;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -32,8 +33,7 @@ public class Kill200ShadowMobs implements IPasterDreamSingleTask
         double totalKillMobCounts = 0;
         if(player instanceof ServerPlayer serverPlayer)
         {
-            ITag<EntityType<?>> shadowMobTag = ForgeRegistries.ENTITY_TYPES.tags().getTag(TagKey.create(ForgeRegistries.Keys.ENTITY_TYPES, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "shadow_mob")));
-
+            ITag<EntityType<?>> shadowMobTag = ForgeRegistries.ENTITY_TYPES.tags().getTag(ModEntityTypeTags.SHADOW_MOB);
             for (EntityType<?> entityType : shadowMobTag)
             {
                 totalKillMobCounts += serverPlayer.getStats().getValue(Stats.ENTITY_KILLED, entityType);

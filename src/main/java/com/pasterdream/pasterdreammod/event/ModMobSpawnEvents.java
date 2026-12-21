@@ -2,6 +2,7 @@ package com.pasterdream.pasterdreammod.event;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.helper.ShadowDifficultyHelper;
+import com.pasterdream.pasterdreammod.tag.ModBiomeTags;
 import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import com.pasterdream.pasterdreammod.world.dimension.DyedreamDimension;
 import net.minecraft.core.Holder;
@@ -16,12 +17,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 
-public class ModMobSpawnEvents {
-
-    private static final TagKey<Biome> DYEDREAM_WORLD_BIOME = TagKey.create(
-            Registries.BIOME,
-            ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "dyedream_world_biome"));
-
+public class ModMobSpawnEvents
+{
     private ModMobSpawnEvents() {}
 
     public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
@@ -39,7 +36,7 @@ public class ModMobSpawnEvents {
 
         if (event.getEntity() instanceof Sheep sheep) {
             Holder<Biome> biome = event.getLevel().getBiome(sheep.blockPosition());
-            if (biome.is(DYEDREAM_WORLD_BIOME)) {
+            if (biome.is(ModBiomeTags.DYEDREAM_WORLD_BIOME)) {
                 sheep.setColor(DyeColor.PINK);
             }
             return;

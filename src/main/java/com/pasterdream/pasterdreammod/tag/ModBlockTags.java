@@ -35,11 +35,22 @@ public class ModBlockTags {
     public static final TagKey<Block> DYEDREAM_CONTAMINATION_TO_PACKED_ICE = create("dyedream_contamination_to_packed_ice");
     /** 染梦侵染黑名单：满足此标签的方块永远不会被转化。 */
     public static final TagKey<Block> DYEDREAM_CONTAMINATION_BLACKLIST = create("dyedream_contamination_blacklist");
-    private static TagKey<Block> create(String pName) {
+
+    public static final TagKey<Block> FORGE_CROPS = createForgeTag("crops");
+
+    public static final TagKey<Block> DYEDREAM_DIRT = create("dyedream_dirt");
+    public static final TagKey<Block> WHITE_COROLLA_CAN_PLACE_ON = create("white_corolla_can_place_on");
+    public static final TagKey<Block> FLUID_CAN_NOT_BRUSH_NOCOLLISSION_BLOCK = create("fluid_can_not_brush_nocollission_block");
+
+
+
+
+
+    public static TagKey<Block> create(String pName) {
         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, pName));
     }
 
-    private static TagKey<Block> createForgeTag(String pName) {
+    public static TagKey<Block> createForgeTag(String pName) {
         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", pName));
     }
 }

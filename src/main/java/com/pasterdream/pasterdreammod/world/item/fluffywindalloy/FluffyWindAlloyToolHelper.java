@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.world.item.fluffywindalloy;
 
+import com.pasterdream.pasterdreammod.tag.ModBlockTags;
 import com.pasterdream.pasterdreammod.world.block.cropblock.PasterDreamCropBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -227,12 +228,8 @@ public final class FluffyWindAlloyToolHelper {
     }
 
     // ===== 锄 · 春风化雨 =====
-
-    private static final TagKey<Block> FORGE_CROPS =
-            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "crops"));
-
     public static boolean isCrop(BlockState state) {
-        return state.is(BlockTags.CROPS) || state.is(FORGE_CROPS)
+        return state.is(BlockTags.CROPS) || state.is(ModBlockTags.FORGE_CROPS)
                 || state.getBlock() instanceof PasterDreamCropBlock;
     }
 

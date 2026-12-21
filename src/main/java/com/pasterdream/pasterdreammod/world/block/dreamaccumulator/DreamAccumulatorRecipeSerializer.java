@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredient;
+import com.pasterdream.pasterdreammod.tag.ModBiomeTags;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;

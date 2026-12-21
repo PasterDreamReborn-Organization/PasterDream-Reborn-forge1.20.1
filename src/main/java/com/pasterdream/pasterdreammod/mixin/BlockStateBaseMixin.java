@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.mixin;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.tag.ModBlockTags;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -18,7 +19,7 @@ public class BlockStateBaseMixin
     private void pasterdream$forceSolid(CallbackInfoReturnable<Boolean> cir)
     {
         BlockState self = (BlockState) (Object) this;
-        if (self.is(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "fluid_can_not_brush_nocollission_block"))))
+        if (self.is(ModBlockTags.FLUID_CAN_NOT_BRUSH_NOCOLLISSION_BLOCK))
         {
             cir.setReturnValue(true);
         }
