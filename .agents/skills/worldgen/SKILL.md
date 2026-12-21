@@ -1,6 +1,6 @@
 ---
 name: worldgen
-description: 新增/修改世界生成（群系、维度类型、噪声设置、LevelStem、地物 ConfiguredFeature/PlacedFeature、结构、自定义 Feature）与运行时跨维度传送。覆盖 bootstrap 数据生成模式与跨维度 teleportTo 的效果补发约定。当用户要加群系/维度/结构/地物、改世界生成、做维度传送时使用。
+description: 新增、调整或排查维度、群系、噪声、结构、地物与世界生成注册，处理跨维度传送及传送后客户端效果丢失。仅改生物自然生成用 entity。
 ---
 
 # 世界生成（Worldgen）
@@ -29,12 +29,14 @@ description: 新增/修改世界生成（群系、维度类型、噪声设置、
 
 - 自定义 `Feature<?>` 实现放 `worldgen/feature/`，与注册入口类分离
 - 结构数据生成 Provider 放 `worldgen/structures/`（`ModStructureProvider` / `ModStructureSetProvider` / `ModTemplatePoolProvider`）
-- 自定义 `DimensionSpecialEffects` 用客户端 Mixin（`FogRendererMixin`、`LevelRendererMixin`）注入，注入约束见 [[mixin]]（禁止优先 `@Overwrite`）
+- 自定义 `DimensionSpecialEffects` 用客户端 Mixin（`FogRendererMixin`、`LevelRendererMixin`）注入，注入约束见 [mixin](../mixin/SKILL.md)（禁止优先 `@Overwrite`）
 - 运行时通过 `ResourceKey` 引用（如 `ModTreeGrowers` → `ModConfiguredFeatures.DYEDREAM_TREE`）
 
 ---
 
 ## 维度/群系搬运流程
+
+从旧模组迁入时先按 [port-content](../port-content/SKILL.md) 核对映射。仅调整已有群系的生物生成权重时查 [entity](../entity/SKILL.md)。
 
 1. 维度类型 → `ModDimensionTypes.java`（`DimensionType`，含 MonsterSettings）
 2. 噪声设置 → `ModNoiseSettings.java`（`NoiseGeneratorSettings`，含 NoiseRouter + SurfaceRules）
@@ -81,5 +83,5 @@ TeleportHelper.resendActiveEffects(player); // helper/TeleportHelper.java
 ## 引用文档
 
 - `document/rule/program/架构规范.md` — 世界生成数据流、子包划分
-- `document/rule/program/程序规范文档.md`「易犯错误记录」— 骨粉催生与世界生成共用 Feature 时避免重复放置装饰方块
+- [易犯错误记录](../../../document/rule/program/易犯错误记录.md)— 骨粉催生与世界生成共用 Feature 时避免重复放置装饰方块
 - `document/design/风之旅途维度搬运分析.md` / `风之旅途风向机制搬运分析.md` — 维度搬运案例

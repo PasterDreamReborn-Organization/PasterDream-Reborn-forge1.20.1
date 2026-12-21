@@ -184,7 +184,7 @@ if (item instanceof FluffyWindAlloyTool) FluffyWindAlloyToolHelper.appendHoverTe
 ## 八、配套文档更新
 
 - `document/rule/program/架构规范.md`：Mixin 数量与用途补充「工具系列共享行为派发」。
-- `document/rule/program/程序规范文档.md`「易犯错误记录」：新增「接口 default 方法无法覆盖父类具体方法」，记录 class wins 与 default 无法叠加的结论。
+- [易犯错误记录](../../document/rule/program/易犯错误记录.md)：新增「接口 default 方法无法覆盖父类具体方法」，记录 class wins 与 default 无法叠加的结论。
 - `document/design/item/ToolTips文档.md`、`document/design/item/萦风雷矛.md`：词条与被动描述同步。
 
 ---
@@ -375,7 +375,7 @@ Details:
 ## 8. Related Documentation Updates
 
 - `document/rule/program/架构规范.md`: mixin count/usage now mentions tool-series shared behavior dispatch.
-- `document/rule/program/程序规范文档.md` "Common Mistakes": added "interface default methods cannot override concrete superclass methods" (class wins + cannot compose).
+- [Common Mistakes](../../document/rule/program/易犯错误记录.md): added "interface default methods cannot override concrete superclass methods" (class wins + cannot compose).
 - `document/design/item/ToolTips文档.md`, `document/design/item/萦风雷矛.md`: tooltips and passive descriptions synced.
 
 ## 9. Incremental Guide

@@ -1,6 +1,6 @@
 ---
 name: mixin
-description: 新增/修改 Mixin 注入。覆盖使用原则（优先事件/继承，Mixin 为最后手段）、禁止优先用 @Overwrite 覆写方法、注入注解选择、mixins.json 注册、客户端/服务端分离、minecraft-dev-mcp 校验。当用户要注入原版行为、写 Mixin、处理 @Overwrite/@Inject/@Redirect 时使用。
+description: 评估或修改针对原版或其他模组的 Mixin 注入，排查 mixins.json、@Inject、@Redirect、@Overwrite、InvalidInjectionException 或 InvalidAccessorException。普通 Forge 事件与子类覆写无需触发。
 ---
 
 # Mixin 注入
@@ -22,10 +22,10 @@ description: 新增/修改 Mixin 注入。覆盖使用原则（优先事件/继�
 
 ## 实现步骤
 
-1. 先用 minecraft-dev-mcp（`analyze_mixin` / `search_minecraft_code`）确认目标方法签名、调用链与可注入点。
+1. 从项目对应版本的源码或依赖字节码核对目标方法签名、调用链与可注入点。若有 minecraft-dev-mcp，可用 `analyze_mixin` / `search_minecraft_code` 辅助定位。
 2. 建 `XxxMixin` 类，选最小侵入的注入注解，`@Inject` 优先。
-3. 客户端专属加 `@Mixin` 后**登记到 mixins.json 的对应段**（`mixins` / `client` / `server`）。
-4. 需要跨模组兼容时，确认不与其他模组的注入点冲突（用 `@Inject` 而非 `@Overwrite` 即天然兼容）。
+3. 将注入类登记到 `pasterdream.mixins.json` 的对应段（`mixins` / `client` / `server`）。
+4. 需要跨模组兼容时，检查同一调用点的注入顺序、取消行为和其他模组的修改。
 5. 注入是否生效由用户在 `runClient` 中验证——**Agent 不得自行启动客户端**（见 `程序规范文档.md` §AI 规范）；报 `InvalidInjectionException` / `InvalidAccessorException` 时优先检查方法签名与 refmap。
 
 ---
@@ -38,7 +38,7 @@ description: 新增/修改 Mixin 注入。覆盖使用原则（优先事件/继�
 | Mixin 配置 | `src/main/resources/pasterdream.mixins.json` |
 | MixinExtras 依赖/打包 | `build.gradle`（`jarJar`，0.5.5；发布默认 jar 即含 `META-INF/jarjar/mixinextras-forge-0.5.5.jar`，纯包为 `-slim`） |
 | 规范文档 | `document/rule/program/架构规范.md` |
-| 易犯错误 | `document/rule/program/程序规范文档.md`「官方映射下前置模组 Mixin 兼容问题」 |
+| 易犯错误 | [官方映射下前置模组 Mixin 兼容问题](../../../document/rule/program/易犯错误记录.md#官方映射下前置模组-mixin-兼容问题) |
 
 ---
 

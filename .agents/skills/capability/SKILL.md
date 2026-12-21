@@ -1,6 +1,6 @@
 ---
 name: capability
-description: 新增/修改能力系统（融梦能量 MeltDreamEnergy、SAN 值）。覆盖 Capability 接口+实现+Provider 模式、网络同步、HUD 渲染、命令。当用户要加玩家数值能力、改 SAN/能量逻辑、做同步或 HUD 时使用。
+description: 实现或排查玩家 Forge Capability，处理 SAN（理智）和融梦能量的增减、上限、持久化、同步及命令。仅改 HUD 布局用 client-rendering，低理智刷怪用 shadow-difficulty。
 ---
 
 # 能力系统（Capability）
@@ -20,7 +20,9 @@ description: 新增/修改能力系统（融梦能量 MeltDreamEnergy、SAN 值�
 
 ---
 
-## 实现步骤
+## 新增玩家能力
+
+排查 HUD 数值错误时，依次对比服务端值、同步包和客户端缓存。数值正确而绘制异常时查 [client-rendering](../client-rendering/SKILL.md)。
 
 1. 定义接口 + 默认实现 + `ICapabilityProvider`
 2. 在 `ModCapabilities.java` 声明 `Capability`，在 `EventRegister.java` 注册 attach 事件
@@ -52,4 +54,4 @@ description: 新增/修改能力系统（融梦能量 MeltDreamEnergy、SAN 值�
 ## 引用文档
 
 - `document/rule/program/架构规范.md` — capability 模块职责、客户端分离
-- `.claude/skills/shadow-difficulty/SKILL.md` — 依赖 SAN 的暗影难度系统
+- [shadow-difficulty](../shadow-difficulty/SKILL.md) — 依赖 SAN 的暗影难度系统

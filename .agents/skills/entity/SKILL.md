@@ -1,6 +1,6 @@
 ---
 name: entity
-description: 新增/修改实体（生物、弹射物、投影物）。覆盖实体类型注册、GeckoLib/非 GeckoLib 渲染器、属性注册、战利品表、自然生成、刷怪蛋。当用户要加实体、改实体 AI/渲染/掉落时使用。
+description: 新增或排查生物、弹射物、自定义箭矢等实体，处理 EntityType 注册、AI、属性、命中、掉落、刷怪蛋和自然生成。纯模型或动画问题用 client-rendering，方块实体 BlockEntity 不属此范围。
 ---
 
 # 实体系统
@@ -16,7 +16,7 @@ description: 新增/修改实体（生物、弹射物、投影物）。覆盖实
 - **渲染器统一在 `init/ModEntityRenderer.java` 注册**（参照 `ModBlockEntityRenderer` 模式），不要在主类零散注册
 - 实体属性在 `ModEntities.registerAttributes()` 注册
 - GeckoLib 实体：模型 `GeoModel`、渲染器 `GeoEntityRenderer`；非 GeckoLib 可用原版模型（如 `ChickenModel`）
-- 实体纹理：非 GeckoLib → `textures/entities/`，GeckoLib → `textures/entity/`
+- 实体纹理放在 `textures/entities/`，核对模型或渲染器返回的资源路径（含 GeckoLib）
 - `init()` 方法中注册 `SpawnPlacements`
 
 ---
@@ -50,7 +50,7 @@ description: 新增/修改实体（生物、弹射物、投影物）。覆盖实
 
 - 实现 `IShadowMob` 标记接口
 - 加入 `#pasterdream:shadow_mob` 实体标签（`ModEntityTypeTags`）
-- 难度相关逻辑见 `.claude/skills/shadow-difficulty/SKILL.md`
+- 难度相关逻辑见 [shadow-difficulty](../shadow-difficulty/SKILL.md)
 - 远离营火：`TerrorbeakEntity` / `ShadowHandEntity` 复用 `world/entity/goal/AvoidLitCampfireGoal`（节流方块扫描 + `MoveControl` 直线逃离，不触发寻路）
 
 ---
@@ -88,6 +88,6 @@ description: 新增/修改实体（生物、弹射物、投影物）。覆盖实
 ## 引用文档
 
 - `document/rule/program/架构规范.md` — entity 模块职责
-- `document/rule/program/程序规范文档.md` — 高速定向弹射物的命中判定与客户端插值
-- `.claude/skills/client-rendering/SKILL.md` — 渲染器与模型细节
-- `.claude/skills/shadow-difficulty/SKILL.md` — 暗影生物难度
+- [易犯错误记录](../../../document/rule/program/易犯错误记录.md) — 高速定向弹射物的命中判定与客户端插值
+- [client-rendering](../client-rendering/SKILL.md) — 渲染器与模型细节
+- [shadow-difficulty](../shadow-difficulty/SKILL.md) — 暗影生物难度
