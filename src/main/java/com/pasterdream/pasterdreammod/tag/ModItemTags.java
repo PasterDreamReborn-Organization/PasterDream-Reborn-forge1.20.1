@@ -28,11 +28,17 @@ public class ModItemTags {
      */
     public static final TagKey<Item> PIGLIN_BARTERING_CURRENCY = create("piglin_bartering_currency");
 
-    public static TagKey<Item> create(String pName) {
+    public static final TagKey<Item> DYEDREAM_DIRT = create("dyedream_dirt");
+    public static final TagKey<Item> WHITE_COROLLA_CAN_PLACE_ON = create("white_corolla_can_place_on");
+    public static final TagKey<Item> DREAM_NOTES = create("dream_notes");
+
+    public static TagKey<Item> create(String pName)
+    {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, pName));
     }
 
-    public static TagKey<Item> createForgeTag(String pName){
+    public static TagKey<Item> createForgeTag(String pName)
+    {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", pName));
     }
 

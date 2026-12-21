@@ -2,6 +2,7 @@ package com.pasterdream.pasterdreammod.world.entity;
 
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -12,8 +13,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
@@ -52,9 +51,6 @@ public class ShadowMagicballEntity extends PathfinderMob implements GeoEntity {
     private static final double HOMING_RANGE = 24.0;   // 追踪索敌范围（方块）
     private static final double HOMING_SPEED = 0.5;    // 追踪飞行速度（方块/tick）
     private Vec3 travelDirection;                      // 无目标时保持的飞行方向
-
-    private static final TagKey<EntityType<?>> SHADOW_MOB = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("pasterdream", "shadow_mob"));
-    private static final TagKey<EntityType<?>> SPECIAL_ENTITY = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("pasterdream", "special_entity_tag"));
 
     public ShadowMagicballEntity(PlayMessages.SpawnEntity packet, Level world) {
         this(ModEntities.SHADOW_MAGICBALL.get(), world);
@@ -179,8 +175,7 @@ public class ShadowMagicballEntity extends PathfinderMob implements GeoEntity {
         List<LivingEntity> entities = level().getEntitiesOfClass(LivingEntity.class,
                 new AABB(center, center).inflate(1.5), e -> true);
         for (LivingEntity target : entities) {
-            if (!target.getType().is(SPECIAL_ENTITY) && !target.getType().is(SHADOW_MOB)
-                    && !(target instanceof Player player && (player.isCreative() || player.isSpectator()))) {
+            if (isTargetValid(target)) {
                 target.hurt(new DamageSource(level().registryAccess()
                         .registryOrThrow(Registries.DAMAGE_TYPE)
                         .getHolderOrThrow(DamageTypes.MAGIC)), skillDamage(1.33f));
@@ -200,8 +195,7 @@ public class ShadowMagicballEntity extends PathfinderMob implements GeoEntity {
             List<LivingEntity> entities = level().getEntitiesOfClass(LivingEntity.class,
                     new AABB(center, center).inflate(3.5), e -> true);
             for (LivingEntity target : entities) {
-                if (!target.getType().is(SPECIAL_ENTITY) && !target.getType().is(SHADOW_MOB)
-                        && !(target instanceof Player player && (player.isCreative() || player.isSpectator()))) {
+                if (isTargetValid(target)) {
                     target.hurt(new DamageSource(level().registryAccess()
                             .registryOrThrow(Registries.DAMAGE_TYPE)
                             .getHolderOrThrow(DamageTypes.MAGIC)), skillDamage(3.33f));
@@ -225,10 +219,7 @@ public class ShadowMagicballEntity extends PathfinderMob implements GeoEntity {
     @Nullable
     private LivingEntity findHomingTarget() {
         Vec3 center = new Vec3(getX(), getY(), getZ());
-        List<LivingEntity> entities = level().getEntitiesOfClass(LivingEntity.class,
-                new AABB(center, center).inflate(HOMING_RANGE), e -> e != this && e.isAlive()
-                        && !e.getType().is(SPECIAL_ENTITY) && !e.getType().is(SHADOW_MOB)
-                        && !(e instanceof Player player && (player.isCreative() || player.isSpectator())));
+        List<LivingEntity> entities = level().getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(HOMING_RANGE), e -> e != this && e.isAlive() && isTargetValid(e));
         if (entities.isEmpty())
             return null;
         return entities.stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(this))).orElse(null);
@@ -343,6 +334,11 @@ public class ShadowMagicballEntity extends PathfinderMob implements GeoEntity {
 
     private float skillDamage(float ratio) {
         return (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * ratio);
+    }
+
+    private boolean isTargetValid(LivingEntity target)
+    {
+        return !target.getType().is(ModEntityTypeTags.SPECIAL_ENTITY) && !target.getType().is(ModEntityTypeTags.SHADOW_MOB) && !(target instanceof Player player && (player.isCreative() || player.isSpectator()));
     }
 
     @Override
