@@ -12,8 +12,6 @@ public class ModBlockTags {
     public static final TagKey<Block> MOD_GLASS = create("glass");
     public static final TagKey<Block> STRIPPED_LOGS = createForgeTag("stripped_logs");
     public static final TagKey<Block> STRIPPED_WOOD = createForgeTag("stripped_wood");
-    public static final TagKey<Block> FORGE_GLASS_PANE = createForgeTag("glass_panes");
-    public static final TagKey<Block> FORGE_GLASS = createForgeTag("glass");
     public static final TagKey<Block> DYEDREAM_BUD_CAN_SPAWN_ON = create("dyedream_bud_can_spawn_on");
     public static final TagKey<Block> DYEDREAM_GROUND_PLANTS_CAN_SPAWN_ON = create("dyedream_ground_plants_can_spawn_on");
     public static final TagKey<Block> PLIER_PLANTS = create("plier_plants");
@@ -42,9 +40,10 @@ public class ModBlockTags {
     public static final TagKey<Block> WHITE_COROLLA_CAN_PLACE_ON = create("white_corolla_can_place_on");
     public static final TagKey<Block> FLUID_CAN_NOT_BRUSH_NOCOLLISSION_BLOCK = create("fluid_can_not_brush_nocollission_block");
 
-
-
-
+    public static final TagKey<Block> FORGE_ORES_IN_GROUND_SOUL_SOIL = createForgeTag("ores_in_ground/soul_soil");
+    public static final TagKey<Block> FORGE_ORES_IN_GROUND_CYAN_STONE = createForgeTag("ores_in_ground/cyan_stone");
+    public static final TagKey<Block> FORGE_ORES_IN_GROUND_CALCITE = createForgeTag("ores_in_ground/calcite");
+    public static final TagKey<Block> FORGE_ORES_IN_GROUND_THICK_CLOUD = createForgeTag("ores_in_ground/thick_cloud");
 
     public static TagKey<Block> create(String pName) {
         return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, pName));

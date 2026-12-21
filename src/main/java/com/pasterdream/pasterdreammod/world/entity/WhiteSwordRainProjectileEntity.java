@@ -5,14 +5,12 @@ import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
+import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.server.level.ServerLevel;
@@ -39,8 +37,6 @@ import java.util.UUID;
 
 public class WhiteSwordRainProjectileEntity extends Entity {
 
-    private static final TagKey<EntityType<?>> SHADOW_MOB = TagKey.create(Registries.ENTITY_TYPE,
-            ResourceLocation.fromNamespaceAndPath("pasterdream", "shadow_mob"));
     private static final int MAX_LIFE = 30; // 弹射物最大存活时间(tick)
     private static final double HOMING_SPEED = 1.5; // 追踪目标时的速度
     private static final double SHARPNESS_DAMAGE_MULTIPLIER = 0.5; // 锋利附魔每级伤害加成
@@ -188,7 +184,7 @@ public class WhiteSwordRainProjectileEntity extends Entity {
                 .orElse(false);
 
         // ShadowSilence 10s on shadow_mob entities — apply BEFORE damage to suppress on-hurt skills
-        if (target.getType().is(SHADOW_MOB)) {
+        if (target.getType().is(ModEntityTypeTags.SHADOW_MOB)) {
             target.addEffect(new MobEffectInstance(ModEffects.SHADOW_SILENCE.get(), 200, 0));
             target.getPersistentData().putBoolean("pasterdream:white_sword_boosted", true);
         }
@@ -204,7 +200,7 @@ public class WhiteSwordRainProjectileEntity extends Entity {
 
         // Shadow/Brooch damage multiplier
         float rainMultiplier = 1.0f;
-        if (target.getType().is(SHADOW_MOB)) {
+        if (target.getType().is(ModEntityTypeTags.SHADOW_MOB)) {
             rainMultiplier += SHADOW_DAMAGE_BONUS;
         }
         if (hasBrooch) {

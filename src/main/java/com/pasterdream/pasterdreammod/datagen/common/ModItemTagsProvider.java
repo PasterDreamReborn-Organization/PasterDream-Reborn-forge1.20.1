@@ -7,7 +7,6 @@ import com.pasterdream.pasterdreammod.tag.ModBlockTags;
 import com.pasterdream.pasterdreammod.tag.ModItemTags;
 import com.pasterdream.pasterdreammod.world.block.dreamcauldron.potion.CauldronPotionTags;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
@@ -17,6 +16,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -53,29 +53,28 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         // 玻璃板 - copy 方块标签到物品标签，再添加到 forge:glass_panes
         copy(ModBlockTags.MOD_GLASS_PANE, ModItemTags.MOD_GLASS_PANE);
-
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "glass_panes")))
+        tag(Tags.Items.GLASS_PANES)
                 .addTag(ModItemTags.MOD_GLASS_PANE);
 
         // 玻璃 - copy 方块标签到物品标签，再添加到 forge:glass
         copy(ModBlockTags.MOD_GLASS, ModItemTags.MOD_GLASS);
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "glass")))
+        tag(Tags.Items.GLASS)
                 .addTag(ModItemTags.MOD_GLASS);
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "mushrooms")))
+        tag(Tags.Items.MUSHROOMS)
                 .add(ModBlocks.PINK_MUSHROOM.get().asItem())
                 .add(ModBlocks.TALL_PINK_MUSHROOM.get().asItem())
                 .add(ModBlocks.SHADOW_FUNGUS.get().asItem());
 
         // 阴影书架兼容标签
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "bookshelves")))
+        tag(Tags.Items.BOOKSHELVES)
                 .add(ModItems.SHADOW_BOOKSHELF.get())
                 .add(ModItems.WORN_SHADOW_BOOKSHELF.get())
                 .add(ModItems.COBWEB_SHADOW_BOOKSHELF.get())
                 .add(ModItems.KEY_SHADOW_BOOKSHELF.get());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "salt")))
+        tag(ModItemTags.createForgeTag("salt"))
                 .add(ModItems.SALT.get());
 
         // 寻梦者笔记书可放入原版雕纹书架（ChiseledBookShelf 仅接受 bookshelf_books 标签的物品）
@@ -85,7 +84,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.DREAM_NOTES_LAMP_SHADOW_WORLD.get())
                 .add(ModItems.DREAM_NOTES_WIND_JOURNEY_WORLD.get());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "shadow_stones")))
+        tag(ModItemTags.createForgeTag("shadow_stones"))
                 .add(ModItems.SHADOW_STONE.get())
                 .add(ModItems.SHADOW_STONE_BRICK.get())
                 .add(ModItems.NARROW_SHADOW_STONE_BRICK.get())
@@ -93,30 +92,30 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.CRACKED_SHADOW_STONE_BRICK.get())
                 .add(ModItems.CHISELED_SHADOW_STONE_BRICK.get());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "shadow_stems")))
+        tag(ModItemTags.createForgeTag("shadow_stems"))
                 .add(ModItems.SHADOW_STEM.get())
                 .add(ModItems.SHADOW_HYPHAE.get())
                 .add(ModItems.STRIPPED_SHADOW_STEM.get())
                 .add(ModItems.STRIPPED_SHADOW_HYPHAE.get());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "flour")))
+        tag(ModItemTags.createForgeTag("flour"))
                 .add(ModItems.FLOUR.get().asItem());
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "flour/wheat")))
+        tag(ModItemTags.createForgeTag("flour/wheat"))
                 .add(ModItems.FLOUR.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "dough")))
+        tag(ModItemTags.createForgeTag("dough"))
                 .add(ModItems.DOUGH.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "dough/wheat")))
+        tag(ModItemTags.createForgeTag("dough/wheat"))
                 .add(ModItems.DOUGH.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "eggs")))
+        tag(Tags.Items.EGGS)
                 .add(ModItems.PINK_EGG.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "fruits/fig")))
+        tag(ModItemTags.createForgeTag("fruits/fig"))
                 .add(ModItems.FIG.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "cooked_eggs")))
+        tag(ModItemTags.createForgeTag("cooked_eggs"))
                 .add(ModItems.FRIED_EGG.get().asItem());
 
         tag(ItemTags.NON_FLAMMABLE_WOOD)
@@ -259,21 +258,21 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.SHADOW_FUNGUS.get());
 
         //植株底下的方块
-        tag(TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath("pasterdream", "dyedream_dirt")))
+        tag(ModItemTags.DYEDREAM_DIRT)
                 .add(ModItems.DYEDREAM_DIRT.get())
                 .add(ModItems.DYEDREAM_GRASS_BLOCK.get());
 
-        tag(TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath("pasterdream", "white_corolla_can_place_on")))
+        tag(ModItemTags.WHITE_COROLLA_CAN_PLACE_ON)
                 .add(Items.SNOW_BLOCK)
                 .addTag(ItemTags.DIRT);
 
-        tag(TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath("pasterdream", "dream_notes")))
+        tag(ModItemTags.DREAM_NOTES)
                 .add(ModItems.DREAM_NOTES_DYEDREAM_WORLD.get())
                 .add(ModItems.DREAM_NOTES_LAMP_SHADOW_WORLD.get())
                 .add(ModItems.DREAM_NOTES_WIND_JOURNEY_WORLD.get())
                 .add(ModItems.BLUE_PRINT.get());
 
-        tag(TagKey.create(BuiltInRegistries.ITEM.key(), ResourceLocation.fromNamespaceAndPath("forge", "pen")))
+        tag(ModItemTags.createForgeTag("pen"))
                 .add(ModItems.FEATHER_PEN.get());
 
         // 技能冷却标签，该标签下的武器共用冷却
@@ -327,7 +326,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.FOX_FOOD)
                 .add(ModItems.DYEDREAM_FRUIT.get());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "fruits")))
+        tag(ModItemTags.createForgeTag("fruits"))
                 .add(ModItems.DYEDREAM_FRUIT.get())
                 .add(ModItems.SLUMBER_PALM.get())
                 .add(ModItems.FIG.get());
@@ -339,7 +338,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.AARONCOS_MUSIC_DISC.get())
                 .add(ModItems.WIND_JOURNEY_MUSIC_DISC.get());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "enhance_stone")))
+        tag(ModItemTags.createForgeTag("enhance_stone"))
                 .add(Items.AIR)
                 .add(ModItems.ATTACK_ENHANCE_STONE.get())
                 .add(ModItems.LUCK_ENHANCE_STONE.get());
@@ -369,7 +368,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Items.FERMENTED_SPIDER_EYE);
 
         //金属锭标签
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots")))
+        tag(Tags.Items.INGOTS)
                 .add(ModItems.TITANIUM_INGOT.get().asItem())
                 .add(ModItems.MOLTEN_GOLD_INGOT.get().asItem())
                 .add(ModItems.RAW_DYEDREAM_ALLOY_INGOT.get().asItem())
@@ -380,35 +379,35 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.SHADOW_ALLOY_INGOT.get().asItem())
                 .add(ModItems.MELT_DREAM_AURORIAN_STEEL_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/titanium")))
+        tag(ModItemTags.createForgeTag("ingots/titanium"))
                 .add(ModItems.TITANIUM_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/molten_gold")))
+        tag(ModItemTags.createForgeTag("ingots/molten_gold"))
                 .add(ModItems.MOLTEN_GOLD_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/raw_dyedream_alloy")))
+        tag(ModItemTags.createForgeTag("ingots/raw_dyedream_alloy"))
                 .add(ModItems.RAW_DYEDREAM_ALLOY_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/dyedream_alloy")))
+        tag(ModItemTags.createForgeTag("ingots/dyedream_alloy"))
                 .add(ModItems.DYEDREAM_ALLOY_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/congeal_wind_iron")))
+        tag(ModItemTags.createForgeTag("ingots/congeal_wind_iron"))
                 .add(ModItems.CONGEAL_WIND_IRON_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/fluffy_wind_alloy")))
+        tag(ModItemTags.createForgeTag("ingots/fluffy_wind_alloy"))
                 .add(ModItems.FLUFFY_WIND_ALLOY_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/black_metal")))
+        tag(ModItemTags.createForgeTag("ingots/black_metal"))
                 .add(ModItems.BLACK_METAL_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/shadow_alloy")))
+        tag(ModItemTags.createForgeTag("ingots/shadow_alloy"))
                 .add(ModItems.SHADOW_ALLOY_INGOT.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots/melt_dream_aurorian_steel")))
+        tag(ModItemTags.createForgeTag("ingots/melt_dream_aurorian_steel"))
                 .add(ModItems.MELT_DREAM_AURORIAN_STEEL_INGOT.get().asItem());
 
         //金属块标签
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks")))
+        tag(Tags.Items.STORAGE_BLOCKS)
                 .add(ModItems.TITANIUM_BLOCK.get().asItem())
                 .add(ModItems.MOLTEN_GOLD_BLOCK.get().asItem())
                 .add(ModItems.DYEDREAM_ALLOY_BLOCK.get().asItem())
@@ -421,41 +420,41 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.RAW_TITANIUM_BLOCK.get().asItem())
                 .add(ModItems.CHARGED_AMETHYST_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/titanium")))
+        tag(ModItemTags.createForgeTag("storage_blocks/titanium"))
                 .add(ModItems.TITANIUM_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/molten_gold")))
+        tag(ModItemTags.createForgeTag("storage_blocks/molten_gold"))
                 .add(ModItems.MOLTEN_GOLD_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/dyedream_alloy")))
+        tag(ModItemTags.createForgeTag("storage_blocks/dyedream_alloy"))
                 .add(ModItems.DYEDREAM_ALLOY_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/congeal_wind_iron")))
+        tag(ModItemTags.createForgeTag("storage_blocks/congeal_wind_iron"))
                 .add(ModItems.CONGEAL_WIND_IRON_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/fluffy_wind_alloy")))
+        tag(ModItemTags.createForgeTag("storage_blocks/fluffy_wind_alloy"))
                 .add(ModItems.FLUFFY_WIND_ALLOY_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/black_metal")))
+        tag(ModItemTags.createForgeTag("storage_blocks/black_metal"))
                 .add(ModItems.BLACK_METAL_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/dyedream_bud")))
+        tag(ModItemTags.createForgeTag("storage_blocks/dyedream_bud"))
                 .add(ModItems.DYEDREAM_BUD_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/congral_wind")))
+        tag(ModItemTags.createForgeTag("storage_blocks/congral_wind"))
                 .add(ModItems.CONGEAL_WIND_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/wind_runner_crystal")))
+        tag(ModItemTags.createForgeTag("storage_blocks/wind_runner_crystal"))
                 .add(ModItems.WIND_RUNNER_CRYSTAL_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/raw_titanium")))
+        tag(ModItemTags.createForgeTag("storage_blocks/raw_titanium"))
                 .add(ModItems.RAW_TITANIUM_BLOCK.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/charged_amethyst")))
+        tag(ModItemTags.createForgeTag("storage_blocks/charged_amethyst"))
                 .add(ModItems.CHARGED_AMETHYST_BLOCK.get().asItem());
 
         //金属粒标签
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets")))
+        tag(Tags.Items.NUGGETS)
                 .add(ModItems.TITANIUM_NUGGET.get().asItem())
                 .add(ModItems.MOLTEN_GOLD_NUGGET.get().asItem())
                 .add(ModItems.DYEDREAM_ALLOY_NUGGET.get().asItem())
@@ -463,26 +462,26 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.BLACK_METAL_NUGGET.get().asItem())
                 .add(ModItems.DYEDREAM_BUD_NUGGET.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets/titanium")))
+        tag(ModItemTags.createForgeTag("nuggets/titanium"))
                 .add(ModItems.TITANIUM_NUGGET.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets/molten_gold")))
+        tag(ModItemTags.createForgeTag("nuggets/molten_gold"))
                 .add(ModItems.MOLTEN_GOLD_NUGGET.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets/dyedream_alloy")))
+        tag(ModItemTags.createForgeTag("nuggets/dyedream_alloy"))
                 .add(ModItems.DYEDREAM_ALLOY_NUGGET.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets/congeal_wind_iron")))
+        tag(ModItemTags.createForgeTag("nuggets/congeal_wind_iron"))
                 .add(ModItems.CONGEAL_WIND_IRON_NUGGET.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets/black_metal")))
+        tag(ModItemTags.createForgeTag("nuggets/black_metal"))
                 .add(ModItems.BLACK_METAL_NUGGET.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "nuggets/dyedream_bud")))
+        tag(ModItemTags.createForgeTag("nuggets/dyedream_bud"))
                 .add(ModItems.DYEDREAM_BUD_NUGGET.get().asItem());
 
         //矿石标签
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores")))
+        tag(Tags.Items.ORES)
                 .add(ModItems.DEEPSLATE_TITANIUM_ORE.get().asItem())
                 .add(ModItems.MOLTEN_GOLD_ORE.get().asItem())
                 .add(ModItems.SOUL_ORE.get().asItem())
@@ -501,19 +500,19 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.CALCITE_EMERALD_ORE.get().asItem())
                 .add(ModItems.CONGEAL_WIND_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/deepslate")))
+        tag(Tags.Items.ORES_IN_GROUND_DEEPSLATE)
                 .add(ModItems.DEEPSLATE_TITANIUM_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/netherrack")))
+        tag(Tags.Items.ORES_IN_GROUND_NETHERRACK)
                 .add(ModItems.MOLTEN_GOLD_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/soul_soil")))
+        tag(ModItemTags.createForgeTag("ores_in_ground/soul_soil"))
                 .add(ModItems.SOUL_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/cyan_stone")))
+        tag(ModItemTags.createForgeTag("ores_in_ground/cyan_stone"))
                 .add(ModItems.WIND_RUNNER_CRYSTAL_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/calcite")))
+        tag(ModItemTags.createForgeTag("ores_in_ground/calcite"))
                 .add(ModItems.DYEDREAM_QUARTZ_ORE.get().asItem())
                 .add(ModItems.DYEDREAM_DUST_ORE.get().asItem())
                 .add(ModItems.AMBER_CANDY_ORE.get().asItem())
@@ -527,10 +526,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.CALCITE_DIAMOND_ORE.get().asItem())
                 .add(ModItems.CALCITE_EMERALD_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/thick_cloud")))
+        tag(ModItemTags.createForgeTag("ores_in_ground/ores_in_ground"))
                 .add(ModItems.CONGEAL_WIND_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ore_rates/singular")))
+        tag(Tags.Items.ORE_RATES_SINGULAR)
                 .add(ModItems.DEEPSLATE_TITANIUM_ORE.get().asItem())
                 .add(ModItems.MOLTEN_GOLD_ORE.get().asItem())
                 .add(ModItems.WIND_RUNNER_CRYSTAL_ORE.get().asItem())
@@ -541,7 +540,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.CALCITE_DIAMOND_ORE.get().asItem())
                 .add(ModItems.CALCITE_EMERALD_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ore_rates/dense")))
+        tag(Tags.Items.ORE_RATES_DENSE)
                 .add(ModItems.SOUL_ORE.get().asItem())
                 .add(ModItems.DYEDREAM_QUARTZ_ORE.get().asItem())
                 .add(ModItems.DYEDREAM_DUST_ORE.get().asItem())
@@ -551,64 +550,64 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.CALCITE_LAPIS_ORE.get().asItem())
                 .add(ModItems.CONGEAL_WIND_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/titanium")))
+        tag(ModItemTags.createForgeTag("ores/titanium"))
                 .add(ModItems.DEEPSLATE_TITANIUM_ORE.get().asItem())
                 .add(ModItems.TITANIUM_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/molten_gold")))
+        tag(ModItemTags.createForgeTag("ores/molten_gold"))
                 .add(ModItems.MOLTEN_GOLD_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/soul_dust")))
+        tag(ModItemTags.createForgeTag("ores/soul_dust"))
                 .add(ModItems.SOUL_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/wind_runner_crystal")))
+        tag(ModItemTags.createForgeTag("ores/wind_runner_crystal"))
                 .add(ModItems.WIND_RUNNER_CRYSTAL_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/dyedream_quartz")))
+        tag(ModItemTags.createForgeTag("ores/dyedream_quartz"))
                 .add(ModItems.DYEDREAM_QUARTZ_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/dyedream_dust")))
+        tag(ModItemTags.createForgeTag("ores/dyedream_dust"))
                 .add(ModItems.DYEDREAM_DUST_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/amber_candy")))
+        tag(ModItemTags.createForgeTag("ores/amber_candy"))
                 .add(ModItems.AMBER_CANDY_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/coal")))
+        tag(ModItemTags.createForgeTag("ores/congeal_wind"))
+            .add(ModItems.CONGEAL_WIND_ORE.get().asItem());
+
+        tag(Tags.Items.ORES_COAL)
                 .add(ModItems.CALCITE_COAL_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/iron")))
+        tag(Tags.Items.ORES_IRON)
                 .add(ModItems.CALCITE_IRON_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/copper")))
+        tag(Tags.Items.ORES_COPPER)
                 .add(ModItems.CALCITE_COPPER_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/gold")))
+        tag(Tags.Items.ORES_GOLD)
                 .add(ModItems.CALCITE_GOLD_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/redstone")))
+        tag(Tags.Items.ORES_REDSTONE)
                 .add(ModItems.CALCITE_REDSTONE_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/lapis")))
+        tag(Tags.Items.ORES_LAPIS)
                 .add(ModItems.CALCITE_LAPIS_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/diamond")))
+        tag(Tags.Items.ORES_DIAMOND)
                 .add(ModItems.CALCITE_DIAMOND_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/emerald")))
+        tag(Tags.Items.ORES_EMERALD)
                 .add(ModItems.CALCITE_EMERALD_ORE.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores/congeal_wind")))
-                .add(ModItems.CONGEAL_WIND_ORE.get().asItem());
-
         //粗矿
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "raw_materials")))
+        tag(Tags.Items.RAW_MATERIALS)
                 .add(ModItems.RAW_TITANIUM.get().asItem())
                 .add(ModItems.RAW_MOLTEN_GOLD.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "raw_materials/titanium")))
+        tag(ModItemTags.createForgeTag("raw_materials/titanium"))
                 .add(ModItems.RAW_TITANIUM.get().asItem());
 
-        tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "raw_materials/molten_gold")))
+        tag(ModItemTags.createForgeTag("raw_materials/molten_gold"))
                 .add(ModItems.RAW_MOLTEN_GOLD.get().asItem());
 
         //猪灵交易货币：金锭 + 炙焰金锭（以后加货币只需往标签里补物品）

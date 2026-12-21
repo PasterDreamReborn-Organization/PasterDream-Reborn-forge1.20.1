@@ -2,16 +2,11 @@ package com.pasterdream.pasterdreammod.datagen.common;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.tag.ModBlockTags;
 import com.pasterdream.pasterdreammod.util.BuildingBlockFamily;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.BlockTagsProvider;
@@ -361,7 +356,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.FLUFFY_WIND_ALLOY_BLOCK.get())
                 .add(ModBlocks.BLACK_METAL_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks")))
+        tag(Tags.Blocks.STORAGE_BLOCKS)
                 .add(ModBlocks.TITANIUM_BLOCK.get())
                 .add(ModBlocks.MOLTEN_GOLD_BLOCK.get())
                 .add(ModBlocks.DYEDREAM_ALLOY_BLOCK.get())
@@ -374,37 +369,37 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.RAW_TITANIUM_BLOCK.get())
                 .add(ModBlocks.CHARGED_AMETHYST_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/titanium")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/titanium"))
                 .add(ModBlocks.TITANIUM_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/molten_gold")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/molten_gold"))
                 .add(ModBlocks.MOLTEN_GOLD_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/dyedream_alloy")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/dyedream_alloy"))
                 .add(ModBlocks.DYEDREAM_ALLOY_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/congeal_wind_iron")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/congeal_wind_iron"))
                 .add(ModBlocks.CONGEAL_WIND_IRON_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/fluffy_wind_alloy")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/fluffy_wind_alloy"))
                 .add(ModBlocks.FLUFFY_WIND_ALLOY_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/black_metal")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/black_metal"))
                 .add(ModBlocks.BLACK_METAL_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/dyedream_bud")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/dyedream_bud"))
                 .add(ModBlocks.DYEDREAM_BUD_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/congral_wind")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/congral_wind"))
                 .add(ModBlocks.CONGEAL_WIND_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/wind_runner_crystal")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/wind_runner_crystal"))
                 .add(ModBlocks.WIND_RUNNER_CRYSTAL_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/raw_titanium")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/raw_titanium"))
                 .add(ModBlocks.RAW_TITANIUM_BLOCK.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "storage_blocks/charged_amethyst")))
+        tag(ModBlockTags.createForgeTag("storage_blocks/charged_amethyst"))
                 .add(ModBlocks.CHARGED_AMETHYST_BLOCK.get());
 
         tag(Tags.Blocks.ORES)
@@ -427,19 +422,19 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CALCITE_EMERALD_ORE.get())
                 .add(ModBlocks.CONGEAL_WIND_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/deepslate")))
+        tag(Tags.Blocks.ORES_IN_GROUND_DEEPSLATE)
                 .add(ModBlocks.DEEPSLATE_TITANIUM_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/netherrack")))
+        tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK)
                 .add(ModBlocks.MOLTEN_GOLD_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/soul_soil")))
+        tag(ModBlockTags.FORGE_ORES_IN_GROUND_SOUL_SOIL)
                 .add(ModBlocks.SOUL_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/cyan_stone")))
+        tag(ModBlockTags.FORGE_ORES_IN_GROUND_CYAN_STONE)
                 .add(ModBlocks.WIND_RUNNER_CRYSTAL_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/calcite")))
+        tag(ModBlockTags.FORGE_ORES_IN_GROUND_CALCITE)
                 .add(ModBlocks.DYEDREAM_QUARTZ_ORE.get())
                 .add(ModBlocks.DYEDREAM_DUST_ORE.get())
                 .add(ModBlocks.AMBER_CANDY_ORE.get())
@@ -453,10 +448,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CALCITE_DIAMOND_ORE.get())
                 .add(ModBlocks.CALCITE_EMERALD_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores_in_ground/thick_cloud")))
+        tag(ModBlockTags.FORGE_ORES_IN_GROUND_THICK_CLOUD)
                 .add(ModBlocks.CONGEAL_WIND_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ore_rates/singular")))
+        tag(Tags.Blocks.ORE_RATES_SINGULAR)
                 .add(ModBlocks.DEEPSLATE_TITANIUM_ORE.get())
                 .add(ModBlocks.MOLTEN_GOLD_ORE.get())
                 .add(ModBlocks.WIND_RUNNER_CRYSTAL_ORE.get())
@@ -467,7 +462,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CALCITE_DIAMOND_ORE.get())
                 .add(ModBlocks.CALCITE_EMERALD_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ore_rates/dense")))
+        tag(Tags.Blocks.ORE_RATES_DENSE)
                 .add(ModBlocks.SOUL_ORE.get())
                 .add(ModBlocks.DYEDREAM_QUARTZ_ORE.get())
                 .add(ModBlocks.DYEDREAM_DUST_ORE.get())
@@ -477,54 +472,54 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CALCITE_LAPIS_ORE.get())
                 .add(ModBlocks.CONGEAL_WIND_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/titanium")))
+        tag(ModBlockTags.createForgeTag("ores/titanium"))
                 .add(ModBlocks.DEEPSLATE_TITANIUM_ORE.get())
                 .add(ModBlocks.TITANIUM_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/molten_gold")))
+        tag(ModBlockTags.createForgeTag("ores/molten_gold"))
                 .add(ModBlocks.MOLTEN_GOLD_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/soul_dust")))
+        tag(ModBlockTags.createForgeTag("ores/soul_dust"))
                 .add(ModBlocks.SOUL_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/wind_runner_crystal")))
+        tag(ModBlockTags.createForgeTag("ores/wind_runner_crystal"))
                 .add(ModBlocks.WIND_RUNNER_CRYSTAL_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/dyedream_quartz")))
+        tag(ModBlockTags.createForgeTag("ores/dyedream_quartz"))
                 .add(ModBlocks.DYEDREAM_QUARTZ_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/dyedream_dust")))
+        tag(ModBlockTags.createForgeTag("ores/dyedream_dust"))
                 .add(ModBlocks.DYEDREAM_DUST_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/amber_candy")))
+        tag(ModBlockTags.createForgeTag("ores/amber_candy"))
                 .add(ModBlocks.AMBER_CANDY_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/coal")))
+        tag(ModBlockTags.createForgeTag("ores/congeal_wind"))
+                .add(ModBlocks.CONGEAL_WIND_ORE.get());
+
+        tag(Tags.Blocks.ORES_COAL)
                 .add(ModBlocks.CALCITE_COAL_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/iron")))
+        tag(Tags.Blocks.ORES_IRON)
                 .add(ModBlocks.CALCITE_IRON_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/copper")))
+        tag(Tags.Blocks.ORES_COPPER)
                 .add(ModBlocks.CALCITE_COPPER_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/gold")))
+        tag(Tags.Blocks.ORES_GOLD)
                 .add(ModBlocks.CALCITE_GOLD_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/redstone")))
+        tag(Tags.Blocks.ORES_REDSTONE)
                 .add(ModBlocks.CALCITE_REDSTONE_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/lapis")))
+        tag(Tags.Blocks.ORES_LAPIS)
                 .add(ModBlocks.CALCITE_LAPIS_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/diamond")))
+        tag(Tags.Blocks.ORES_DIAMOND)
                 .add(ModBlocks.CALCITE_DIAMOND_ORE.get());
 
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/emerald")))
+        tag(Tags.Blocks.ORES_EMERALD)
                 .add(ModBlocks.CALCITE_EMERALD_ORE.get());
-
-        tag(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", "ores/congeal_wind")))
-                .add(ModBlocks.CONGEAL_WIND_ORE.get());
 
         tag(BlockTags.STAIRS)
                 .add(ModBlocks.DYEDREAM_QUARTZ_BLOCK_STAIRS.get());
@@ -690,7 +685,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CARVE_CLARITY_GLASS_PANE.get())
                 .add(ModBlocks.FRAME_CLARITY_GLASS_PANE.get());
 
-        tag(ModBlockTags.FORGE_GLASS_PANE)
+        tag(Tags.Blocks.GLASS_PANES)
                 .addTag(ModBlockTags.MOD_GLASS_PANE);
 
         tag(ModBlockTags.MOD_GLASS)
@@ -701,7 +696,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CARVE_CLARITY_GLASS.get())
                 .add(ModBlocks.FRAME_CLARITY_GLASS.get());
 
-        tag(ModBlockTags.FORGE_GLASS)
+        tag(Tags.Blocks.GLASS)
                 .addTag(ModBlockTags.MOD_GLASS);
 
 
@@ -709,11 +704,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.CLIMBABLE)
                 .add(ModBlocks.DYEDREAM_VINE.get());
 
-        tag(TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath("pasterdream", "dyedream_dirt")))
+        tag(ModBlockTags.DYEDREAM_DIRT)
                 .add(ModBlocks.DYEDREAM_DIRT.get())
                 .add(ModBlocks.DYEDREAM_GRASS_BLOCK.get());
 
-        tag(TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath("pasterdream", "white_corolla_can_place_on")))
+        tag(ModBlockTags.WHITE_COROLLA_CAN_PLACE_ON)
                 .add(Blocks.SNOW_BLOCK)
                 .addTag(BlockTags.DIRT);
 
@@ -788,13 +783,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.DYEDREAM_CRACK.get());
 
         //不可被流体破坏的无碰撞箱方块
-        tag(TagKey.create(BuiltInRegistries.BLOCK.key(), ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "fluid_can_not_brush_nocollission_block")))
+        tag(ModBlockTags.FLUID_CAN_NOT_BRUSH_NOCOLLISSION_BLOCK)
                 .add(ModBlocks.DYEDREAM_CRACK.get())
                 .add(ModBlocks.DYEDREAM_WORLD_PORTAL.get())
                 .add(ModBlocks.THE_ENDLESS_BOOK_OF_DREAM_SEEKERS.get())
                 .add(ModBlocks.BIG_BUBBLE.get())
                 .add(ModBlocks.SHADOW_VORTEX.get());
-      
+
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.LIFE_CRYSTAL.get())
                 .add(ModBlocks.GOLDEN_FOX_SCULPTURE.get())
