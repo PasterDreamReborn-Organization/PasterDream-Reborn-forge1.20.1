@@ -1,6 +1,6 @@
 ---
 name: curio
-description: 新增/修改饰品（Curios）。覆盖 ICurioItem 实现、ModRarities 品质、被动处理器、插槽标签维护、效果实现方式选择。当用户要加饰品、改饰品效果、调整饰品槽位时使用。
+description: 新增或排查 Curios 饰品、ICurioItem、槽位标签、重复佩戴限制、属性加成与被动效果，包括重进存档后饰品掉回背包。仅修改饰品配方用 recipe-container。
 ---
 
 # 饰品系统（Curios）
@@ -25,7 +25,7 @@ description: 新增/修改饰品（Curios）。覆盖 ICurioItem 实现、ModRar
 | 方式 | 适用场景 | 注意 |
 |------|---------|------|
 | `getAttributeModifiers()` | 静态属性加成 | 自动生成 tooltip，**不要**再手动加描述 |
-| `curioTick()` | 每 tick 持续效果 | 检查 `!level.isClientSide()`；生命恢复等周期效果有最短生效时长，续期写法定式见 `程序规范文档` 易犯错误记录「生命恢复等周期效果…」 |
+| `curioTick()` | 每 tick 持续效果 | 检查 `!level.isClientSide()`；生命恢复等周期效果有最短生效时长，续期写法见[易犯错误记录](../../../document/rule/program/易犯错误记录.md)「生命恢复等周期效果存在『最短生效时长』」 |
 | `onEquip()` / `onUnequip()` | 装备/卸下一次属性变更 | `AttributeInstance.addPermanentModifier/removeModifier` |
 | `makesPiglinsNeutral()` | 猪灵中立 | 仅覆写，无额外 tooltip |
 | `canEquip()` | 禁止重复装备同类饰品 | 直接 `return CurioEquipHelper.allowsSingleCopy(slotContext, stack);`（**不要**自己写 `findFirstCurio().isEmpty()`，见下方警告） |
@@ -44,6 +44,8 @@ description: 新增/修改饰品（Curios）。覆盖 ICurioItem 实现、ModRar
 ---
 
 ## 配方
+
+涉及合成返还、保留 NBT 或 JEI 展示时，参见 [recipe-container](../recipe-container/SKILL.md)。
 
 - 统一写入 `curioRecipes()` 方法（独立于 `othersRecipes`）
 - 胚胎原胚配方（钛金粒 + 灵魂精华）、升级配方（原胚 + 特定材料）
@@ -69,4 +71,4 @@ description: 新增/修改饰品（Curios）。覆盖 ICurioItem 实现、ModRar
 ## 引用文档
 
 - `document/rule/program/架构规范.md` — Curios 集成规范
-- `.claude/skills/port-content/SKILL.md` — 搬运流程中的饰品章节
+- [port-content](../port-content/SKILL.md) — 搬运流程中的饰品章节

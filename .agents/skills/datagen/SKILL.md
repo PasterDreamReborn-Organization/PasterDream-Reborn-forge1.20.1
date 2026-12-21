@@ -1,6 +1,6 @@
 ---
 name: datagen
-description: 数据生成器（runData）。覆盖所有 Provider（方块状态、战利品表、标签、物品模型、配方、语言、进度、世界生成）的职责与约束。当用户要跑数据生成、加 Provider、改标签/模型/配方生成逻辑时使用。
+description: 运行或排查 runData，新增或修改数据生成 Provider，处理生成的方块状态、模型、标签、战利品表、配方、进度、世界生成或中英文翻译。手写的 Curios 槽位、粒子和音效 JSON 由对应领域处理。
 ---
 
 # 数据生成器（Datagen）
@@ -9,7 +9,9 @@ description: 数据生成器（runData）。覆盖所有 Provider（方块状态
 
 ---
 
-## Provider 清单
+## 常用 Provider
+
+先查 `ModDataGenerator` 中的注册和输出端。只修改配方规则、进度条件或地物配置时，先看 [recipe-container](../recipe-container/SKILL.md)、[advancement-notes](../advancement-notes/SKILL.md) 或 [worldgen](../worldgen/SKILL.md) 中对应的实现。
 
 | Provider | 职责 |
 |----------|------|
@@ -37,7 +39,7 @@ description: 数据生成器（runData）。覆盖所有 Provider（方块状态
 - 标签常量定义在 `tag/`（`ModBlockTags`、`ModItemTags`、`ModEntityTypeTags`），Provider 引用常量
 - 配方工具 `datagen/util/RecipeHelpers.java`（`plankFamilyRecipes` / `storageCompress` / `storageDecompress`）
 - 战利品工具 `datagen/util/LootHelpers.java`
-- 容器配方平衡见 `.claude/skills/recipe-container/SKILL.md`
+- 容器配方平衡见 [recipe-container](../recipe-container/SKILL.md)
 - 粒子纹理、音效、饰品槽位标签、Curios 标签**不走 datagen**，手动维护
 - 翻译值不用格式化代码控制颜色，用 `.rarity()`
 
@@ -49,7 +51,7 @@ description: 数据生成器（runData）。覆盖所有 Provider（方块状态
 ./gradlew runData
 ```
 
-生成后检查 `src/generated/` 下的 JSON。
+生成后核对 `src/generated/` 下目标 JSON 的命名空间、ID 和内容。语言或配方变更分别运行 `python tools/check_lang.py` 或 `python tools/check_item_ids.py`。
 
 ---
 

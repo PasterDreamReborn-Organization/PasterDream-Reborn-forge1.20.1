@@ -1,6 +1,6 @@
 ---
 name: recipe-container
-description: 新增/修改配方或容器类工艺方块（陶盆、梦之釜、研钵、研究台、梦蓄器、酿造、金狐交易）。覆盖通用配方框架、容器配方平衡、NBT 保留配方、JEI 兼容。当用户要加配方、做容器方块、处理带 craftRemainder 容器的合成配方时使用。
+description: 新增、调整或排查合成与加工配方、工艺方块、容器返还与平衡、NBT 保留、酿造、金狐交易或 JEI 展示。仅改普通储物界面或通用数据生成流程时无需使用。
 ---
 
 # 配方与容器系统
@@ -73,7 +73,9 @@ description: 新增/修改配方或容器类工艺方块（陶盆、梦之釜、
 
 ---
 
-## 实现步骤
+## 新增配方类型
+
+沿用现有类型时，从 `ModRecipesProvider` 和对应的配方辅助方法入手。涉及生成器注册或输出异常时查 [datagen](../datagen/SKILL.md)。
 
 1. 定义配方类（无特殊逻辑复用 `genericrecipe` 基类，有特殊逻辑新建）
 2. 序列化器在 `init/ModRecipes.java` 注册

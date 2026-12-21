@@ -1,11 +1,11 @@
 ---
 name: skill-system
-description: 新增/修改玩家技能（以瞬身术 Blink 为参考架构）。覆盖按键绑定→网络包→技能核心→特效处理→效果标记的完整链路。当用户要加主动技能、改技能冷却/消耗/范围时使用。
+description: 实现或排查游戏内主动技能与武器战技，处理瞬身术、按键发包、命中触发、冷却缩减、战技锁定、消耗与范围。维护 AI 技能目录、SKILL.md 或触发描述时不使用。
 ---
 
 # 玩家技能系统
 
-瞬身术（Blink）是首个实现的技能，作为所有新技能的参考架构。链路：
+先定位触发入口。武器战技从物品交互、命中或挥砍处理入手，核对下方的锁定与共享冷却约束。按键技能以瞬身术（Blink）为例，调用链如下。
 
 ```
 ModKeyMappings (按键) → BlinkPacket (网络) → BlinkSkill (逻辑) → EvasionEffectHandler (特效)
@@ -39,7 +39,7 @@ ModKeyMappings (按键) → BlinkPacket (网络) → BlinkSkill (逻辑) → Eva
 
 ---
 
-## 新技能实现步骤
+## 新增按键技能
 
 1. `init/ModKeyMappings.java` 注册按键
 2. `init/ModAttributes.java` 定义技能参数属性
@@ -67,4 +67,5 @@ ModKeyMappings (按键) → BlinkPacket (网络) → BlinkSkill (逻辑) → Eva
 
 ## 引用文档
 
+- [易犯错误记录](../../../document/rule/program/易犯错误记录.md) — 战技共享冷却、蓄势与锁定检查
 - `document/rule/program/架构规范.md` — 技能系统架构段

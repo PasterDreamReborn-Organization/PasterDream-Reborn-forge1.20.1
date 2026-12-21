@@ -1,14 +1,16 @@
 ---
 name: port-content
-description: 从源模组搬运方块、物品、工具、护甲、实体到重置模组。覆盖全流程：分析→映射→注册→渲染→数据生成→材质→语言→物品栏→配方→测试。
+description: 将原版 PasterDream 已实装的方块、物品、装备、饰品、实体、维度或进度迁入重置版时，核对旧实现、ID 映射和资源依赖。全新设计、原作废案和单纯查阅旧代码不走搬运流程。
 ---
 
 # 搬运流程
 
-> 本 skill 是跨系统的「搬运」总流程编排。搬运到具体系统时，配合对应系统 skill 获取领域细节：
-> [[recipe-container]]（配方/容器）、[[curio]]（饰品）、[[entity]]（实体）、[[worldgen]]（世界生成）、[[advancement-notes]]（进度/笔记）、[[capability]]（能力）、[[skill-system]]（技能）、[[shadow-difficulty]]（暗影难度）、[[datagen]]（数据生成）、[[client-rendering]]（渲染/粒子/音效）、[[mixin]]（Mixin 注入）。
+先核对 `document/design/策划文档.md` §六。按搬运对象选择下列步骤，保留 ID 登记、适用的资源检查与验证。仅做搬运评估时，列出依赖与差异即可。
 
-严格按以下步骤执行，不要跳过。
+- 物品与玩法按需查 [curio](../curio/SKILL.md)、[recipe-container](../recipe-container/SKILL.md)、[capability](../capability/SKILL.md)、[skill-system](../skill-system/SKILL.md)。
+- 生物与维度按需查 [entity](../entity/SKILL.md)、[shadow-difficulty](../shadow-difficulty/SKILL.md)、[worldgen](../worldgen/SKILL.md)。
+- 涉及进度时，在运行数据生成前完成步骤 15，参见 [advancement-notes](../advancement-notes/SKILL.md)。
+- 资源和生成器分别查 [client-rendering](../client-rendering/SKILL.md) 与 [datagen](../datagen/SKILL.md)。需要评估注入时查 [mixin](../mixin/SKILL.md)。
 
 ---
 
@@ -37,13 +39,14 @@ description: 从源模组搬运方块、物品、工具、护甲、实体到重�
 - 旧 ID 中的 `armor` 字段应删除（`copper_armor_helmet` → `copper_helmet`）
 - 工具/护甲的材料 ID 保持一致性（如 `molten_gold_sword` / `molten_gold_helmet`）
 - 旧 MCreator ID 中的 word glueing（如 `moltengold`）应加下划线（→ `molten_gold`）
-- 用minecraft-dev-mcp判断没有必要的覆写
+- 对照当前版本的基类源码判断覆写是否必要，可用时借助 minecraft-dev-mcp 查询。
+
 ---
 
 ## 步骤 3：登记 ID 映射
 
 - 写入 `document/design/ID映射表.md`
-- 运行 `cd tools && python generate_id_mapping.py` 刷新 `mapping.json`
+- 在 `tools/` 下运行 `python generate_id_mapping.py` 刷新 `mapping.json`
 - **完全新设计 / 原作废案**（非搬运）**不**登记映射表，改登记 `document/design/新内容列表.md`
 
 ---
@@ -149,7 +152,7 @@ description: 从源模组搬运方块、物品、工具、护甲、实体到重�
   - 网络数据包 → `network/skill/`
   - 技能核心逻辑 → `world/skill/`
   - 效果标记 → `world/effect/`
-- 新技能遵循相同链路
+- 按键技能沿用上述链路。武器战技先定位物品交互、命中或挥砍入口，检查锁定和共享冷却。
 
 ---
 
@@ -207,7 +210,7 @@ description: 从源模组搬运方块、物品、工具、护甲、实体到重�
 
 - 源材质中文拼音 → 重命名为注册 ID 对应英文名
 - 复制到 `assets/pasterdream/textures/block/` 或 `textures/item/`
-- 实体纹理：非 GeckoLib → `textures/entities/`，GeckoLib → `textures/entity/`
+- 实体纹理放在 `textures/entities/`，核对模型或渲染器返回的资源路径（含 GeckoLib）
 - 如为动画纹理，同步复制同名 `.mcmeta` 文件
 - **新增或重绘**的纹理同步登记 `src/main/resources/ASSETS_MANIFEST.md`（纯重命名/直接搬运的原模组纹理不登记）
 
@@ -274,7 +277,7 @@ description: 从源模组搬运方块、物品、工具、护甲、实体到重�
 - ID、材质语义化命名，禁止中文拼音
 - 不确定的重命名先问用户
 - 翻译值不用格式化代码，用 Rarity 控制颜色
-- 技能系统遵循：按键绑定 → 网络包 → 技能核心 → 特效处理 → 效果标记 的链路
+- 按键技能遵循：按键绑定 → 网络包 → 技能核心 → 特效处理 → 效果标记 的链路
 
 ---
 
@@ -366,55 +369,8 @@ description: 从源模组搬运方块、物品、工具、护甲、实体到重�
 | 读取笔记 | `ReadDreamNoteTrigger.TriggerInstance.forContent("noteContentKey")` |
 | 自定义事件 | 见 `advancement/critereon/` 下的自定义 Trigger |
 
-### 15.3 笔记分发模式
+### 15.3 核对奖励与笔记
 
-**模式 A：获得物品 → 得进度 → 发笔记（`AdvancementEvent` 驱动）**
+对照 [advancement-notes](../advancement-notes/SKILL.md) 区分物品获取、食用、读取笔记与事件直接授予。逐项核对旧进度的奖励、触发时机与前置条件，尤其是隐藏进度和睡眠发书流程。
 
-- 适用：原作隐藏进度由 `inventory_changed` 触发且有 loot reward 发笔记
-- 在 `PlayerEvents.java` 的 `ADVANCEMENT_NOTE_CONTENT` 映射中注册：`进度ID → contentKey`
-- `onAdvancementEarned` 自动查表发放笔记 + 消息
-- 消息 key 由进度 ID 动态拼接：`message.pasterdream.<path用.替换/>.found_note`
-- 示例：`pure_and_flawless`（whiteCorolla）、`dream_fertilizer`（dreamFertilizer）
-
-**模式 B：获得物品 → 得进度（仅 XP，无笔记）**
-
-- 适用：原作可见进度无 loot reward
-- 只需在 `ModAdvancementProvider` 中定义进度 + 语言条目
-- 示例：`dyedream_dust`、`melt_dream_liquid_bucket`、`melt_dream_crystal_fragment`
-
-**模式 C：交互 → 发笔记 → 读笔记 → 得进度（`ReadDreamNoteTrigger` 驱动）**
-
-- 适用：原作进度由 `impossible` 触发，实际通过读取笔记获得
-- 在方块/物品的交互代码中发放笔记（检查玩家是否已有进度 + 背包是否已有笔记）
-- 进度 criterion 使用 `ReadDreamNoteTrigger.forContent("contentKey")`
-- 示例：`dyedream_crack`（睡觉触发）、`dyedream_world`（进入维度触发）；`dream_accumulator` 已改为打开蓄梦池界面时直接授予进度
-
-**模式 D：饮用/食用 → 得进度**
-
-- 适用：原作由 `consume_item` 触发
-- **重要**：若物品使用自定义 `finishUsingItem()`（如 `PasterDreamDrinkItem`），需手动调用 `CriteriaTriggers.CONSUME_ITEM.trigger(serverPlayer, stack)` 和 `player.awardStat(Stats.ITEM_USED.get(this))`
-- 示例：`glass_jar_of_dream_juice`
-
-### 15.4 睡眠笔记分发门禁
-
-`dyedreamCreak` 笔记通过睡眠事件分发，但需先满足门禁：
-- 玩家必须先**身体接触**染梦裂隙方块（`entityInside()` → 获得 `first_contact_dyedream_crack`），睡觉时才触发笔记计时器
-- **不可**让首次睡觉直接触发笔记
-
-### 15.5 语言条目
-
-在 `datagen/lang/ModZhCnLangProvider.java` 和 `ModEnUsLangProvider.java` 中添加：
-- `advancements.pasterdream.<category>.<name>.title`
-- `advancements.pasterdream.<category>.<name>.description`
-- 若有笔记：`message.pasterdream.<path>.found_note`
-
-### 15.6 相关文件
-
-| 用途 | 路径 |
-|------|------|
-| 进度定义 | `datagen/common/ModAdvancementProvider.java` |
-| 笔记分发表 | `event/PlayerEvents.java` → `ADVANCEMENT_NOTE_CONTENT` |
-| 笔记分发事件 | `event/PlayerEvents.java` → `onAdvancementEarned()` |
-| 自定义触发器注册 | `init/ModCriteriaTriggers.java` |
-| 自定义触发器实现 | `advancement/critereon/` |
-| 语言文件 | `datagen/lang/ModZhCnLangProvider.java` / `ModEnUsLangProvider.java` |
+有展示文本时，在 `datagen/lang/` 的中英文 Provider 中补齐 `advancements.pasterdream.<category>.<name>.title` 和 `.description`，消息键与实际发放代码一致。

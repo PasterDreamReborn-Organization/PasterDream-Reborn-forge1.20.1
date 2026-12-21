@@ -1,6 +1,6 @@
 ---
 name: shadow-difficulty
-description: 修改暗影难度系统（暗影生物数值缩放、特殊行为门控、低理智刷怪、击杀回理智）。覆盖难度查询链、每玩家覆盖、配置项。当用户要调整暗影生物强度、难度分级、低 SAN 刷怪或相关 gamerule 时使用。
+description: 调整或排查暗影难度分级、玩家覆盖、gamerule、暗影生物属性倍率与特殊行为、低 SAN 刷怪及击杀回理智。普通生物 AI 或 SAN 数值同步由对应系统处理。
 ---
 
 # 暗影难度系统
@@ -8,6 +8,8 @@ description: 修改暗影难度系统（暗影生物数值缩放、特殊行为�
 控制暗影生物的数值强度、特殊行为和低理智生成（灵感来自《饥荒》理智-暗影机制）。完整设计见 `document/rule/program/暗影难度系统.md`。
 
 ---
+
+先区分触发来源。自然生成和通用 AI 见 [entity](../entity/SKILL.md)，低理智额外刷怪从 `LowSanSpawnHandler` 查起。
 
 ## 难度查询链
 
@@ -65,4 +67,4 @@ description: 修改暗影难度系统（暗影生物数值缩放、特殊行为�
 ## 引用文档
 
 - `document/rule/program/暗影难度系统.md` — 完整设计、倍率表、区间边界、刷怪配置
-- `.claude/skills/capability/SKILL.md` — SAN 能力系统（难度刷怪依赖 SAN 比率）
+- [capability](../capability/SKILL.md) — SAN 能力系统（难度刷怪依赖 SAN 比率）
