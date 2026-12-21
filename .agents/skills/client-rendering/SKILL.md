@@ -57,8 +57,11 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 
 ## 加载界面提示
 
-- `client/LoadingTipRenderer.java` 通过 `ScreenEvent.Render.Post` 绘制 Tips。世界读取、保存和接收地形的界面识别见 [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「原版世界过渡界面的 Tips 绘制」。
-- 加载提示开关和四角位置见 `config/PasterDreamClientConfig.java` 的 `loading_gui_tips`、`loading_gui_tips_position`（默认 `BOTTOM_LEFT`）。
+- `client/LoadingTipRenderer.java` 在 `ScreenEvent.Render.Pre` 分流维度专属页面，普通页面在 `Render.Post` 绘制 Tips。目标世界识别与去重见 [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「原版世界过渡界面的 Tips 绘制」。
+- `client/DimensionLoadingRenderer.java` 的 `THEMES` 定义各维度的英文标题、描边、阴影和背景配置。两段标题共用配色。修改标题时同步核对 `client/LoadingTitle.java` 的字形覆盖。开关 `dimension_loading_screen`、标题时长和各维度的 `*_world_background` 见 `config/PasterDreamClientConfig.java`。背景使用方块图集纹理 ID。
+- 梦境回主世界的 `REALITY` 主题由 `LoadingTipRenderer.onScreenInit` 和 `DimensionLoadingRenderer.forTransition` 选择，背景配置为 `reality_background`。不要把主世界登记为普通目标主题，详见 [架构规范](../../../document/rule/program/架构规范.md#客户端分离)。
+- `loading_gui_tips` 控制所有提示，`loading_gui_tips_position` 只控制普通页面的四角位置（默认 `BOTTOM_LEFT`）。专属页面的提示在标题下居中。
+- 单人读档首屏见 `mixin/WorldListEntryMixin.java`、`client/SavedPlayerDimension.java` 和 `LoadingTipRenderer.onScreenOpening`。各阶段的维度来源见 [架构规范](../../../document/rule/program/架构规范.md)「客户端分离」。
 - `PasterDreamTipsManager.java` 维护默认提示的 `tip.pasterdream.*` 键。正文和标题通过两个语言 Provider 生成，由 `client/LoadingTipRenderer.java` 按客户端语言解析。
 - `PasterDreamTips.add(String)` 接受翻译键或纯文本。未找到对应翻译时显示传入的字符串。`getDefaultTips()` 返回默认提示的翻译键。
 
