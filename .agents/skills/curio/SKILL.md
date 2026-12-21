@@ -57,6 +57,7 @@ description: 新增或排查 Curios 饰品、ICurioItem、槽位标签、重复�
 | 用途 | 路径 |
 |------|------|
 | 饰品实现 | `world/item/curio/` |
+| 夜明蝶手持切换模式与佩戴夜视 | `world/item/curio/LightButterflyCurioItem.java`（`use`、`curioTick`） |
 | 被动处理器 | `world/item/curio/CurioPassiveHandler.java` |
 | 品质系统 | `world/item/ModRarities.java` |
 | 插槽注册 | `init/ModCuriosSlots.java` |
