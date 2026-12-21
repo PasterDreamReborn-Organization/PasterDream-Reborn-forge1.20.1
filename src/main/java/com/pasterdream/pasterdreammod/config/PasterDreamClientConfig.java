@@ -16,6 +16,22 @@ public class PasterDreamClientConfig {
             .comment("在加载界面时会弹出帕斯特之梦的tips 默认：true")
             .define("loading_gui_tips", true);
 
+    public enum LoadingTipPosition {
+        TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT;
+
+        public boolean isRight() {
+            return this == TOP_RIGHT || this == BOTTOM_RIGHT;
+        }
+
+        public boolean isBottom() {
+            return this == BOTTOM_LEFT || this == BOTTOM_RIGHT;
+        }
+    }
+
+    private static final ForgeConfigSpec.EnumValue<LoadingTipPosition> LOADING_GUI_TIPS_POSITION = BUILDER
+            .comment("加载提示位置：TOP_LEFT 左上角，TOP_RIGHT 右上角，BOTTOM_LEFT 左下角（默认），BOTTOM_RIGHT 右下角")
+            .defineEnum("loading_gui_tips_position", LoadingTipPosition.BOTTOM_LEFT);
+
     // === 融梦能量条 HUD 位置（预设1：左下角） ===
     private static final ForgeConfigSpec.IntValue MELT_DREAM_ENERGY_BAR_X = BUILDER
             .comment("融梦能量条距屏幕左侧的距离（像素），预设1：9")
@@ -144,6 +160,7 @@ public class PasterDreamClientConfig {
     public static final ForgeConfigSpec SPEC = BUILDER.build();
 
     public static boolean loadingGuiTips;
+    public static LoadingTipPosition loadingGuiTipsPosition;
 
     // === 融梦能量条 & 精神值条 HUD ===
     public static int meltDreamEnergyBarX;
@@ -186,6 +203,7 @@ public class PasterDreamClientConfig {
         if (event.getConfig().getSpec() != SPEC) return;
 
         loadingGuiTips = LOADING_GUI_TIPS.get();
+        loadingGuiTipsPosition = LOADING_GUI_TIPS_POSITION.get();
         meltDreamEnergyBarX = MELT_DREAM_ENERGY_BAR_X.get();
         meltDreamEnergyBarYFromBottom = MELT_DREAM_ENERGY_BAR_Y_FROM_BOTTOM.get();
         meltDreamEnergyBarDecimalPlaces = MELT_DREAM_ENERGY_BAR_DECIMAL_PLACES.get();

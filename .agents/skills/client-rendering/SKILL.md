@@ -58,6 +58,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 ## 加载界面提示
 
 - `client/LoadingTipRenderer.java` 通过 `ScreenEvent.Render.Post` 绘制 Tips。世界读取、保存和接收地形的界面识别见 [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「原版世界过渡界面的 Tips 绘制」。
+- 加载提示开关和四角位置见 `config/PasterDreamClientConfig.java` 的 `loading_gui_tips`、`loading_gui_tips_position`（默认 `BOTTOM_LEFT`）。
 - `PasterDreamTipsManager.java` 维护默认提示的 `tip.pasterdream.*` 键。正文和标题通过两个语言 Provider 生成，由 `client/LoadingTipRenderer.java` 按客户端语言解析。
 - `PasterDreamTips.add(String)` 接受翻译键或纯文本。未找到对应翻译时显示传入的字符串。`getDefaultTips()` 返回默认提示的翻译键。
 
