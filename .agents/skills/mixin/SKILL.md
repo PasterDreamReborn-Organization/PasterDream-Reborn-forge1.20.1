@@ -36,6 +36,7 @@ description: 评估或修改针对原版或其他模组的 Mixin 注入，排查
 |------|------|
 | Mixin 注入类 | `src/main/java/com/pasterdream/pasterdreammod/mixin/` |
 | Mixin 配置 | `src/main/resources/pasterdream.mixins.json` |
+| 单人读档首屏 | `WorldListEntryMixin` → [客户端加载提示](../client-rendering/SKILL.md#加载界面提示) |
 | MixinExtras 依赖/打包 | `build.gradle`（`jarJar`，0.5.5；发布默认 jar 即含 `META-INF/jarjar/mixinextras-forge-0.5.5.jar`，纯包为 `-slim`） |
 | 规范文档 | `document/rule/program/架构规范.md` |
 | 易犯错误 | [官方映射下前置模组 Mixin 兼容问题](../../../document/rule/program/易犯错误记录.md#官方映射下前置模组-mixin-兼容问题) |

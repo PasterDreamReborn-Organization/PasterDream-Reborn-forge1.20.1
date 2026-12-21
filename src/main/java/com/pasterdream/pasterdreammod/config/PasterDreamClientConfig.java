@@ -16,6 +16,48 @@ public class PasterDreamClientConfig {
             .comment("在加载界面时会弹出帕斯特之梦的tips 默认：true")
             .define("loading_gui_tips", true);
 
+    public enum LoadingTipPosition {
+        TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT;
+
+        public boolean isRight() {
+            return this == TOP_RIGHT || this == BOTTOM_RIGHT;
+        }
+
+        public boolean isBottom() {
+            return this == BOTTOM_LEFT || this == BOTTOM_RIGHT;
+        }
+    }
+
+    private static final ForgeConfigSpec.EnumValue<LoadingTipPosition> LOADING_GUI_TIPS_POSITION = BUILDER
+            .comment("普通加载提示位置：TOP_LEFT 左上角，TOP_RIGHT 右上角，BOTTOM_LEFT 左下角（默认），BOTTOM_RIGHT 右下角。专属页面提示固定居中。")
+            .defineEnum("loading_gui_tips_position", LoadingTipPosition.BOTTOM_LEFT);
+
+    public static final ForgeConfigSpec.BooleanValue DIMENSION_LOADING_SCREEN = BUILDER
+            .comment("进入帕斯特之梦的四个维度，或从梦境返回主世界时使用专属加载页面。关闭后恢复原版页面。")
+            .define("dimension_loading_screen", true);
+    public static final ForgeConfigSpec.IntValue DIMENSION_TITLE_DELAY = BUILDER
+            .comment("专属页面显示 PASTER DREAM 的时间（毫秒）。加载完成会立即进入世界。")
+            .defineInRange("dimension_title_delay_ms", 700, 0, 30000);
+    public static final ForgeConfigSpec.IntValue DIMENSION_TITLE_FADE = BUILDER
+            .comment("模组标题渐变为英文维度名的时间（毫秒），0 为直接切换。")
+            .defineInRange("dimension_title_fade_ms", 650, 0, 30000);
+    public static final ForgeConfigSpec.ConfigValue<String> DYEDREAM_BACKGROUND =
+            loadingBackground("dyedream_world", "染梦世界（雕纹染梦砂岩侧面）", "chiseled_dyedream_sandstone");
+    public static final ForgeConfigSpec.ConfigValue<String> LAMP_SHADOW_BACKGROUND =
+            loadingBackground("lamp_shadow_world", "灯影之下（阴影菌核）", "shadow_stem");
+    public static final ForgeConfigSpec.ConfigValue<String> AARONCOS_ARENA_BACKGROUND =
+            loadingBackground("aaroncos_arena_world", "亚伦柯斯竞技场（雕纹暗影地牢石砖侧面）", "chiseled_shadow_dungeon_bricks_side");
+    public static final ForgeConfigSpec.ConfigValue<String> WIND_JOURNEY_BACKGROUND =
+            loadingBackground("wind_journey_world", "风之旅途（雕纹白砂岩侧面）", "chiseled_white_sandstone");
+    public static final ForgeConfigSpec.ConfigValue<String> REALITY_BACKGROUND = BUILDER
+            .comment("从梦境返回主世界时的 REALITY 背景。填写方块图集纹理 ID，找不到时使用原版泥土。")
+            .define("reality_background", "minecraft:block/dirt");
+
+    private static ForgeConfigSpec.ConfigValue<String> loadingBackground(String dimension, String description, String texture) {
+        return BUILDER.comment(description + "加载背景。填写方块图集纹理，如 minecraft:block/dirt，不含 textures/ 和 .png。找不到时使用默认纹理。")
+                .define(dimension + "_background", PasterDreamMod.MOD_ID + ":block/" + texture);
+    }
+
     // === 融梦能量条 HUD 位置（预设1：左下角） ===
     private static final ForgeConfigSpec.IntValue MELT_DREAM_ENERGY_BAR_X = BUILDER
             .comment("融梦能量条距屏幕左侧的距离（像素），预设1：9")
@@ -144,6 +186,7 @@ public class PasterDreamClientConfig {
     public static final ForgeConfigSpec SPEC = BUILDER.build();
 
     public static boolean loadingGuiTips;
+    public static LoadingTipPosition loadingGuiTipsPosition;
 
     // === 融梦能量条 & 精神值条 HUD ===
     public static int meltDreamEnergyBarX;
@@ -186,6 +229,7 @@ public class PasterDreamClientConfig {
         if (event.getConfig().getSpec() != SPEC) return;
 
         loadingGuiTips = LOADING_GUI_TIPS.get();
+        loadingGuiTipsPosition = LOADING_GUI_TIPS_POSITION.get();
         meltDreamEnergyBarX = MELT_DREAM_ENERGY_BAR_X.get();
         meltDreamEnergyBarYFromBottom = MELT_DREAM_ENERGY_BAR_Y_FROM_BOTTOM.get();
         meltDreamEnergyBarDecimalPlaces = MELT_DREAM_ENERGY_BAR_DECIMAL_PLACES.get();
