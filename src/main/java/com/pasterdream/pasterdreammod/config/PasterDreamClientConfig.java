@@ -13,7 +13,7 @@ public class PasterDreamClientConfig {
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
 
     public static final ForgeConfigSpec.ConfigValue<Boolean> LOADING_GUI_TIPS = BUILDER
-            .comment("在加载界面时会弹出帕斯特之梦的tips 默认：true")
+            .comment("在普通加载页面的角落显示提示，默认开启。")
             .define("loading_gui_tips", true);
 
     public enum LoadingTipPosition {
@@ -35,6 +35,9 @@ public class PasterDreamClientConfig {
     public static final ForgeConfigSpec.BooleanValue DIMENSION_LOADING_SCREEN = BUILDER
             .comment("进入帕斯特之梦的四个维度，或从梦境返回主世界时使用专属加载页面。关闭后恢复原版页面。")
             .define("dimension_loading_screen", true);
+    public static final ForgeConfigSpec.BooleanValue DIMENSION_LOADING_TIPS = BUILDER
+            .comment("在专属加载页面的标题下方居中显示提示，默认开启。关闭提示不影响背景和标题动画。")
+            .define("dimension_loading_tips", true);
     public static final ForgeConfigSpec.IntValue DIMENSION_TITLE_DELAY = BUILDER
             .comment("专属页面显示 PASTER DREAM 的时间（毫秒）。加载完成会立即进入世界。")
             .defineInRange("dimension_title_delay_ms", 700, 0, 30000);

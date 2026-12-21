@@ -84,7 +84,9 @@ public class LoadingTipRenderer {
         dimensionRenderer = DimensionLoadingRenderer.forScreen(screen, dimensionRenderer);
         if (dimensionRenderer != null) {
             event.setCanceled(true);
-            dimensionRenderer.render(event.getGuiGraphics(), screen.width, screen.height, tipLines(screen));
+            List<FormattedCharSequence> tips = PasterDreamClientConfig.DIMENSION_LOADING_TIPS.get()
+                    ? tipLines(screen) : List.of();
+            dimensionRenderer.render(event.getGuiGraphics(), screen.width, screen.height, tips);
         }
     }
 
@@ -98,10 +100,10 @@ public class LoadingTipRenderer {
 
     @SubscribeEvent
     public static void onScreenRenderPost(ScreenEvent.Render.Post event) {
-        // Forge 在取消 Pre 后仍会发 Post，专属页面已经绘制了居中的提示。
-        if (dimensionRenderer != null || !PasterDreamClientConfig.loadingGuiTips) return;
+        // Forge 在取消 Pre 后仍会发 Post，专属页面即使关闭提示也要跳过普通提示。
+        if (dimensionRenderer != null) return;
         Screen screen = event.getScreen();
-        if (!isLoadingScreen(screen)) {
+        if (!isLoadingScreen(screen) || !PasterDreamClientConfig.loadingGuiTips) {
             currentTip = "";
             return;
         }
@@ -122,7 +124,6 @@ public class LoadingTipRenderer {
     }
 
     private static List<FormattedCharSequence> tipLines(Screen screen) {
-        if (!PasterDreamClientConfig.loadingGuiTips) return List.of();
         if (currentTip.isEmpty()) {
             currentTip = PasterDreamTipsManager.INSTANCE.getRandomTip(RANDOM);
         }
