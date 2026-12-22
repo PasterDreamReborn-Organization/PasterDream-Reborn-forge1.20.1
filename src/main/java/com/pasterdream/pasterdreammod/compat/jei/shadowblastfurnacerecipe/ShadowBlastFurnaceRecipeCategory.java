@@ -43,6 +43,12 @@ public class ShadowBlastFurnaceRecipeCategory implements IRecipeCategory<ShadowB
     }
 
     @Override
+    public ResourceLocation getRegistryName(ShadowBlastFurnaceJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle()
     {
         return Component.translatable("block." + PasterDreamMod.MOD_ID + ".shadow_blast_furnace");

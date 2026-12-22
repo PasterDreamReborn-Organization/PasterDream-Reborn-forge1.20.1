@@ -42,6 +42,12 @@ public class ResearchTableCopyRecipeCategory implements IRecipeCategory<Research
     }
 
     @Override
+    public ResourceLocation getRegistryName(ResearchTableCopyJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle()
     {
         return Component.translatable("recipe." + PasterDreamMod.MOD_ID + ".copy");

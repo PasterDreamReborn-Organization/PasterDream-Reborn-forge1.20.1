@@ -51,6 +51,12 @@ public class DreamAccumulatorRecipeCategory implements IRecipeCategory<DreamAccu
     }
 
     @Override
+    public ResourceLocation getRegistryName(DreamAccumulatorJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle()
     {
         return Component.translatable("block." + PasterDreamMod.MOD_ID + ".dream_accumulator");

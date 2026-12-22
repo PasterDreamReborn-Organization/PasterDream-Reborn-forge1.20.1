@@ -42,6 +42,12 @@ public class MortarRecipeCategory implements IRecipeCategory<MortarJEIRecipe>
     }
 
     @Override
+    public ResourceLocation getRegistryName(MortarJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle()
     {
         return Component.translatable("item." + PasterDreamMod.MOD_ID + ".mortar");
