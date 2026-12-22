@@ -86,7 +86,7 @@ public class LoadingTipRenderer {
             event.setCanceled(true);
             List<FormattedCharSequence> tips = PasterDreamClientConfig.DIMENSION_LOADING_TIPS.get()
                     ? tipLines(screen) : List.of();
-            dimensionRenderer.render(event.getGuiGraphics(), screen.width, screen.height, tips);
+            dimensionRenderer.render(event.getGuiGraphics(), screen, tips);
         }
     }
 

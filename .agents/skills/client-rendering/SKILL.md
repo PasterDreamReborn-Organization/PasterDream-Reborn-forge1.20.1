@@ -59,6 +59,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 
 - `client/LoadingTipRenderer.java` 在 `ScreenEvent.Render.Pre` 分流维度专属页面，普通页面在 `Render.Post` 绘制 Tips。目标世界识别与去重见 [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「原版世界过渡界面的 Tips 绘制」。
 - `client/DimensionLoadingRenderer.java` 的 `THEMES` 定义各维度的英文标题、描边、阴影和背景配置。两段标题共用配色。修改标题时同步核对 `client/LoadingTitle.java` 的字形覆盖。开关 `dimension_loading_screen`、标题时长和各维度的 `*_world_background` 见 `config/PasterDreamClientConfig.java`。背景使用方块图集纹理 ID。
+- 主题进度条与等待动画见 `client/LoadingProgressBar.java`，条身上方的原版状态文字见 `DimensionLoadingRenderer.loadingMessage`。进度来源和显示阶段见 [架构规范](../../../document/rule/program/架构规范.md#客户端分离)。
 - 梦境回主世界的 `REALITY` 主题由 `LoadingTipRenderer.onScreenInit` 和 `DimensionLoadingRenderer.forTransition` 选择，背景配置为 `reality_background`。不要把主世界登记为普通目标主题，详见 [架构规范](../../../document/rule/program/架构规范.md#客户端分离)。
 - `loading_gui_tips` 控制普通页面提示，`loading_gui_tips_position` 指定四角位置（默认 `BOTTOM_LEFT`）。`dimension_loading_tips` 独立控制专属页面标题下的居中提示。
 - 单人读档首屏见 `mixin/WorldListEntryMixin.java`、`client/SavedPlayerDimension.java` 和 `LoadingTipRenderer.onScreenOpening`。各阶段的维度来源见 [架构规范](../../../document/rule/program/架构规范.md)「客户端分离」。
