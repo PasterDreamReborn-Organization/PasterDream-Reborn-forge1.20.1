@@ -40,6 +40,12 @@ public class WeaponWorkshopCraftingTableRecipeCategory implements IRecipeCategor
     }
 
     @Override
+    public ResourceLocation getRegistryName(WeaponWorkshopCraftingTableJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle()
     {
         return Component.translatable("block." + PasterDreamMod.MOD_ID + ".weapon_workshop_crafting_table");

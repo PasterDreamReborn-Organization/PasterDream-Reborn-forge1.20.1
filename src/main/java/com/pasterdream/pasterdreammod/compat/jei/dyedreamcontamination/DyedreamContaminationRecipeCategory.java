@@ -38,6 +38,12 @@ public class DyedreamContaminationRecipeCategory implements IRecipeCategory<Dyed
     }
 
     @Override
+    public ResourceLocation getRegistryName(DyedreamContaminationJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle() {
         return Component.translatable("jei.pasterdream.dyedream_contamination");
     }
