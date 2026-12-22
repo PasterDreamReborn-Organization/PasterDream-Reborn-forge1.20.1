@@ -22,12 +22,10 @@ public final class FoodValueTooltips
      */
     public static void appendSanTooltip(List<Component> tooltip, double sanAdd)
     {
-        if (sanAdd == 0)
+        if (sanAdd != 0)
         {
-            return;
+            tooltip.add(Component.translatable("tooltip.pasterdreammod.san_value").withStyle(ChatFormatting.BLUE).append(Component.literal(formatValue(sanAdd)).withStyle(sanAdd < 0 ? ChatFormatting.RED : ChatFormatting.BLUE)));
         }
-        tooltip.add(Component.translatable("tooltip.pasterdreammod.san_value").withStyle(ChatFormatting.BLUE)
-                .append(Component.literal(formatValue(sanAdd)).withStyle(sanAdd < 0 ? ChatFormatting.RED : ChatFormatting.BLUE)));
     }
 
     /**
@@ -35,12 +33,28 @@ public final class FoodValueTooltips
      */
     public static void appendMeltDreamEnergyTooltip(List<Component> tooltip, double meltDreamEnergyAdd)
     {
-        if (meltDreamEnergyAdd == 0)
+        if (meltDreamEnergyAdd != 0)
         {
-            return;
+            tooltip.add(Component.translatable("tooltip.pasterdreammod.melt_dream_energy").withStyle(ChatFormatting.BLUE).append(Component.literal(formatValue(meltDreamEnergyAdd)).withStyle(meltDreamEnergyAdd < 0 ? ChatFormatting.RED : ChatFormatting.BLUE)));
         }
-        tooltip.add(Component.translatable("tooltip.pasterdreammod.melt_dream_energy").withStyle(ChatFormatting.BLUE)
-                .append(Component.literal(formatValue(meltDreamEnergyAdd)).withStyle(ChatFormatting.BLUE)));
+    }
+
+    //饱食度ToolTip
+    public static void appendFoodNutritionTooltip(List<Component> tooltip, int nutrition)
+    {
+        if(nutrition != 0)
+        {
+            tooltip.add(Component.translatable("tooltip.pasterdreammod.nutrition").withStyle(ChatFormatting.BLUE).append(Component.literal(formatValue(nutrition)).withStyle(nutrition < 0 ? ChatFormatting.RED : ChatFormatting.BLUE)));
+        }
+    }
+
+    //饱和度ToolTip
+    public static void appendFoodSaturationTooltip(List<Component> tooltip, float saturation)
+    {
+        if(saturation != 0)
+        {
+            tooltip.add(Component.translatable("tooltip.pasterdreammod.saturation").withStyle(ChatFormatting.BLUE).append(Component.literal(formatValue(saturation)).withStyle(saturation < 0 ? ChatFormatting.RED : ChatFormatting.BLUE)));
+        }
     }
 
     /**

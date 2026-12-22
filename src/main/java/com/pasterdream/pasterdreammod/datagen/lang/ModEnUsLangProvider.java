@@ -143,8 +143,6 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("item.pasterdream.legendary_dragon_horn_ice_cream.client.success", "§eThe taste feels familiar, as if it came from Snow Tears Cold... wait, what?");
         add("item.pasterdream.legendary_dragon_horn_ice_cream.client.fail", "§7You have already tasted this ice cream flavor");
         add(ModItems.ELIXIR_BOTTLE.get(), "Elixir Bottle");
-        add(ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), "Elixir Bottle of Melt Dream");
-        add(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get(), "Elixir Bottle of Rage Elixir");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7Effects after drinking:");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9-15% Skill cooldown, +20% Attack damage (until death)");
         add("item.pasterdream.elixir_bottle_of_rage_elixir.client.success", "§5You feel a surge of power coursing through your body...");
@@ -739,7 +737,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("fluid.pasterdream.honey_juice","Honey Juice(fluid)");
         add("fluid.pasterdream.rage_elixir","Rage Elixir(fluid)");
         add("fluid.pasterdream.potion","Potion(fluid)");
-        add("fluid.pasterdream.potion.with_effect","Potion (%s)");
+        add("fluid.pasterdream.pineapple_love_sea","Pineapple Love Sea(fluid)");
         add("fluid.pasterdream.uncooked_dyedream_flower_tea","Uncooked Dyedream Flower Tea(fluid)");
         add("fluid.pasterdream.watermelon_juice","Watermelon Juice(fluid)");
         add("fluid.pasterdream.wind_plant_extract","Wind Plant Extract(fluid)");
@@ -748,6 +746,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("fluid.pasterdream.sea_salt_slumber_palm_beverage","Sea Salt Slumber Palm Beverage(fluid)");
         add("fluid.pasterdream.slumber_palm_juice","Slumber Palm Juice(fluid)");
         add("fluid.pasterdream.slumber_palm_club_soda","Slumber Palm Club Soda(fluid)");
+        add("fluid.pasterdream.流体不足，需要","Fluid Not Enough, Need ");
 
         add("jei.pasterdream.流体容器绑定关系", "Fluid Container Relation");
         add("jei.pasterdream.通用流体储罐", "Generic Fluid Contianer");
@@ -857,6 +856,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.空", "Empty");
         add("tooltip.pasterdream.总容量:", "Total Capacity:");
         add("tooltip.pasterdream.每次饮用:", "Drink every time:");
+        add("tooltip.pasterdream.饮用时长:", "Drink use ticks:");
         add("tooltip.pasterdream.不可饮用", "Can't drink.");
 
         add("message.pasterdream.融梦水晶箱重置工具只能重置打开的融梦水晶箱", "Melt Dream Crystal Chest Reset Tool Only Can Reset Opened Melt Dream Crystal Chest");
@@ -993,6 +993,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.chenjingmen_desert_sword.7", "§7▪ §9Move Speed -15%, Resistance +20% while held");
         add("tooltip.pasterdreammod.san_value", "SAN: ");
         add("tooltip.pasterdreammod.melt_dream_energy", "Melt Dream Energy: ");
+        add("tooltip.pasterdreammod.nutrition", "Nutrition: ");
+        add("tooltip.pasterdreammod.saturation", "Saturation: ");
         add("tooltip.pasterdreammod.shadow_erosion_tool.1","§7▪ §9The digging speed will increase as the brightness decreases.");
         add("tooltip.pasterdreammod.shadow_erosion_tool.2","§7▪ §9Provides a mining speed boost for shadow-type, deepslate-type, and sculk-type blocks");
         add("tooltip.pasterdreammod.shadow_alloy_tool.passive","Passive: §5Shadow Erosion");
@@ -3129,7 +3131,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("pasterdream.cauldron.error.bottle_empty", "§cNo potion in the output tank to bottle");
 
         // Elixir bottle tooltip (potion capacity line)
-        add("pasterdream.tooltip.elixir_capacity", "%s mB (bottle liquid capacity)");
+        add("pasterdream.tooltip.elixir_capacity", "Fluid Volume: ");
 
         // traveler title compat
         add("travelerstitles.pasterdream.dyedream_world", "The Dyedream World");

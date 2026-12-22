@@ -12,6 +12,8 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.UUID;
+
 @Mod.EventBusSubscriber(modid = PasterDreamMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModAttributes {
 
@@ -31,6 +33,9 @@ public class ModAttributes {
     public static final RegistryObject<Attribute> SKILL_COOLDOWN_REDUCTION =
             ATTRIBUTES.register("skill_cooldown_reduction", () -> new RangedAttribute(
                     "attribute.pasterdream.skill_cooldown_reduction", 0.0, -10.0, 1.0).setSyncable(true));
+    public static final UUID SKILL_CD_UUID = UUID.fromString("78e1cdd9-d201-4e2b-8adb-0af735d2c806");
+    public static final UUID ATTACK_DAMAGE_UUID = UUID.fromString("78e1cdd9-d201-4e2b-8adb-0af735d2c807");
+
     public static final RegistryObject<Attribute> SKILL_DAMAGE_RATE =
             ATTRIBUTES.register("skill_damage_rate", () -> new RangedAttribute(
                     "attribute.pasterdream.skill_damage_rate", 1.0, 0.0, 100.0).setSyncable(true));

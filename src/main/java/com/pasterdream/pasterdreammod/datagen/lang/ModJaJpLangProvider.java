@@ -147,8 +147,6 @@ public class ModJaJpLangProvider extends LanguageProvider
         add("item.pasterdream.legendary_dragon_horn_ice_cream.client.success", "§e味は少し慣れた、『雪泪寒』からみたいだ……待って？");
         add("item.pasterdream.legendary_dragon_horn_ice_cream.client.fail", "§7あなたはこのアイスクリームを食べたことがある");
         add(ModItems.ELIXIR_BOTTLE.get(), "万能薬瓶");
-        add(ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), "夢溶ける薬瓶");
-        add(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get(), "荒れ狂う戦う薬");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7食べ後で得る効果：");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9スキルコールダウンタイム-15%，攻撃力+20%（死ぬまで）");
         add("item.pasterdream.elixir_bottle_of_rage_elixir.client.success", "§5あの力が体に湧き上がそうと感じている……");

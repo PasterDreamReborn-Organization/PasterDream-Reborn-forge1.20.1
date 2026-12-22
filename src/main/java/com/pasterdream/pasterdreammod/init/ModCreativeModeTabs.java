@@ -118,8 +118,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.JUNGLE_SPORE.get());
                         output.accept(ModItems.BUBBLE_TEA.get());
                         output.accept(ModItems.ELIXIR_BOTTLE.get());
-                        output.accept(ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get());
-                        output.accept(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get());
                     })
                     .build());
 
