@@ -26,6 +26,7 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
@@ -57,9 +58,11 @@ final class DimensionLoadingRenderer {
     // 只用于梦境回程，不加入 THEMES，避免主世界读档和普通跨维度传送触发。
     private static final Theme REALITY = new Theme("REALITY", 0xFFDF48, 0xB27210, PasterDreamClientConfig.REALITY_BACKGROUND);
 
-    private record Theme(LoadingTitle modTitle, LoadingTitle title, ForgeConfigSpec.ConfigValue<String> background) {
+    private record Theme(LoadingTitle modTitle, LoadingTitle title, LoadingProgressBar bar,
+                         ForgeConfigSpec.ConfigValue<String> background) {
         Theme(String name, int outline, int shadow, ForgeConfigSpec.ConfigValue<String> background) {
-            this(new LoadingTitle("PASTER DREAM", outline, shadow), new LoadingTitle(name, outline, shadow), background);
+            this(new LoadingTitle("PASTER DREAM", outline, shadow), new LoadingTitle(name, outline, shadow),
+                    new LoadingProgressBar(outline, shadow), background);
         }
     }
 
@@ -111,7 +114,9 @@ final class DimensionLoadingRenderer {
         return null;
     }
 
-    void render(GuiGraphics graphics, int width, int height, List<FormattedCharSequence> tips) {
+    void render(GuiGraphics graphics, Screen screen, List<FormattedCharSequence> tips) {
+        int width = screen.width;
+        int height = screen.height;
         drawBackground(graphics, width, height);
         long elapsed = Util.getMillis() - startedAt;
         int delay = PasterDreamClientConfig.DIMENSION_TITLE_DELAY.get();
@@ -123,12 +128,27 @@ final class DimensionLoadingRenderer {
         graphics.flush();
 
         if (!tips.isEmpty()) drawTips(graphics, width, height, tips, elapsed);
-        drawBar(graphics, width, height * 3 / 4, elapsed);
+        // 监听器在区块准备结束后仍可取到，接收地形时不能沿用上个阶段的百分比。
+        var listener = screen instanceof LevelLoadingScreen ? Minecraft.getInstance().getProgressListener() : null;
+        int progress = listener == null ? -1 : Mth.clamp(listener.getProgress(), 0, 100);
+        theme.bar.draw(graphics, width, height * 3 / 4, elapsed, progress, loadingMessage(screen, progress));
+    }
+
+    private static Component loadingMessage(Screen screen, int progress) {
+        if (screen instanceof LevelLoadingScreen) {
+            // 复用原版区块进度监听器的文案，翻译中已包含百分号。
+            return progress >= 0 ? Component.translatable("menu.preparingSpawn", progress)
+                    : Component.translatable("menu.loadingLevel");
+        }
+        if (screen instanceof ReceivingLevelScreen) return Component.translatable("multiplayer.downloadingTerrain");
+        // setLevel 的过渡页将标题存在私有 header 中，getTitle() 为空。
+        if (screen instanceof ProgressScreen) return Component.translatable("connect.joining");
+        return screen.getTitle();
     }
 
     private static void drawTips(GuiGraphics graphics, int width, int height, List<FormattedCharSequence> tips, long elapsed) {
         Font font = Minecraft.getInstance().font;
-        // KubeJS 可以传入长文本，分屏展示以免覆盖标题和等待条。
+        // KubeJS 可以传入长文本，分屏展示以免覆盖标题和进度条。
         int lineHeight = font.lineHeight + 2;
         int maxLines = Math.max(1, height / (5 * lineHeight));
         int pages = (tips.size() + maxLines - 1) / maxLines;
@@ -164,17 +184,5 @@ final class DimensionLoadingRenderer {
         }
         BufferUploader.drawWithShader(buffer.end());
         graphics.fillGradient(0, 0, width, height, 0x89130E1C, 0xBA130E1C);
-    }
-
-    private static void drawBar(GuiGraphics graphics, int width, int y, long elapsed) {
-        // 接收地形没有百分比，往返滑块只表示正在等待。
-        int barWidth = width * 3 / 5;
-        int left = (width - barWidth) / 2;
-        int segment = barWidth / 4;
-        double fraction = (1 - Math.cos(elapsed * Math.PI / 1200)) / 2;
-        int start = left + 2 + (int) Math.round((barWidth - 4 - segment) * fraction);
-        graphics.fill(left, y, left + barWidth, y + 8, 0x80000000);
-        graphics.renderOutline(left, y, barWidth, 8, 0xFFFFFFFF);
-        graphics.fill(start, y + 2, start + segment, y + 6, 0xFFFFFFFF);
     }
 }
