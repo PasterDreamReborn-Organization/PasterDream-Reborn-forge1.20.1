@@ -2,6 +2,7 @@ package com.pasterdream.pasterdreammod.client.network;
 
 import com.pasterdream.pasterdreammod.capability.ModCapabilities;
 import com.pasterdream.pasterdreammod.client.MeltDreamCrystalChestResetCooldownClient;
+import com.pasterdream.pasterdreammod.client.SanTank;
 import com.pasterdream.pasterdreammod.helper.abstractcontainermenuwithfluidslot.AbstractContainerMenuWithFluidSlot;
 import com.pasterdream.pasterdreammod.world.block.dreamcauldron.DreamCauldronScreen;
 import com.pasterdream.pasterdreammod.world.block.geckolibblock.AnimatableSync;
@@ -84,6 +85,7 @@ public class ClientPacketHandlers
         {
             player.getCapability(ModCapabilities.SAN).ifPresent(capability ->
             {
+                SanTank.onSanSync(player, capability, sanValue);
                 capability.setSanValue(sanValue);
             });
         }

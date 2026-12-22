@@ -22,6 +22,7 @@ public class MeltDreamEnergyTank
     {
         var player = Minecraft.getInstance().player;
         if (player == null || Minecraft.getInstance().options.hideGui) return;
+        if (player.isSpectator() && !PasterDreamClientConfig.meltDreamEnergyBarShowInSpectator) return;
 
         player.getCapability(ModCapabilities.MELT_DREAM_ENERGY).ifPresent(capability ->
         {

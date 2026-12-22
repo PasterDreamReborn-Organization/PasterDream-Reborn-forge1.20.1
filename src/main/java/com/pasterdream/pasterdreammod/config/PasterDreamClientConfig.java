@@ -79,9 +79,13 @@ public class PasterDreamClientConfig {
             .comment("融梦能量条数值是否居中在bar正中央，默认 false（在bar上方）")
             .define("meltDreamEnergyBarTextCentered", false);
 
+    private static final ForgeConfigSpec.BooleanValue MELT_DREAM_ENERGY_BAR_SHOW_IN_SPECTATOR = BUILDER
+            .comment("旁观模式下是否允许显示融梦能量条，默认 false。开启后沿用下方显示规则。")
+            .define("meltDreamEnergyBarShowInSpectator", false);
+
     private static final ForgeConfigSpec.BooleanValue MELT_DREAM_ENERGY_BAR_ALWAYS_SHOW = BUILDER
-            .comment("融梦能量条是否常态显示，默认 true。设为 false 时以下两项生效")
-            .define("meltDreamEnergyBarAlwaysShow", true);
+            .comment("融梦能量条是否常态显示，默认 false 以下两项生效")
+            .define("meltDreamEnergyBarAlwaysShow", false);
 
     private static final ForgeConfigSpec.BooleanValue MELT_DREAM_ENERGY_BAR_SHOW_ON_CHANGE = BUILDER
             .comment("融梦能量条：数值变化时显示（仅 alwaysShow=false 时生效），默认 true")
@@ -115,8 +119,20 @@ public class PasterDreamClientConfig {
             .define("sanBarPreset1SneakPrecise", false);
 
     private static final ForgeConfigSpec.BooleanValue SAN_BAR_PRESET1_SNEAK_SHOW_BAR = BUILDER
-            .comment("精神值条预设1：是否仅在下蹲时显示SAN条，默认 false（始终显示）")
-            .define("sanBarPreset1SneakShowBar", false);
+            .comment("精神值条预设1：下蹲时显示，默认 true。下蹲显示和变化显示均关闭时常驻。")
+            .define("sanBarPreset1SneakShowBar", true);
+
+    private static final ForgeConfigSpec.BooleanValue SAN_BAR_PRESET1_SHOW_ON_CHANGE = BUILDER
+            .comment("精神值条预设1：累计变化量达到阈值时自动显示，无需下蹲，默认 true。")
+            .define("sanBarPreset1ShowOnChange", true);
+
+    private static final ForgeConfigSpec.IntValue SAN_BAR_PRESET1_CHANGE_DISPLAY_TICKS = BUILDER
+            .comment("精神值条预设1：开启变化显示时，每次达到阈值后显示的 tick 数，默认 100（5 秒）。再次达到阈值会重新计时。")
+            .defineInRange("sanBarPreset1ChangeDisplayTicks", 100, 1, Integer.MAX_VALUE);
+
+    private static final ForgeConfigSpec.DoubleValue SAN_BAR_PRESET1_CHANGE_THRESHOLD = BUILDER
+            .comment("精神值条预设1：开启变化显示时，触发一次显示所需的累计精神值变化量，默认 1.5。增加和减少均按绝对值累计。")
+            .defineInRange("sanBarPreset1ChangeThreshold", 1.5, 0.0001, Double.MAX_VALUE);
 
     private static final ForgeConfigSpec.IntValue SAN_BAR_PRESET1_DECIMAL_PLACES = BUILDER
             .comment("精神值条预设1：数值小数位数（0~4），默认 4")
@@ -196,6 +212,7 @@ public class PasterDreamClientConfig {
     public static int meltDreamEnergyBarYFromBottom;
     public static int meltDreamEnergyBarDecimalPlaces;
     public static boolean meltDreamEnergyBarTextCentered;
+    public static boolean meltDreamEnergyBarShowInSpectator;
     public static boolean meltDreamEnergyBarAlwaysShow;
     public static boolean meltDreamEnergyBarShowOnChange;
     public static boolean meltDreamEnergyBarShowOnSneak;
@@ -204,6 +221,9 @@ public class PasterDreamClientConfig {
     public static int sanBarPreset;
     public static boolean sanBarPreset1SneakPrecise;
     public static boolean sanBarPreset1SneakShowBar;
+    public static boolean sanBarPreset1ShowOnChange;
+    public static int sanBarPreset1ChangeDisplayTicks;
+    public static double sanBarPreset1ChangeThreshold;
     public static int sanBarPreset1DecimalPlaces;
     public static boolean sanBarPreset1ShowChangeArrow;
     public static double sanBarPreset2Scale;
@@ -237,6 +257,7 @@ public class PasterDreamClientConfig {
         meltDreamEnergyBarYFromBottom = MELT_DREAM_ENERGY_BAR_Y_FROM_BOTTOM.get();
         meltDreamEnergyBarDecimalPlaces = MELT_DREAM_ENERGY_BAR_DECIMAL_PLACES.get();
         meltDreamEnergyBarTextCentered = MELT_DREAM_ENERGY_BAR_TEXT_CENTERED.get();
+        meltDreamEnergyBarShowInSpectator = MELT_DREAM_ENERGY_BAR_SHOW_IN_SPECTATOR.get();
         meltDreamEnergyBarAlwaysShow = MELT_DREAM_ENERGY_BAR_ALWAYS_SHOW.get();
         meltDreamEnergyBarShowOnChange = MELT_DREAM_ENERGY_BAR_SHOW_ON_CHANGE.get();
         meltDreamEnergyBarShowOnSneak = MELT_DREAM_ENERGY_BAR_SHOW_ON_SNEAK.get();
@@ -245,6 +266,9 @@ public class PasterDreamClientConfig {
         sanBarPreset = SAN_BAR_PRESET.get();
         sanBarPreset1SneakPrecise = SAN_BAR_PRESET1_SNEAK_PRECISE.get();
         sanBarPreset1SneakShowBar = SAN_BAR_PRESET1_SNEAK_SHOW_BAR.get();
+        sanBarPreset1ShowOnChange = SAN_BAR_PRESET1_SHOW_ON_CHANGE.get();
+        sanBarPreset1ChangeDisplayTicks = SAN_BAR_PRESET1_CHANGE_DISPLAY_TICKS.get();
+        sanBarPreset1ChangeThreshold = SAN_BAR_PRESET1_CHANGE_THRESHOLD.get();
         sanBarPreset1DecimalPlaces = SAN_BAR_PRESET1_DECIMAL_PLACES.get();
         sanBarPreset1ShowChangeArrow = SAN_BAR_PRESET1_SHOW_CHANGE_ARROW.get();
         sanBarPreset2Scale = SAN_BAR_PRESET2_SCALE.get();
