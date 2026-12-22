@@ -1,11 +1,12 @@
-package com.pasterdream.pasterdreammod.world.fluid;
+package com.pasterdream.pasterdreammod.world.fluid.drinkablefluid;
 
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModFluids;
 import com.pasterdream.pasterdreammod.init.ModItems;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraftforge.fluids.FluidType;
@@ -20,7 +21,7 @@ public abstract class MeltDreamLiquidFluid extends ForgeFlowingFluid
         super(PROPERTIES);
     }
 
-    public static class Source extends MeltDreamLiquidFluid
+    public static class Source extends MeltDreamLiquidFluid implements IDrinkableFluid
     {
         public int getAmount(FluidState state)
         {
@@ -31,6 +32,32 @@ public abstract class MeltDreamLiquidFluid extends ForgeFlowingFluid
         {
             return true;
         }
+
+        @Override
+        public int getSingleDrinkAmount()
+        {
+            return 1000;
+        }
+
+        @Override
+        public FoodProperties getFoodProperties()
+        {
+            return new FoodProperties.Builder().alwaysEat().build();
+        }
+
+        @Override
+        public double meltDreamEnergyAdd()
+        {
+            return 25;
+        }
+
+        public static CompoundTag getHaveThisFluidItemNBT(int amount)
+        {
+            CompoundTag Fluid = new CompoundTag();
+            Fluid.putInt("Amount", amount);
+            Fluid.putString("FluidName", "pasterdream:melt_dream_liquid");
+            return Fluid;
+        }
     }
 
     public static class Flowing extends MeltDreamLiquidFluid
@@ -38,7 +65,7 @@ public abstract class MeltDreamLiquidFluid extends ForgeFlowingFluid
         protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder)
         {
             super.createFluidStateDefinition(builder);
-            builder.add(new Property[]{LEVEL});
+            builder.add(LEVEL);
         }
 
         public int getAmount(FluidState state)

@@ -3,6 +3,7 @@ package com.pasterdream.pasterdreammod.datagen.common;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
+import com.pasterdream.pasterdreammod.world.fluid.drinkablefluid._1000mb.RageElixirFluid;
 import com.pasterdream.pasterdreammod.world.functions.SpawnEntityFunction;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.nbt.CompoundTag;
@@ -405,10 +406,16 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get())
+                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get())
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                                ConstantValue.exactly(1.0F)))
+                                    .apply(SetNbtFunction.setTag(new CompoundTag()
+                                    {
+                                        {
+                                            put("Fluid", RageElixirFluid.getHaveThisFluidItemNBT(1000));
+                                        }
+                                    })))
                                 .add(LootItem.lootTableItem(ModItems.DUKE_COIN_CURIO.get())
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
@@ -547,10 +554,16 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get())
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get())
+                                    .setWeight(1)
+                                    .apply(SetItemCountFunction.setCount(
+                                        ConstantValue.exactly(1.0F)))
+                                    .apply(SetNbtFunction.setTag(new CompoundTag()
+                                    {
+                                        {
+                                            put("Fluid", RageElixirFluid.getHaveThisFluidItemNBT(1000));
+                                        }
+                                    })))
                         )
                         // ===== 饰品，固定1次抽取 =====
                         .withPool(LootPool.lootPool()
@@ -1117,10 +1130,16 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get())
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get())
+                                    .setWeight(1)
+                                    .apply(SetItemCountFunction.setCount(
+                                        ConstantValue.exactly(1.0F)))
+                                    .apply(SetNbtFunction.setTag(new CompoundTag()
+                                    {
+                                        {
+                                            put("Fluid", RageElixirFluid.getHaveThisFluidItemNBT(1000));
+                                        }
+                                    })))
                                 .add(LootItem.lootTableItem(ModItems.DUKE_COIN_CURIO.get())
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
@@ -1376,10 +1395,16 @@ public class ModMeltDreamCrystalChestLootTablesProvider implements LootTableSubP
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(
                                                 ConstantValue.exactly(1.0F))))
-                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get())
-                                        .setWeight(1)
-                                        .apply(SetItemCountFunction.setCount(
-                                                ConstantValue.exactly(1.0F))))
+                                .add(LootItem.lootTableItem(ModItems.ELIXIR_BOTTLE.get())
+                                    .setWeight(1)
+                                    .apply(SetItemCountFunction.setCount(
+                                        ConstantValue.exactly(1.0F)))
+                                    .apply(SetNbtFunction.setTag(new CompoundTag()
+                                    {
+                                        {
+                                            put("Fluid", RageElixirFluid.getHaveThisFluidItemNBT(1000));
+                                        }
+                                    })))
                                 .add(LootItem.lootTableItem(ModItems.LEGENDARY_DRAGON_HORN_ICE_CREAM.get())
                                         .setWeight(1)
                                         .apply(SetItemCountFunction.setCount(

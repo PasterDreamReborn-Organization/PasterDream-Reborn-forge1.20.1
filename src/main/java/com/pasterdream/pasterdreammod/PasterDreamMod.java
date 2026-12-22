@@ -155,7 +155,6 @@ public class PasterDreamMod
     {
         FluidHandlerResolvers.FluidHandlerResolverRegister();
         ModFluidContainerRelation.registerFluidContainerRelation();
-        ModFluidPropertiesRelation.register();
         ModDreamNotesContentRelation.registerDreamNotesContentRelation();
         ModDreamNotesBookContentRelation.registerDreamNotesBookContentRelation();
         ModDreamNotesBookProgressRelation.registerDreamNotesBookProgressRelation();

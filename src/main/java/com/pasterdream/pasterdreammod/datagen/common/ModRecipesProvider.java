@@ -3039,11 +3039,11 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .save(pWriter);
 
         // 融梦灵药瓶合成配方
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), 1)
-                .requires(ModItems.ELIXIR_BOTTLE.get(),1)
-                .requires(ModItems.MELT_DREAM_LIQUID_BUCKET.get(),1)
-                .unlockedBy(getHasName(ModItems.MELT_DREAM_LIQUID_BUCKET.get()), has(ModItems.MELT_DREAM_LIQUID_BUCKET.get()))
-                .save(pWriter);
+        //ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), 1)
+        //        .requires(ModItems.ELIXIR_BOTTLE.get(),1)
+        //        .requires(ModItems.MELT_DREAM_LIQUID_BUCKET.get(),1)
+        //        .unlockedBy(getHasName(ModItems.MELT_DREAM_LIQUID_BUCKET.get()), has(ModItems.MELT_DREAM_LIQUID_BUCKET.get()))
+        //        .save(pWriter);
 
         //秋麒麟茶合成配方（空罐子由水罐 remainder 配平抵消）
         saveContainerBalancedShapeless(
