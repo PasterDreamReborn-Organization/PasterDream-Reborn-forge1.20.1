@@ -664,6 +664,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.DREAMING_LOTUS.get(), "冶梦莲");
         add(ModBlocks.MISTY_DREAMING_LOTUS.get(), "迷梦冶梦莲");
         add(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), "染梦铃兰");
+        add(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "金叶铃兰");
         add(ModBlocks.BLAZE_FLOWER.get(), "烈焰花");
         add(ModBlocks.WHITE_ORCHID_FLOWER.get(), "白厄花");
         add(ModBlocks.EDELWEISS.get(), "雪绒花");
@@ -705,6 +706,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.POTTED_DYEDREAM_MOSS.get(), "盆栽染梦苔藓");
         add(ModBlocks.POTTED_LINHT_FLOWER.get(), "盆栽苓灯花");
         add(ModBlocks.POTTED_DYEDREAM_LILY_OF_THE_VALLEY.get(), "盆栽染梦铃兰");
+        add(ModBlocks.POTTED_GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "盆栽金叶铃兰");
         add(ModBlocks.POTTED_SINGULARITY_FERN.get(), "盆栽奇异蕨");
         add(ModBlocks.POTTED_FERRARIA_CRISPA.get(), "盆栽魔星兰");
         add(ModBlocks.POTTED_EUSTOMA.get(), "盆栽洋桔梗");
@@ -1786,6 +1788,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.empty_vessel.2", "§7▪ §999%+20%SAN §c1%-100%SAN");
         add("tooltip.pasterdream.empty_vessel.3", "§7GQ2529的专属遗物");
         add("tooltip.pasterdream.empty_vessel.4", "§6PasterDream开发者");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.1", "§7Alirea的专属遗物");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.2", "§e赞助支持者");
 
         // 重生之梦水晶
         add(ModItems.REBIRTH_DREAM_CRYSTAL.get(), "重生之梦水晶");

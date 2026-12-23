@@ -202,6 +202,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         add(ModBlocks.MISTY_DREAMING_LOTUS.get(),
                 block -> LootHelpers.createhighflowerDrops(ModBlocks.MISTY_DREAMING_LOTUS.get()));
         dropSelf(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get());
+        dropSelf(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get());
         add(ModBlocks.BLAZE_FLOWER.get(),
                 block -> createSilkTouchDispatchTable(block,
                         applyExplosionDecay(block, LootItem.lootTableItem(Items.BLAZE_POWDER)

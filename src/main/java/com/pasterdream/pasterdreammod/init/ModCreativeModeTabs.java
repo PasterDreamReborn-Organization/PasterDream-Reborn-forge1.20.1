@@ -1116,6 +1116,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.IRIDESCENT_FAIRY_JADE.get());
                         output.accept(ModItems.EMPTY_VESSEL.get());
                         output.accept(ModItems.DEBUG_TOOL.get());
+                        output.accept(ModItems.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get());
                     })
                     .build());
 

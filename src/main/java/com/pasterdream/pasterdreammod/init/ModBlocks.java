@@ -490,6 +490,10 @@ public class ModBlocks {
             () -> new FlowerBlock(() -> MobEffects.MOVEMENT_SPEED, 0, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY)
                     .instabreak().noCollission().noOcclusion().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
 
+    public static final RegistryObject<Block> GOLDEN_LEAF_LILY_OF_THE_VALLEY = BLOCKS.register("golden_leaf_lily_of_the_valley",
+            () -> new GoldenLeafLilyOfTheValleyBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+                    .instabreak().noCollission().noOcclusion().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+
     public static final RegistryObject<Block> BLAZE_FLOWER = BLOCKS.register("blaze_flower",
             () -> new FlowerBlock(() -> MobEffects.MOVEMENT_SPEED, 0, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
                     .instabreak().noCollission().noOcclusion().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY))
@@ -926,6 +930,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> POTTED_DYEDREAM_MOSS = registerPotted(DYEDREAM_MOSS, "potted_dyedream_moss", 7);
     public static final RegistryObject<Block> POTTED_LINHT_FLOWER = registerPotted(LINHT_FLOWER, "potted_linht_flower", 12);
     public static final RegistryObject<Block> POTTED_DYEDREAM_LILY_OF_THE_VALLEY = registerPotted(DYEDREAM_LILY_OF_THE_VALLEY, "potted_dyedream_lily_of_the_valley");
+    public static final RegistryObject<Block> POTTED_GOLDEN_LEAF_LILY_OF_THE_VALLEY = registerPotted(GOLDEN_LEAF_LILY_OF_THE_VALLEY, "potted_golden_leaf_lily_of_the_valley");
     public static final RegistryObject<Block> POTTED_SINGULARITY_FERN = registerPotted(SINGULARITY_FERN, "potted_singularity_fern");
     public static final RegistryObject<Block> POTTED_FERRARIA_CRISPA = registerPotted(FERRARIA_CRISPA, "potted_ferraria_crispa");
     public static final RegistryObject<Block> POTTED_EUSTOMA = registerPotted(EUSTOMA, "potted_eustoma");

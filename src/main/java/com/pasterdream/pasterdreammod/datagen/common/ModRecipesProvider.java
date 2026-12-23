@@ -3737,6 +3737,8 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 "golden_fox_trade_coin_pile");
         saveGoldenFoxTrade(pWriter, Ingredient.of(ModItems.MELT_DREAM_CRYSTAL_FRAGMENT.get()),
                 new ItemStack(ModItems.KAICHU_OMAMORI.get()), "golden_fox_trade_crystal_fragment");
+        saveGoldenFoxTrade(pWriter, Ingredient.of(ModItems.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get()),
+                new ItemStack(ModItems.KAICHU_OMAMORI.get()), "golden_fox_trade_golden_leaf_lily_of_the_valley");
         saveGoldenFoxTrade(pWriter, Ingredient.of(ModItems.MOLTEN_GOLD_APPLE.get()),
                 new ItemStack(ModItems.ENCHANTED_MOLTEN_GOLD_APPLE.get()), "golden_fox_trade_molten_gold_apple");
 

@@ -227,6 +227,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.MALVA_SINENSIS_CAVAN.get())
                 .add(ModItems.LINHT_FLOWER.get())
                 .add(ModItems.DYEDREAM_LILY_OF_THE_VALLEY.get())
+                .add(ModItems.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get())
                 .add(ModItems.WHITE_ORCHID_FLOWER.get())
                 .add(ModItems.EDELWEISS.get())
                 .add(ModItems.NIPPY_EDELWEISS.get())

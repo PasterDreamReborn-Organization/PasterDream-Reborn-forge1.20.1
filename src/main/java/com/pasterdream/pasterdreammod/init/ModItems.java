@@ -1765,6 +1765,9 @@ public class ModItems {
     public static final RegistryObject<Item> DYEDREAM_LILY_OF_THE_VALLEY = ITEMS.register("dyedream_lily_of_the_valley",
             () -> new BlockItem(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), new Item.Properties()));//f13
 
+    public static final RegistryObject<Item> GOLDEN_LEAF_LILY_OF_THE_VALLEY = ITEMS.register("golden_leaf_lily_of_the_valley",
+            () -> new BlockItem(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
+
     public static final RegistryObject<Item> WHITE_ORCHID_FLOWER = ITEMS.register("white_orchid_flower",
             () -> new BlockItem(ModBlocks.WHITE_ORCHID_FLOWER.get(), new Item.Properties()));//f15
 
