@@ -3076,6 +3076,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("effect.pasterdream.deadwind.description", "Obtained when moving against the wind in the Wind Journey. Decreases Blink range and movement speed, and increases Blink cooldown.");
         add("effect.pasterdream.windproof", "Windproof");
         add("effect.pasterdream.windproof.description", "Grants immunity to tailwind and deadwind effects for the duration.");
+        add("stat.pasterdream.wind_flight_tailwind", "Tailwind Flight Distance");
+        add("stat.pasterdream.wind_flight_deadwind", "Deadwind Flight Distance");
+        add("stat.pasterdream.break_wind_curtain_passes", "Break Wind Curtains Passed");
         add("effect.pasterdream.wind_runner", "Wind Runner");
         add("effect.pasterdream.wind_runner.description", "Obtained by eating the Wind Runner Jelly, allows elytra flight without an elytra while the effect lasts, and sleeping while the effect is active sends you to the Wind Journey world.");
         add("effect.pasterdream.misty_dream", "Misty Dream");
