@@ -10,7 +10,7 @@ public class FormatEffect
 {
     public static MutableComponent formate(MobEffectInstance instance)
     {
-        MutableComponent line = Component.literal("· ");
+        MutableComponent line = Component.empty();
         line.append(Component.translatable(instance.getDescriptionId()));
         if (instance.getAmplifier() > 0)
         {
