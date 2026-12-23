@@ -42,6 +42,12 @@ public class ClaypanRecipeCategory implements IRecipeCategory<ClaypanJEIRecipe>
     }
 
     @Override
+    public ResourceLocation getRegistryName(ClaypanJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle()
     {
         return Component.translatable("block." + PasterDreamMod.MOD_ID + ".claypan");

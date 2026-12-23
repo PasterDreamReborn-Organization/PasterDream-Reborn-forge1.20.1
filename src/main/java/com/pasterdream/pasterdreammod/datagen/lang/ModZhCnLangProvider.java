@@ -146,8 +146,6 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("item.pasterdream.legendary_dragon_horn_ice_cream.client.success", "§e味道有些熟悉，好像是来自雪泪寒……等等？");
         add("item.pasterdream.legendary_dragon_horn_ice_cream.client.fail", "§7你已经品尝过这个冰淇淋的味道了");
         add(ModItems.ELIXIR_BOTTLE.get(), "灵药瓶");
-        add(ModItems.ELIXIR_BOTTLE_OF_MELT_DREAM.get(), "融梦灵药瓶");
-        add(ModItems.ELIXIR_BOTTLE_OF_RAGE_ELIXIR.get(), "狂暴战意灵药");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.1", "§7饮用后获得效果：");
         add("tooltip.pasterdreammod.elixir_bottle_of_rage_elixir.2", "§7▪ §9技能冷却时间-15%，攻击伤害+20%（直至死亡）");
         add("item.pasterdream.elixir_bottle_of_rage_elixir.client.success", "§5你感到一股力量在身体内涌动……");
@@ -756,8 +754,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("fluid.pasterdream.guiding_drug","药引（流体）");
         add("fluid.pasterdream.honey_juice","蜂蜜汁（流体）");
         add("fluid.pasterdream.rage_elixir","狂暴战意灵药（流体）");
+        add("fluid.pasterdream.pineapple_love_sea","凤梨爱琴海（流体）");
         add("fluid.pasterdream.potion","药水（流体）");
-        add("fluid.pasterdream.potion.with_effect","药水（%s）");
         add("fluid.pasterdream.uncooked_dyedream_flower_tea","未烹调的染梦花茶（流体）");
         add("fluid.pasterdream.watermelon_juice","西瓜汁（流体）");
         add("fluid.pasterdream.wind_plant_extract","风植萃取液（流体）");
@@ -766,6 +764,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("fluid.pasterdream.sea_salt_slumber_palm_beverage","海盐眠椰饮（流体）");
         add("fluid.pasterdream.slumber_palm_juice","眠椰汁（流体）");
         add("fluid.pasterdream.slumber_palm_club_soda","眠椰苏打水（流体）");
+        add("fluid.pasterdream.流体不足，需要","流体不足，需要");
 
         add("jei.pasterdream.流体容器绑定关系", "流体容器绑定关系");
         add("jei.pasterdream.通用流体储罐", "通用流体储罐");
@@ -854,6 +853,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.空", "空");
         add("tooltip.pasterdream.总容量:", "总容量:");
         add("tooltip.pasterdream.每次饮用:", "每次饮用:");
+        add("tooltip.pasterdream.饮用时长:", "饮用时长:");
         add("tooltip.pasterdream.不可饮用", "不可饮用");
 
         add("message.pasterdream.融梦水晶箱重置工具只能重置打开的融梦水晶箱", "融梦水晶箱重置工具只能重置打开的融梦水晶箱");
@@ -1006,6 +1006,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.chenjingmen_desert_sword.7", "§7▪ §9手持武器时移速-15%，抗性+20%");
         add("tooltip.pasterdreammod.san_value", "SAN值: ");
         add("tooltip.pasterdreammod.melt_dream_energy", "融梦能量: ");
+        add("tooltip.pasterdreammod.nutrition", "饱食度: ");
+        add("tooltip.pasterdreammod.saturation", "饱和度: ");
         add("tooltip.pasterdreammod.shadow_erosion_tool.1","§7▪ §9挖掘速率会随着亮度降低而提升");
         add("tooltip.pasterdreammod.shadow_erosion_tool.2","§7▪ §9对于暗影类，深板岩类和幽匿类方块，提供挖掘速率提升");
         add("tooltip.pasterdreammod.shadow_alloy_tool.passive","被动：§5影之侵蚀");
@@ -3250,7 +3252,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("pasterdream.cauldron.error.bottle_empty", "§c输出槽没有成品药水，无法装瓶");
 
         // 灵药瓶提示框（成品药水容量行）
-        add("pasterdream.tooltip.elixir_capacity", "%s mB（瓶内液体容量）");
+        add("pasterdream.tooltip.elixir_capacity", "瓶内流体量: ");
 
         // 旅人标题兼容
         add("travelerstitles.pasterdream.dyedream_world", "染梦世界");

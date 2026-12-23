@@ -7,13 +7,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.FluidType;
 
 public class PotionFluidType extends PasterDreamBaseFluidType
 {
-    public static final FluidType TYPE = new PotionFluidType();
-
-    private PotionFluidType()
+    public PotionFluidType()
     {
         super(Properties.create().density(1000).viscosity(1000).temperature(300).canExtinguish(true).canSwim(true).sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY), ResourceLocation.fromNamespaceAndPath("minecraft", "block/water_still"), ResourceLocation.fromNamespaceAndPath("minecraft", "block/water_flow"), 0xFF9F41D0);
     }
@@ -33,7 +30,7 @@ public class PotionFluidType extends PasterDreamBaseFluidType
 
     //流体颜色
     @Override
-    protected int getStackTintColor(FluidStack fluidStack)
+    public int getStackTintColor(FluidStack fluidStack)
     {
         return PotionHelper.getMixingPotionColor(PotionHelper.getEffectType(fluidStack));
     }

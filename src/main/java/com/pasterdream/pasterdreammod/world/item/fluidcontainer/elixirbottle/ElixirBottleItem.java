@@ -1,23 +1,19 @@
 package com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle;
 
+import com.mojang.datafixers.util.Pair;
 import com.pasterdream.pasterdreammod.capability.meltdreamenergy.MeltDreamEnergyHelper;
 import com.pasterdream.pasterdreammod.capability.san.SanHelper;
-import com.pasterdream.pasterdreammod.helper.drinkandfoodproperties.FluidDrinkPropertiesRegistry;
 import com.pasterdream.pasterdreammod.helper.drinkandfoodproperties.FoodValueTooltips;
-import com.pasterdream.pasterdreammod.helper.drinkandfoodproperties.GenericFluidDrinkProperties;
-import com.pasterdream.pasterdreammod.helper.potionhelper.GenericMobEffect;
-import com.pasterdream.pasterdreammod.helper.potionhelper.PotionHelper;
-import com.pasterdream.pasterdreammod.init.ModFluids;
+import com.pasterdream.pasterdreammod.helper.stringhelper.FormatEffect;
+import com.pasterdream.pasterdreammod.world.fluid.drinkablefluid.IDrinkableFluid;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -47,10 +43,7 @@ public class ElixirBottleItem extends Item
     @Override
     public Component getName(ItemStack itemStack)
     {
-        FluidStack fluidStack = getElixirBottleFluidStack(itemStack);
-
-        // 装液后不再在名称中拼接流体信息，统一显示紫色「灵药瓶」；流体名称/容量改在 tooltip 展示
-        if (!fluidStack.isEmpty())
+        if (!getElixirBottleFluidStack(itemStack).isEmpty())
         {
             return Component.translatable("item.pasterdream.elixir_bottle").withStyle(ChatFormatting.LIGHT_PURPLE);
         }
@@ -64,86 +57,41 @@ public class ElixirBottleItem extends Item
 
         FluidStack fluidStack = getElixirBottleFluidStack(itemStack);
 
-        if (fluidStack.isEmpty())
+        if(fluidStack.isEmpty())
         {
             tooltip.add(Component.translatable("tooltip.pasterdream.空").withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.translatable("tooltip.pasterdream.总容量:").append("1000 mB").withStyle(ChatFormatting.GRAY));
             return;
         }
 
-        // 成品药水：效果行已足够，不再额外汇总流体名；末行灰色容量
-        if (isPotionFluid(fluidStack))
+        tooltip.add(Component.translatable("pasterdream.tooltip.elixir_capacity").append(fluidStack.getAmount() + "mB").withStyle(ChatFormatting.GRAY));
+
+        if(fluidStack.getFluid() instanceof IDrinkableFluid iDrinkableFluid)
         {
-            for (GenericMobEffect effect : PotionHelper.getEffectType(fluidStack))
+            if(iDrinkableFluid.isShowFluidName())
             {
-                MobEffectInstance instance = GenericMobEffect.fromGenericMobEffectToEffectInstance(effect);
-                if(instance != null)
-                {
-                    MutableComponent line = Component.literal("· ");
-                    line.append(Component.translatable(instance.getDescriptionId()));
-                    if (instance.getAmplifier() > 0)
-                    {
-                        line.append(" ").append(Component.literal(PotionHelper.toRoman(instance.getAmplifier() + 1)));
-                    }
-                    if (instance.getDuration() > 20)
-                    {
-                        line.append(" (").append(MobEffectUtil.formatDuration(instance, 1.0F)).append(")");
-                    }
-                    else
-                        if(instance.getDuration() == -1)
-                        {
-                            line.append(" (∞)");
-                        }
-                    line.withStyle(instance.getEffect().getCategory().getTooltipFormatting());
-                    tooltip.add(line);
-                }
+                tooltip.add(fluidStack.getDisplayName());
             }
-            tooltip.add(Component.translatable("pasterdream.tooltip.elixir_capacity", fluidStack.getAmount())
-                    .withStyle(ChatFormatting.GRAY));
-            return;
-        }
-
-        // 非药水流体：显示流体名称
-        tooltip.add(fluidStack.getDisplayName());
-
-        if (FluidDrinkPropertiesRegistry.getProperties(fluidStack) != null)
-        {
-            GenericFluidDrinkProperties drinkProperties = FluidDrinkPropertiesRegistry.getProperties(fluidStack);
-
-            tooltip.add(Component.translatable("tooltip.pasterdream.每次饮用:").append(drinkProperties.getDrinkAmount() + "mB").withStyle(ChatFormatting.BLUE));
-            FoodValueTooltips.appendSanTooltip(tooltip, drinkProperties.getSanAdd());
-            FoodValueTooltips.appendMeltDreamEnergyTooltip(tooltip, drinkProperties.getMeltDreamEnergyAdd());
-            if(fluidStack.getFluid() == ModFluids.POTION.get())
+            iDrinkableFluid.addonTooltip(itemStack, level, tooltip, flag);
+            tooltip.add(Component.translatable("tooltip.pasterdream.每次饮用:").append(" " + iDrinkableFluid.getSingleDrinkAmount() + "mB").withStyle(ChatFormatting.BLUE));
+            tooltip.add(Component.translatable("tooltip.pasterdream.饮用时长:").append(" " + iDrinkableFluid.getSingleDrinkTicks() + "ticks").withStyle(ChatFormatting.BLUE));
+            FoodValueTooltips.appendSanTooltip(tooltip, iDrinkableFluid.sanAdd());
+            FoodValueTooltips.appendMeltDreamEnergyTooltip(tooltip, iDrinkableFluid.meltDreamEnergyAdd());
+            if(iDrinkableFluid.getFoodProperties() != null)
             {
-                List<GenericMobEffect> effectList = PotionHelper.getEffectType(fluidStack);
-                for (GenericMobEffect effect : effectList)
+                FoodValueTooltips.appendFoodNutritionTooltip(tooltip, iDrinkableFluid.getFoodProperties().getNutrition());
+                FoodValueTooltips.appendFoodSaturationTooltip(tooltip, 2 * iDrinkableFluid.getFoodProperties().getNutrition() * iDrinkableFluid.getFoodProperties().getSaturationModifier());
+                for (Pair<MobEffectInstance, Float> effectPair : iDrinkableFluid.getFoodProperties().getEffects())
                 {
-                    MutableComponent result = Component.empty();
-                    result.append(PotionHelper.formatTime(effect.time()));
-                    result.append(Component.translatable(effect.effectType().getDescriptionId()));
-                    if(effect.level() != 0)
-                    {
-                        result.append(Component.translatable("enchantment.level." + (effect.level() + 1)));
-                    }
-
-                    tooltip.add(result.withStyle(effect.effectType().isBeneficial() ? ChatFormatting.BLUE : ChatFormatting.RED));
+                    tooltip.add(FormatEffect.formate(effectPair.getFirst()));
                 }
             }
         }
             else
             {
+                tooltip.add(fluidStack.getDisplayName());
                 tooltip.add(Component.translatable("tooltip.pasterdream.不可饮用").withStyle(ChatFormatting.RED));
             }
-
-        tooltip.add(Component.translatable("pasterdream.tooltip.elixir_capacity", fluidStack.getAmount())
-                .withStyle(ChatFormatting.GRAY));
-    }
-
-    /** 成品药水流体判定：原模组 potion 流体且 EffectList 非空 */
-    private static boolean isPotionFluid(FluidStack fluidStack)
-    {
-        return !fluidStack.isEmpty() && fluidStack.getFluid() == ModFluids.POTION.get()
-                && !PotionHelper.getEffectType(fluidStack).isEmpty();
     }
 
     @Override
@@ -152,10 +100,18 @@ public class ElixirBottleItem extends Item
         ItemStack itemStack = player.getItemInHand(interactionHand);
         FluidStack fluidStack = getElixirBottleFluidStack(itemStack);
 
-        if (!fluidStack.isEmpty() && FluidDrinkPropertiesRegistry.getProperties(fluidStack) != null)
+        if (!fluidStack.isEmpty() && fluidStack.getFluid() instanceof IDrinkableFluid iDrinkableFluid)
         {
-            player.startUsingItem(interactionHand);
-            return InteractionResultHolder.consume(itemStack);
+            if(iDrinkableFluid.isCanDrink(player, fluidStack))
+            {
+                player.startUsingItem(interactionHand);
+                return InteractionResultHolder.consume(itemStack);
+            }
+                else
+                {
+                    iDrinkableFluid.onDrinkFail(itemStack, player, level);
+                    return InteractionResultHolder.fail(itemStack);
+                }
         }
             else
             {
@@ -167,18 +123,15 @@ public class ElixirBottleItem extends Item
     public int getUseDuration(ItemStack itemStack)
     {
         FluidStack fluidStack = getElixirBottleFluidStack(itemStack);
-        GenericFluidDrinkProperties drinkProperties = FluidDrinkPropertiesRegistry.getProperties(fluidStack);
-
-        int time = drinkProperties != null ? drinkProperties.getUseDuration() : 32;
-        int drinkAmount = drinkProperties != null ? drinkProperties.getDrinkAmount() : 250;
-
-        if(fluidStack.getAmount() >= drinkAmount)
+        if (!fluidStack.isEmpty() && fluidStack.getFluid() instanceof IDrinkableFluid iDrinkableFluid)
         {
-            return time;
+            int time = iDrinkableFluid.getSingleDrinkTicks();
+            int drinkAmount = iDrinkableFluid.getSingleDrinkAmount();
+            return fluidStack.getAmount() >= drinkAmount ? time : (time * fluidStack.getAmount() / drinkAmount);
         }
             else
             {
-                return Math.max(1,  time * fluidStack.getAmount() / drinkAmount);
+                return 32;
             }
     }
 
@@ -189,18 +142,60 @@ public class ElixirBottleItem extends Item
     }
 
     @Override
-    public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity entity)
+    public ItemStack finishUsingItem(ItemStack itemStack, Level level, LivingEntity livingEntity)
     {
-        if (!level.isClientSide && entity instanceof Player player)
+        if (!level.isClientSide)
         {
             FluidStack fluidStack = getElixirBottleFluidStack(itemStack);
-            GenericFluidDrinkProperties drinkProperties = FluidDrinkPropertiesRegistry.getProperties(fluidStack);
-            if (drinkProperties != null)
+            if (!fluidStack.isEmpty() && fluidStack.getFluid() instanceof IDrinkableFluid iDrinkableFluid)
             {
-                int drinkAmount = drinkProperties.getDrinkAmount();
                 int fluidAmountInElixirBottle = fluidStack.getAmount();
+                int drinkAmount = iDrinkableFluid.getSingleDrinkAmount();
+                FoodProperties foodProperties = iDrinkableFluid.getFoodProperties();
+                boolean needConsume = true;
+                double magnification = fluidAmountInElixirBottle >= drinkAmount ? 1 : (double)fluidAmountInElixirBottle / drinkAmount;
 
-                if (!player.isCreative())
+                if(livingEntity instanceof Player player)
+                {
+                    if (foodProperties != null)
+                    {
+                        player.getFoodData().eat((int)(foodProperties.getNutrition() * magnification), (float)(foodProperties.getSaturationModifier() * magnification));
+                    }
+
+                    if (player instanceof ServerPlayer serverPlayer)
+                    {
+                        if (iDrinkableFluid.sanAdd() != 0)
+                        {
+                            SanHelper.addPlayerSanAndSync(serverPlayer, iDrinkableFluid.sanAdd() * magnification);
+                        }
+
+                        if (iDrinkableFluid.meltDreamEnergyAdd() != 0)
+                        {
+                            MeltDreamEnergyHelper.addPlayerMeltDreamEnergyAndSync(serverPlayer, iDrinkableFluid.meltDreamEnergyAdd() * magnification);
+                        }
+                    }
+
+                    if(player.isCreative())
+                    {
+                        needConsume = false;
+                    }
+                }
+
+                if (foodProperties != null)
+                {
+                    for (Pair<MobEffectInstance, Float> possibleEffect : foodProperties.getEffects())
+                    {
+                        MobEffectInstance mobEffectInstance = possibleEffect.getFirst();
+                        Float probability = possibleEffect.getSecond();
+
+                        if (livingEntity.getRandom().nextFloat() < probability)
+                        {
+                            livingEntity.addEffect(new MobEffectInstance(mobEffectInstance.getEffect(), (int)(mobEffectInstance.getDuration() * magnification), mobEffectInstance.getAmplifier()));
+                        }
+                    }
+                }
+
+                if (needConsume)
                 {
                     int drainAmount = Math.min(fluidAmountInElixirBottle, drinkAmount);
                     if (drainAmount > 0)
@@ -209,62 +204,21 @@ public class ElixirBottleItem extends Item
                     }
                 }
 
-                FoodProperties food = drinkProperties.getFoodProperties();
-                if (food != null)
-                {
-                    if (fluidAmountInElixirBottle >= drinkAmount)
-                    {
-                        player.getFoodData().eat(food.getNutrition(), food.getSaturationModifier());
-                    }
-                        else
-                        {
-                            player.getFoodData().eat(food.getNutrition() * fluidAmountInElixirBottle / drinkAmount, food.getSaturationModifier());
-                        }
-                }
-
-                for (MobEffectInstance effect : drinkProperties.getEffects())
-                {
-                    if (fluidAmountInElixirBottle >= drinkAmount)
-                    {
-                        entity.addEffect(new MobEffectInstance(effect));
-                    }
-                        else
-                        {
-                            entity.addEffect(new MobEffectInstance(effect.getEffect(), effect.getDuration() * fluidAmountInElixirBottle / drinkAmount, effect.getAmplifier()));
-                        }
-                }
-
-                if (player instanceof ServerPlayer serverPlayer)
-                {
-                    if (drinkProperties.getSanAdd() != 0)
-                    {
-                        if (fluidAmountInElixirBottle >= drinkAmount)
-                        {
-                            SanHelper.addPlayerSanAndSync(serverPlayer, drinkProperties.getSanAdd());
-                        }
-                            else
-                            {
-                                SanHelper.addPlayerSanAndSync(serverPlayer, drinkProperties.getSanAdd() * fluidAmountInElixirBottle / drinkAmount);
-                            }
-                    }
-
-                    if (drinkProperties.getMeltDreamEnergyAdd() != 0)
-                    {
-                        if (fluidAmountInElixirBottle >= drinkAmount)
-                        {
-                            MeltDreamEnergyHelper.addPlayerMeltDreamEnergyAndSync(serverPlayer, drinkProperties.getMeltDreamEnergyAdd());
-                        }
-                            else
-                            {
-                                MeltDreamEnergyHelper.addPlayerMeltDreamEnergyAndSync(serverPlayer, drinkProperties.getMeltDreamEnergyAdd() * fluidAmountInElixirBottle / drinkAmount);
-                            }
-                    }
-                }
-
-                drinkProperties.getDrinkSpecial().accept(entity, level);
+                iDrinkableFluid.onDrinkSuccess(itemStack, livingEntity, level);
             }
         }
         return itemStack;
+    }
+
+    @Override
+    public FoodProperties getFoodProperties(ItemStack itemStack, LivingEntity livingEntity)
+    {
+        FluidStack fluidStack = getElixirBottleFluidStack(itemStack);
+        if (!fluidStack.isEmpty() && fluidStack.getFluid() instanceof IDrinkableFluid drinkableFluid)
+        {
+            return drinkableFluid.getFoodProperties();
+        }
+        return null;
     }
 
     @Override

@@ -3,6 +3,7 @@ package com.pasterdream.pasterdreammod.helper.fluidcontainercapability;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -30,7 +31,6 @@ public class GetAllFluidContainerCapability
                 int fluidTankCount = iFluidHandlerItem.getTanks();
                 if (fluidTankCount != 0)
                 {
-
                     ItemStack emptyContainer = iFluidHandlerItem.getContainer();
                     FluidStack fullCapacityFluidStack = FluidStack.EMPTY;
                     ItemStack fullFluidContainer = ItemStack.EMPTY;
@@ -47,7 +47,7 @@ public class GetAllFluidContainerCapability
                         List<ItemStack> fullItemStackList = new ArrayList<>();
                         for(Fluid fluid : BuiltInRegistries.FLUID)
                         {
-                            if(fluid != Fluids.EMPTY)
+                            if(fluid != Fluids.EMPTY && !(fluid instanceof FlowingFluid flowingFluid && flowingFluid.getSource() != fluid))
                             {
                                 fullCapacityFluidStack = new FluidStack(fluid, fluidTankCapacity);
                                 final FluidStack fluidStack = fullCapacityFluidStack;

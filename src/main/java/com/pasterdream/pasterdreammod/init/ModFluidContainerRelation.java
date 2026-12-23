@@ -18,6 +18,7 @@ public class ModFluidContainerRelation
         FluidContainerRegistry.register(ModItems.GLASS_JAR.get(), ModFluids.YEAST.get(), 125, ModItems.GLASS_JAR_OF_YEAST.get());
         FluidContainerRegistry.register(ModItems.GLASS_JAR.get(), ModFluids.DYEDREAM_PERFUME.get(), 125, ModItems.GLASS_JAR_OF_DYEDREAM_PERFUME.get());
         FluidContainerRegistry.register(ModItems.GLASS_JAR.get(), ModFluids.INK.get(), 125, ModItems.GLASS_JAR_OF_INK.get());
+        FluidContainerRegistry.register(ModItems.GLASS_JAR.get(), ModFluids.PINEAPPLE_LOVE_SEA.get(), 125, ModItems.PINEAPPLE_LOVE_SEA.get());
 
         FluidContainerRegistry.register(ModItems.GLASS_CUP.get(), ModFluids.APPLE_JUICE.get(), 250, ModItems.GLASS_CUP_OF_APPLE_JUICE.get());
         FluidContainerRegistry.register(ModItems.GLASS_CUP.get(), ModFluids.UNCOOKED_DYEDREAM_FLOWER_TEA.get(), 250, ModItems.GLASS_CUP_OF_UNCOOKED_DYEDREAM_FLOWER_TEA.get());

@@ -39,7 +39,9 @@
     "ItemStackSharedToolBehaviorMixin",
     "PlayerCanEatMixin",
     "ServerGamePacketListenerImplMixin",
-    "UsingItemSpeedMixin"
+    "UsingItemSpeedMixin",
+    "WaterFluidMixin",
+    "ForgeModMixin"
   ],
   "client": [
     "CapeLayerMixin",

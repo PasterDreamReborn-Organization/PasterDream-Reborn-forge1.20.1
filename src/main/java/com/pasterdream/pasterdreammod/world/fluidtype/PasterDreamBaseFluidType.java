@@ -9,9 +9,9 @@ import java.util.function.Consumer;
 
 public abstract class PasterDreamBaseFluidType extends FluidType
 {
-    private final ResourceLocation stillTexture;
-    private final ResourceLocation flowingTexture;
-    private final int tintColor;
+    public final ResourceLocation stillTexture;
+    public final ResourceLocation flowingTexture;
+    public final int tintColor;
 
     public PasterDreamBaseFluidType(Properties properties, ResourceLocation stillTexture, ResourceLocation flowingTexture, int tintColor)
     {
@@ -25,7 +25,7 @@ public abstract class PasterDreamBaseFluidType extends FluidType
     public abstract String getDescriptionId();
 
     /** 按流体堆返回染色；默认返回构造时的固定色，子类可覆写按 NBT 动态染色 */
-    protected int getStackTintColor(FluidStack stack)
+    public int getStackTintColor(FluidStack stack)
     {
         return this.tintColor;
     }

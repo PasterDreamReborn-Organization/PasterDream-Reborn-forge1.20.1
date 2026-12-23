@@ -42,6 +42,12 @@ public class ResearchTableResearchRecipeCategory implements IRecipeCategory<Rese
     }
 
     @Override
+    public ResourceLocation getRegistryName(ResearchTableResearchJEIRecipe recipe)
+    {
+        return recipe.getRecipeId();
+    }
+
+    @Override
     public Component getTitle()
     {
         return Component.translatable("recipe." + PasterDreamMod.MOD_ID + ".research");

@@ -12,6 +12,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -35,6 +36,21 @@ public class FluidContainerRecipeCategory implements IRecipeCategory<FluidContai
     public RecipeType<FluidContainerRelation> getRecipeType()
     {
         return FLUID_CONTAINER_RELATION;
+    }
+
+    @Override
+    public ResourceLocation getRegistryName(FluidContainerRelation recipe)
+    {
+        if (Boolean.TRUE.equals(recipe.isGenericFluidContainer()))
+        {
+            // 通用容器没有输出槽，JEI 本身不支持为其生成书签
+            return null;
+        }
+        ResourceLocation containerId = BuiltInRegistries.ITEM.getKey(recipe.emptyContainer().getItem());
+        ResourceLocation fluidId = BuiltInRegistries.FLUID.getKey(recipe.fluidStack().getFluid());
+        String path = "fluid_container/" + containerId.getNamespace() + "_" + containerId.getPath()
+                + "_" + fluidId.getNamespace() + "_" + fluidId.getPath();
+        return ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, path);
     }
 
     @Override

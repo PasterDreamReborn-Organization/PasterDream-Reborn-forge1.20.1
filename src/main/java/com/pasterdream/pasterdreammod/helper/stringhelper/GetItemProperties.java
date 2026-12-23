@@ -40,8 +40,8 @@ public class GetItemProperties
             stringBuilder.append(Component.translatable("message.pasterdream.饱和度:").getString()).append(2 * foodProperties.getSaturationModifier() * foodProperties.getNutrition()).append('\n');
             if(item instanceof PasterDreamDrinkItem pasterDreamDrinkItem)
             {
-                stringBuilder.append(Component.translatable("message.pasterdream.SAN值回复:").getString()).append(pasterDreamDrinkItem.sanAdd).append('\n');
-                stringBuilder.append(Component.translatable("message.pasterdream.融梦能量回复:").getString()).append(pasterDreamDrinkItem.meltDreamEnergyAdd).append('\n');
+                stringBuilder.append(Component.translatable("message.pasterdream.SAN值回复:").getString()).append(pasterDreamDrinkItem.getSanAdd()).append('\n');
+                stringBuilder.append(Component.translatable("message.pasterdream.融梦能量回复:").getString()).append(pasterDreamDrinkItem.getMeltDreamEnergyAdd()).append('\n');
 
                 FluidContainerRegistry.ContainerEntry entry = FluidContainerRegistry.getEntryForFillToEmpty(new ItemStack(itemStack.getItem()));
                 stringBuilder.append(Component.translatable("message.pasterdream.饮用后返还:").getString()).append(entry != null ? entry.emptyContainerItemStack.getHoverName().getString() : "null").append('\n');
