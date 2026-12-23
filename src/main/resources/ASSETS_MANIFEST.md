@@ -342,6 +342,7 @@ textures/item/use_guide.png
 textures/environment/black_rain.png
 textures/block/lumen_torch.png
 textures/particle/lumen_spark.png
+textures/gui/loading_progress.png
 ```
 
 ---

@@ -1,33 +1,39 @@
 package com.pasterdream.pasterdreammod.client;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.config.PasterDreamClientConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FastColor;
-import org.joml.Matrix4f;
+import net.minecraft.resources.ResourceLocation;
 
-/** 维度加载页的像素星轨。区块准备时定位到实际进度，其余阶段只显示往返的流星。 */
-final class LoadingProgressBar {
-    private static final int INK = 0xFF1C142A;
-    private static final int WHITE = 0xFFFFFAF5;
-    private static final int END_MARGIN = 20;
-    private final int accent;
-    private final int shade;
-    private final int fill;
-    private final int light;
+/** 维度加载页的像素星轨。每个主题在同一张材质中占 48 行。 */
+enum LoadingProgressBar {
+    DYEDREAM(0),
+    LAMP_SHADOW(48),
+    AARONCOS_ARENA(96),
+    WIND_JOURNEY(144),
+    REALITY(192);
 
-    LoadingProgressBar(int outline, int shadow) {
-        accent = 0xFF000000 | outline;
-        shade = 0xFF000000 | shadow;
-        fill = FastColor.ARGB32.lerp(0.20F, accent, WHITE);
-        light = FastColor.ARGB32.lerp(0.55F, accent, WHITE);
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+            PasterDreamMod.MOD_ID, "textures/gui/loading_progress.png");
+    private static final int TEXTURE_WIDTH = 128;
+    private static final int TEXTURE_HEIGHT = 240;
+    private static final int CAP_WIDTH = 13;
+    private static final int TILE_WIDTH = 80;
+    private static final int FRAME_HEIGHT = 17;
+    private static final int FILL_HEIGHT = 5;
+    private static final int TAIL_WIDTH = 48;
+    private static final int STAR_SIZE = 15;
+    private final int textureY;
+
+    LoadingProgressBar(int textureY) {
+        this.textureY = textureY;
     }
 
     void draw(GuiGraphics graphics, int width, int y, long elapsed, int progress, Component message) {
-        int half = halfWidth(width);
+        int half = Math.min(width * 3 / 10, width / 2 - CAP_WIDTH);
         if (half < 6) return;
         // 以条身中线为缩放原点，长译文缩小后仍然居中。
         Font font = Minecraft.getInstance().font;
@@ -35,75 +41,52 @@ final class LoadingProgressBar {
         graphics.pose().pushPose();
         graphics.pose().translate(width / 2, y - 13 - font.lineHeight, 0);
         graphics.pose().scale(scale, scale, 1);
-        graphics.drawCenteredString(font, message, 0, 0, WHITE);
+        graphics.drawCenteredString(font, message, 0, 0, 0xFFFFFAF5);
         graphics.pose().popPose();
 
-        Matrix4f pose = new Matrix4f(graphics.pose().last().pose()).translate(width / 2, y, 0);
-        VertexConsumer buffer = graphics.bufferSource().getBuffer(RenderType.gui());
-        // 整条星轨共用一次提交，避免每个像素块都刷新缓冲。
-        paint((x1, y1, x2, y2, color) -> {
-            buffer.vertex(pose, x1, y1, 0).color(color).endVertex();
-            buffer.vertex(pose, x1, y2, 0).color(color).endVertex();
-            buffer.vertex(pose, x2, y2, 0).color(color).endVertex();
-            buffer.vertex(pose, x2, y1, 0).color(color).endVertex();
-        }, half, elapsed, progress);
-        graphics.flush();
-    }
-
-    @FunctionalInterface
-    interface Pixels {
-        void fill(int x1, int y1, int x2, int y2, int color);
-    }
-
-    static int halfWidth(int width) {
-        return Math.min(width * 3 / 10, width / 2 - END_MARGIN);
-    }
-
-    void paint(Pixels pixels, int half, long elapsed, int progress) {
-        pixels.fill(-half - 2, -5, half + 2, 7, INK);
-        pixels.fill(-half - 2, -4, half + 2, -3, light);
-        pixels.fill(-half - 2, 4, half + 2, 5, accent);
-        pixels.fill(-half, -2, half, 3, 0xFF30263E);
-        for (int side = -1; side <= 1; side += 2) {
-            int x = side * (half + 7);
-            diamond(pixels, x, 7, INK);
-            diamond(pixels, x, 5, accent);
-            diamond(pixels, x, 3, shade);
-            diamond(pixels, x, 1, WHITE);
-            diamond(pixels, x + side * 11, 1, light);
-        }
-
-        int star;
-        if (progress >= 0) {
-            star = -half + Math.round(2 * half * progress / 100F);
-            if (star > -half) {
-                pixels.fill(-half, -2, star, 3, shade);
-                pixels.fill(-half, -2, star, 2, fill);
-                pixels.fill(-half, -2, star, -1, light);
-            }
-        } else {
-            double phase = elapsed * Math.PI / 1600;
-            star = (int) Math.round(-half * Math.cos(phase));
-            // 按过去的星位绘制彗尾，转向时自然收短。
-            for (int i = 3; i > 0; i--) {
-                int tail = (int) Math.round(-half * Math.cos(phase - i * 0.12));
-                pixels.fill(Math.min(tail, star), i - 3, Math.max(tail, star) + 1, 4 - i,
-                        i == 3 ? shade : i == 2 ? fill : light);
+        int left = width / 2 - half;
+        int length = 2 * half;
+        int top = y - FRAME_HEIGHT / 2;
+        int filled = progress < 0 ? 0 : Math.round(length * progress / 100F);
+        // 每个主题的第 30 行起，三帧流星右侧依次存放三对左右端饰。
+        int capU = switch (PasterDreamClientConfig.DIMENSION_LOADING_BAR_STYLE.get()) {
+            case D -> 48;
+            case E -> 48 + 2 * CAP_WIDTH;
+            case F -> 48 + 4 * CAP_WIDTH;
+        };
+        blit(graphics, left - CAP_WIDTH, top, capU, 30, CAP_WIDTH, FRAME_HEIGHT);
+        blit(graphics, left + length, top, capU + CAP_WIDTH, 30, CAP_WIDTH, FRAME_HEIGHT);
+        // 中段与填充同步平铺，最后一片仅裁宽度。
+        for (int offset = 0; offset < length; offset += TILE_WIDTH) {
+            int tile = Math.min(TILE_WIDTH, length - offset);
+            blit(graphics, left + offset, top, 0, 0, tile, FRAME_HEIGHT);
+            if (offset < filled) {
+                blit(graphics, left + offset, y - FILL_HEIGHT / 2, 0, 18, Math.min(tile, filled - offset), FILL_HEIGHT);
             }
         }
-        int ray = 8 + (int) Math.round(Math.sin(elapsed * Math.PI / 550));
-        pixels.fill(star - 1, -ray, star + 2, ray + 1, shade);
-        diamond(pixels, star, 5, accent);
-        diamond(pixels, star, 3, light);
-        pixels.fill(star, 1 - ray, star + 1, ray, WHITE);
-        pixels.fill(star - 5, 0, star + 6, 1, WHITE);
-        pixels.fill(star - 1, -1, star + 2, 2, WHITE);
+
+        int star = progress < 0 ? drawComet(graphics, left, y, length, elapsed)
+                : left + Math.min(filled, length - 1);
+        int frame = 1 + (int) Math.round(Math.sin(elapsed * Math.PI / 550));
+        blit(graphics, star - STAR_SIZE / 2, y - STAR_SIZE / 2, frame * 16, 30, STAR_SIZE, STAR_SIZE);
     }
 
-    private static void diamond(Pixels pixels, int x, int radius, int color) {
-        for (int y = -radius; y <= radius; y++) {
-            int span = radius - Math.abs(y);
-            pixels.fill(x - span, y, x + span + 1, y + 1, color);
+    private int drawComet(GuiGraphics graphics, int left, int y, int length, long elapsed) {
+        double phase = elapsed * Math.PI / 1600;
+        double speed = Math.sin(phase);
+        int offset = (int) Math.round((length - 1) * (1 - Math.cos(phase)) / 2);
+        // 两个方向各有一条彗尾。折返时从尾端裁短，始终让亮端贴住星心。
+        int available = speed > 0 ? offset : length - 1 - offset;
+        int tail = Math.min(available, (int) Math.round(TAIL_WIDTH * Math.abs(speed)));
+        if (tail > 0) {
+            int x = left + offset + (speed > 0 ? -tail : 1);
+            int u = speed > 0 ? TAIL_WIDTH - tail : TEXTURE_WIDTH - TAIL_WIDTH;
+            blit(graphics, x, y - FILL_HEIGHT / 2, u, 24, tail, FILL_HEIGHT);
         }
+        return left + offset;
+    }
+
+    private void blit(GuiGraphics graphics, int x, int y, int u, int v, int width, int height) {
+        graphics.blit(TEXTURE, x, y, u, textureY + v, width, height, TEXTURE_WIDTH, TEXTURE_HEIGHT);
     }
 }
