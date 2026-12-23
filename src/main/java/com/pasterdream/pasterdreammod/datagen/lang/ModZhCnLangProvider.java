@@ -3182,6 +3182,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.deadwind.description", "在风之旅途逆风时获得，降低瞬身术移动距离和移动速度，并增加瞬身术冷却时间。");
         add("effect.pasterdream.windproof", "防风");
         add("effect.pasterdream.windproof.description", "效果期间免疫顺风和逆风效果。");
+        add("stat.pasterdream.wind_flight_tailwind", "顺风飞行距离");
+        add("stat.pasterdream.wind_flight_deadwind", "逆风飞行距离");
+        add("stat.pasterdream.break_wind_curtain_passes", "穿过破风幕帐次数");
         add("effect.pasterdream.wind_runner", "风行者");
         add("effect.pasterdream.wind_runner.description", "食用风行者果冻获得，效果持续期间无需鞘翅即可进行鞘翅飞行，携带该效果入睡即可进入风之旅途世界。");
         add("effect.pasterdream.misty_dream", "迷梦");
