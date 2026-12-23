@@ -67,8 +67,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModBlocks.TALL_PINK_MUSHROOM.get().asItem())
                 .add(ModBlocks.SHADOW_FUNGUS.get().asItem());
 
-        // 阴影书架兼容标签
+        // 染梦木制品与书架兼容标签
+        tag(ItemTags.BOATS).add(ModItems.DYEDREAM_BOAT.get());
+        tag(ItemTags.CHEST_BOATS).add(ModItems.DYEDREAM_CHEST_BOAT.get());
+        tag(ItemTags.SIGNS).add(ModItems.DYEDREAM_SIGN.get());
+        tag(ItemTags.HANGING_SIGNS).add(ModItems.DYEDREAM_HANGING_SIGN.get());
+        copy(Tags.Blocks.CHESTS_WOODEN, Tags.Items.CHESTS_WOODEN);
         tag(Tags.Items.BOOKSHELVES)
+                .add(ModItems.DYEDREAM_BOOKSHELF.get())
                 .add(ModItems.SHADOW_BOOKSHELF.get())
                 .add(ModItems.WORN_SHADOW_BOOKSHELF.get())
                 .add(ModItems.COBWEB_SHADOW_BOOKSHELF.get())

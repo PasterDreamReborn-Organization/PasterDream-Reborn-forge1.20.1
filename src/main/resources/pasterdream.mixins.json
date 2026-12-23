@@ -53,6 +53,7 @@
     "DynamicFluidContainerModelMixin",
     "MultiPlayerGameModeMixin",
     "PatchouliBookEntryMixin",
+    "LootrChestRendererMixin",
     "WorldListEntryMixin"
   ],
   "server": [],

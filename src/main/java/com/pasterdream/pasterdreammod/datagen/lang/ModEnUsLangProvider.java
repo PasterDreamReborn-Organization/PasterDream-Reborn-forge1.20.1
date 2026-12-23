@@ -406,6 +406,15 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.DYEDREAM_PANE.get(), "Dyedream Pane");
         add(ModBlocks.DYEDREAM_DOOR.get(), "Dyedream Door");
         add(ModBlocks.DYEDREAM_TRAPDOOR.get(), "Dyedream Trapdoor");
+        add(ModItems.DYEDREAM_BOAT.get(), "Dyedream Boat");
+        add(ModItems.DYEDREAM_CHEST_BOAT.get(), "Dyedream Boat with Chest");
+        add(ModBlocks.DYEDREAM_SIGN.get(), "Dyedream Sign");
+        add(ModBlocks.DYEDREAM_HANGING_SIGN.get(), "Dyedream Hanging Sign");
+        add(ModBlocks.DYEDREAM_BOOKSHELF.get(), "Dyedream Bookshelf");
+        add(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get(), "Dyedream Chiseled Bookshelf");
+        add(ModBlocks.DYEDREAM_CHEST.get(), "Dyedream Chest");
+        add(ModEntities.DYEDREAM_BOAT.get(), "Dyedream Boat");
+        add(ModEntities.DYEDREAM_CHEST_BOAT.get(), "Dyedream Boat with Chest");
         add(ModBlocks.DYEDREAM_PRESSURE_PLATE.get(), "Dyedream Pressure Plate");
         add(ModBlocks.DYEDREAM_BUTTON.get(), "Dyedream Button");
         add(ModBlocks.PINK_SLIME_BLOCK.get(), "Pink Slime Block");

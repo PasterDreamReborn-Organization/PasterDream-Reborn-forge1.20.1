@@ -334,6 +334,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 true,
                 "cutout");
         blockItem(ModBlocks.DYEDREAM_TRAPDOOR, "_bottom");
+        dyedreamFurnishings();
 
         pressurePlateBlock((PressurePlateBlock) ModBlocks.DYEDREAM_PRESSURE_PLATE.get(), blockTexture(ModBlocks.DYEDREAM_PLANKS.get()));
         blockItem(ModBlocks.DYEDREAM_PRESSURE_PLATE);
@@ -1006,5 +1007,44 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", modLoc("block/shadow_bookshelf_top"));
         horizontalBlock(block, model);
         simpleBlockItem(block, model);
+    }
+
+    private void dyedreamFurnishings() {
+        var planks = blockTexture(ModBlocks.DYEDREAM_PLANKS.get());
+        var particle = models().getBuilder("dyedream_wood_particle").texture("particle", planks);
+        simpleBlock(ModBlocks.DYEDREAM_SIGN.get(), particle);
+        simpleBlock(ModBlocks.DYEDREAM_WALL_SIGN.get(), particle);
+        simpleBlock(ModBlocks.DYEDREAM_HANGING_SIGN.get(), particle);
+        simpleBlock(ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get(), particle);
+        simpleBlock(ModBlocks.DYEDREAM_CHEST.get(), particle);
+        Block shelf = ModBlocks.DYEDREAM_BOOKSHELF.get();
+        simpleBlockWithItem(shelf, models().cubeColumn("dyedream_bookshelf", blockTexture(shelf), planks));
+
+        Block chiseled = ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get();
+        String name = ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.getId().getPath();
+        var top = modLoc("block/" + name + "_top");
+        var side = modLoc("block/" + name + "_side");
+        var body = models().withExistingParent(name, mcLoc("block/chiseled_bookshelf"))
+                .texture("top", top).texture("side", side);
+        simpleBlockItem(chiseled, models().withExistingParent(name + "_inventory", mcLoc("block/chiseled_bookshelf_inventory"))
+                .texture("top", top).texture("side", side).texture("front", modLoc("block/" + name + "_empty")));
+
+        var parts = getMultipartBuilder(chiseled);
+        String[] slots = {"top_left", "top_mid", "top_right", "bottom_left", "bottom_mid", "bottom_right"};
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            int rotation = (int) facing.getOpposite().toYRot();
+            parts.part().modelFile(body).rotationY(rotation).addModel().condition(HorizontalDirectionalBlock.FACING, facing);
+            for (int slot = 0; slot < slots.length; slot++) {
+                for (boolean filled : new boolean[]{false, true}) {
+                    String texture = name + (filled ? "_occupied" : "_empty");
+                    var model = models().withExistingParent(texture + "_slot_" + slots[slot],
+                                    mcLoc("block/template_chiseled_bookshelf_slot_" + slots[slot]))
+                            .texture("texture", modLoc("block/" + texture));
+                    parts.part().modelFile(model).rotationY(rotation).addModel()
+                            .condition(HorizontalDirectionalBlock.FACING, facing)
+                            .condition(ChiseledBookShelfBlock.SLOT_OCCUPIED_PROPERTIES.get(slot), filled);
+                }
+            }
+        }
     }
 }

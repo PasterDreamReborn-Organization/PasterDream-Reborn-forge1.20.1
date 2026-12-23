@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.world.block.DyedreamChestBlock;
 import com.pasterdream.pasterdreammod.tag.ModBlockTags;
 import com.pasterdream.pasterdreammod.world.behavior.ModTreeGrowers;
 import com.pasterdream.pasterdreammod.world.block.*;
@@ -191,6 +192,23 @@ public class ModBlocks {
     public static final RegistryObject<Block> DYEDREAM_PANE = BLOCKS.register("dyedream_pane", () -> new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape()));
     public static final RegistryObject<Block> DYEDREAM_DOOR = BLOCKS.register("dyedream_door", () -> new DoorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape(), BlockSetType.OAK));
     public static final RegistryObject<Block> DYEDREAM_TRAPDOOR = BLOCKS.register("dyedream_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape(), BlockSetType.OAK));
+
+    public static final WoodType DYEDREAM_WOOD_TYPE = WoodType.register(new WoodType(PasterDreamMod.MOD_ID + ":dyedream", BlockSetType.OAK));
+    public static final RegistryObject<Block> DYEDREAM_SIGN = BLOCKS.register("dyedream_sign",
+            () -> new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN).mapColor(MapColor.COLOR_PINK), DYEDREAM_WOOD_TYPE));
+    public static final RegistryObject<Block> DYEDREAM_WALL_SIGN = BLOCKS.register("dyedream_wall_sign",
+            () -> new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).mapColor(MapColor.COLOR_PINK).lootFrom(DYEDREAM_SIGN), DYEDREAM_WOOD_TYPE));
+    public static final RegistryObject<Block> DYEDREAM_HANGING_SIGN = BLOCKS.register("dyedream_hanging_sign",
+            () -> new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.COLOR_PINK), DYEDREAM_WOOD_TYPE));
+    public static final RegistryObject<Block> DYEDREAM_WALL_HANGING_SIGN = BLOCKS.register("dyedream_wall_hanging_sign",
+            () -> new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).mapColor(MapColor.COLOR_PINK).lootFrom(DYEDREAM_HANGING_SIGN), DYEDREAM_WOOD_TYPE));
+    public static final RegistryObject<Block> DYEDREAM_BOOKSHELF = BLOCKS.register("dyedream_bookshelf",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.BOOKSHELF).mapColor(MapColor.COLOR_PINK)));
+    public static final RegistryObject<Block> DYEDREAM_CHISELED_BOOKSHELF = BLOCKS.register("dyedream_chiseled_bookshelf",
+            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.CHISELED_BOOKSHELF).mapColor(MapColor.COLOR_PINK)));
+    public static final RegistryObject<Block> DYEDREAM_CHEST = BLOCKS.register("dyedream_chest",
+            () -> new DyedreamChestBlock(BlockBehaviour.Properties.copy(Blocks.CHEST).mapColor(MapColor.COLOR_PINK)));
+
     public static final RegistryObject<Block> DYEDREAM_PRESSURE_PLATE = BLOCKS.register("dyedream_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noCollission().dynamicShape().forceSolidOn(), BlockSetType.OAK));
     public static final RegistryObject<Block> DYEDREAM_BUTTON = BLOCKS.register("dyedream_button", () -> new ButtonBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noCollission().dynamicShape(), BlockSetType.OAK, 30, true));
     // ===== 眠椰树系列 =====

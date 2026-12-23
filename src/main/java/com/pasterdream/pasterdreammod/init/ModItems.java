@@ -18,6 +18,8 @@ import com.pasterdream.pasterdreammod.world.item.arrows.*;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.RebirthDreamCrystalItem;
 import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
 import com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.ElixirBottleItem;
+import com.pasterdream.pasterdreammod.world.item.DyedreamBoatItem;
+import com.pasterdream.pasterdreammod.world.item.DyedreamChestItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.core.Direction;
@@ -1771,6 +1773,19 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.DYEDREAM_DOOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> DYEDREAM_TRAPDOOR = ITEMS.register("dyedream_trapdoor",
             () -> new BlockItem(ModBlocks.DYEDREAM_TRAPDOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DYEDREAM_BOAT = ITEMS.register("dyedream_boat",
+            () -> new DyedreamBoatItem(ModEntities.DYEDREAM_BOAT));
+    public static final RegistryObject<Item> DYEDREAM_CHEST_BOAT = ITEMS.register("dyedream_chest_boat",
+            () -> new DyedreamBoatItem(ModEntities.DYEDREAM_CHEST_BOAT));
+    public static final RegistryObject<Item> DYEDREAM_SIGN = ITEMS.register("dyedream_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), ModBlocks.DYEDREAM_SIGN.get(), ModBlocks.DYEDREAM_WALL_SIGN.get()));
+    public static final RegistryObject<Item> DYEDREAM_HANGING_SIGN = ITEMS.register("dyedream_hanging_sign",
+            () -> new HangingSignItem(ModBlocks.DYEDREAM_HANGING_SIGN.get(), ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> DYEDREAM_BOOKSHELF = ITEMS.register("dyedream_bookshelf",
+            () -> new BlockItem(ModBlocks.DYEDREAM_BOOKSHELF.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DYEDREAM_CHISELED_BOOKSHELF = ITEMS.register("dyedream_chiseled_bookshelf",
+            () -> new BlockItem(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DYEDREAM_CHEST = ITEMS.register("dyedream_chest", DyedreamChestItem::new);
     public static final RegistryObject<Item> DYEDREAM_PRESSURE_PLATE = ITEMS.register("dyedream_pressure_plate",
             () -> new BlockItem(ModBlocks.DYEDREAM_PRESSURE_PLATE.get(), new Item.Properties()));
     public static final RegistryObject<Item> DYEDREAM_BUTTON = ITEMS.register("dyedream_button",

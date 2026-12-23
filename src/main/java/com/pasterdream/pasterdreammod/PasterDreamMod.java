@@ -20,6 +20,7 @@ import com.pasterdream.pasterdreammod.event.NetherChestLootInjection;
 import com.pasterdream.pasterdreammod.event.PlayerEvents;
 import com.pasterdream.pasterdreammod.event.RecipeUnlockHandler;
 import com.pasterdream.pasterdreammod.init.*;
+import com.pasterdream.pasterdreammod.world.item.DyedreamBoatItem;
 import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
 import com.pasterdream.pasterdreammod.world.item.PebbleItem;
 import com.pasterdream.pasterdreammod.world.item.PotionBottleRegistry;
@@ -153,6 +154,10 @@ public class PasterDreamMod
     //在这里输入通用端注册内容
     private void commonSetup(final FMLCommonSetupEvent event)
     {
+        event.enqueueWork(() -> {
+            ModBlockEntities.registerDyedreamBlocks();
+            DyedreamBoatItem.registerDispenserBehaviors();
+        });
         FluidHandlerResolvers.FluidHandlerResolverRegister();
         ModFluidContainerRelation.registerFluidContainerRelation();
         ModFluidPropertiesRelation.register();

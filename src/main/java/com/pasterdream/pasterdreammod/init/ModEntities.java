@@ -1,6 +1,8 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.world.entity.DyedreamBoat;
+import com.pasterdream.pasterdreammod.world.entity.DyedreamChestBoat;
 import com.pasterdream.pasterdreammod.world.entity.FoxFireEntity;
 import com.pasterdream.pasterdreammod.world.entity.GoldenFoxEntity;
 import com.pasterdream.pasterdreammod.world.entity.GoldenFoxFireballEntity;
@@ -71,6 +73,11 @@ import net.minecraftforge.registries.RegistryObject;
 public class ModEntities {
     public static final DeferredRegister<EntityType<?>> REGISTRY =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, PasterDreamMod.MOD_ID);
+
+    public static final RegistryObject<EntityType<DyedreamBoat>> DYEDREAM_BOAT = register("dyedream_boat",
+            EntityType.Builder.<DyedreamBoat>of(DyedreamBoat::new, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10));
+    public static final RegistryObject<EntityType<DyedreamChestBoat>> DYEDREAM_CHEST_BOAT = register("dyedream_chest_boat",
+            EntityType.Builder.<DyedreamChestBoat>of(DyedreamChestBoat::new, MobCategory.MISC).sized(1.375F, 0.5625F).clientTrackingRange(10));
 
     /** 怨魂系实体独立生成类别，上限 30 只，避免占满原版怪物配额 (70) */
     public static final MobCategory SHADOW_GHOST_CATEGORY =
