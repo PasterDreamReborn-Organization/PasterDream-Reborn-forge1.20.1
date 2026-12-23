@@ -1288,6 +1288,8 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.SALT_BLOCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> TITANIUM_BLOCK = ITEMS.register("titanium_block",
             () -> new BlockItem(ModBlocks.TITANIUM_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> TITANIUM_CHAIN = ITEMS.register("titanium_chain",
+            () -> new BlockItem(ModBlocks.TITANIUM_CHAIN.get(), new Item.Properties()));
     public static final RegistryObject<Item> MOLTEN_GOLD_BLOCK = ITEMS.register("molten_gold_block",
             () -> new BlockItem(ModBlocks.MOLTEN_GOLD_BLOCK.get(), new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> CHARGED_AMETHYST_BLOCK = ITEMS.register("charged_amethyst_block",

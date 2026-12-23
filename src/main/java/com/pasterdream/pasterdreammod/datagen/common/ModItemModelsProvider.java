@@ -645,8 +645,8 @@ public class ModItemModelsProvider extends ItemModelProvider {
         withExistingParent(ModItems.CONGEAL_WIND_IRON_LANTERN.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/congeal_wind_iron_lantern"));
 
-        withExistingParent(ModItems.CONGEAL_WIND_IRON_CHAIN.getId().getPath(), mcLoc("item/generated"))
-                .texture("layer0", modLoc("block/congeal_wind_iron_chain"));
+        chainItem(ModItems.CONGEAL_WIND_IRON_CHAIN);
+        chainItem(ModItems.TITANIUM_CHAIN);
 
         basicItem(ModItems.NIGHTMARE_FUEL.get());
 
@@ -732,6 +732,14 @@ public class ModItemModelsProvider extends ItemModelProvider {
             path = folder + "/" + path;
         }
         return getBuilder(path).parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", ResourceLocation.tryParse(PasterDreamMod.MOD_ID + ":" + "item/" + resource));
+    }
+
+    private void chainItem(RegistryObject<Item> chain) {
+        // 由 minecraft/atlases/blocks.json 在加载图集时为原版锁链换色。
+        String name = chain.getId().getPath();
+        ResourceLocation sprite = mcLoc("item/chain_" + PasterDreamMod.MOD_ID + "_" + name);
+        existingFileHelper.trackGenerated(sprite, TEXTURE);
+        withExistingParent(name, mcLoc("item/generated")).texture("layer0", sprite);
     }
 
     private <T extends Block> void buttonItem(RegistryObject<T> block, RegistryObject<Block> base) {

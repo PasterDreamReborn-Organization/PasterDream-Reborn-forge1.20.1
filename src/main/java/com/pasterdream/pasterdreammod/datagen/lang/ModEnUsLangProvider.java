@@ -369,6 +369,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.RAW_TITANIUM_BLOCK.get(), "Raw Titanium Block");
         add(ModBlocks.SALT_BLOCK.get(), "Salt Block");
         add(ModBlocks.TITANIUM_BLOCK.get(), "Titanium Block");
+        add(ModBlocks.TITANIUM_CHAIN.get(), "Titanium Chain");
         add(ModBlocks.MOLTEN_GOLD_BLOCK.get(), "Molten Gold Block");
         add(ModBlocks.CHARGED_AMETHYST_BLOCK.get(), "Charged Amethyst Block");
         add(ModBlocks.RUST_BLACK_METAL_BLOCK.get(), "Rust Black Metal Block");
