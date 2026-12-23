@@ -103,6 +103,7 @@ public class PasterDreamMod
         ModNetwork.register();                      //注册网络包
         ModEnchantment.register(modEventBus);       //注册附魔
         ModCriteriaTriggers.init();                 //注册自定义进度触发器
+        ModStats.register(modEventBus);             //注册自定义统计信息
         PotionBottleRegistry.register(modEventBus); //注册药剂瓶物品
 
         modEventBus.addListener(this::commonSetup);
@@ -168,6 +169,7 @@ public class PasterDreamMod
         ProphecyCardItem.registerAllCardEffects();
         ModEnhanceStoneAttributeRelation.registerModEnhanceStoneAttributeRelation();
         ModShadowDungeonStructureSet.register();
+        ModStats.init();
 
         // 药剂瓶：发射器行为 + 砸碎效果绑定
         PotionBottleRegistry.registerDispenserBehavior();

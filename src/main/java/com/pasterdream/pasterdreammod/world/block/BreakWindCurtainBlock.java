@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.world.block;
 
 import com.pasterdream.pasterdreammod.init.ModCriteriaTriggers;
+import com.pasterdream.pasterdreammod.init.ModStats;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -163,6 +164,7 @@ public class BreakWindCurtainBlock extends Block implements SimpleWaterloggedBlo
                 int count = data.getInt(PASS_COUNT_KEY) + 1;
                 data.putInt(PASS_COUNT_KEY, count);
                 ModCriteriaTriggers.BREAK_WIND_CURTAIN.trigger(serverPlayer, count);
+                serverPlayer.awardStat(ModStats.BREAK_WIND_CURTAIN_PASSES, 1);
             }
         }
     }
