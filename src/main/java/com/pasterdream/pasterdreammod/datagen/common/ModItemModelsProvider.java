@@ -151,11 +151,6 @@ public class ModItemModelsProvider extends ItemModelProvider {
         basicItem(ModItems.COTTON.get());
         basicItem(ModItems.SCULK_HEART.get());
         basicItem(ModItems.BLACK_STICK.get());
-        // 由 blocks 图集在加载时用染梦木色板为原版木棍换色。
-        ResourceLocation stick = mcLoc("item/stick_" + PasterDreamMod.MOD_ID + "_dyedream_stick");
-        existingFileHelper.trackGenerated(stick, TEXTURE);
-        withExistingParent(ModItems.DYEDREAM_STICK.getId().getPath(), mcLoc("item/handheld"))
-                .texture("layer0", stick);
         basicItem(ModItems.SPOOL.get());
         basicItem(ModItems.SHADOW_DUNGEON_KEY.get());
         basicItem(ModItems.FABRIC.get());

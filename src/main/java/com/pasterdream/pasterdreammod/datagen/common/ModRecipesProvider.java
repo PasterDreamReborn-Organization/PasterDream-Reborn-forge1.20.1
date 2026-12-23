@@ -381,19 +381,10 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .unlockedBy(getHasName(ModItems.DYEDREAM_WOOD.get()), has(ModItems.DYEDREAM_WOOD.get()))
                 .save(pWriter, PasterDreamMod.MOD_ID + ":dyedream_planks_from_wood");
 
-        // 斜放避开按钮、压力板和原版木棍配方。
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.DYEDREAM_STICK.get(), 4)
-                .pattern(" #")
-                .pattern("# ")
-                .define('#', ModItems.DYEDREAM_PLANKS.get())
-                .unlockedBy(getHasName(ModItems.DYEDREAM_PLANKS.get()), has(ModItems.DYEDREAM_PLANKS.get()))
-                .save(pWriter);
-
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.LUMEN_TORCH.get(), 4)
-                .pattern("L")
-                .pattern("S")
-                .define('L', ModItems.LIGHT_BALL.get())
-                .define('S', ModItems.DYEDREAM_STICK.get())
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.LUMEN_TORCH.get(), 4)
+                .requires(ModItems.LIGHT_BALL.get())
+                .requires(Items.STICK)
+                .requires(ModItems.DYEDREAM_DYE.get())
                 .unlockedBy(getHasName(ModItems.LIGHT_BALL.get()), has(ModItems.LIGHT_BALL.get()))
                 .save(pWriter);
 
@@ -1326,6 +1317,7 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
         dyeConversion(pWriter, Items.QUARTZ, ModItems.DYEDREAM_QUARTZ.get());
         dyeConversion(pWriter, Items.QUARTZ_BLOCK, ModItems.DYEDREAM_QUARTZ_BLOCK.get());
         dyeConversion(pWriter, Items.SHROOMLIGHT, ModBlocks.PINK_SHROOMLIGHT.get().asItem());
+        dyeConversion(pWriter, Items.TORCH, ModItems.LUMEN_TORCH.get());
         dyeConversion(pWriter, Items.SUGAR, ModItems.AMBER_CANDY.get());
         dyeConversion(pWriter, Items.ICE, ModBlocks.DYEDREAM_ICE.get().asItem());
         dyeConversion(pWriter, Items.PACKED_ICE, ModBlocks.DYEDREAM_PACKED_ICE.get().asItem());

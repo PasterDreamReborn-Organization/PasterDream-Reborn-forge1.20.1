@@ -217,7 +217,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.GLASS_JAR_OF_INK.get());
                         output.accept(ModItems.SCULK_HEART.get());
                         output.accept(ModItems.BLACK_STICK.get());
-                        output.accept(ModItems.DYEDREAM_STICK.get());
                         output.accept(ModItems.LAMP_SHADOW_BROKEN_NOTE.get());
                         output.accept(ModItems.LAMP_SHADOW_UNKNOWN_NOTE.get());
                         output.accept(ModItems.DYEDREAM_BROKEN_NOTE.get());

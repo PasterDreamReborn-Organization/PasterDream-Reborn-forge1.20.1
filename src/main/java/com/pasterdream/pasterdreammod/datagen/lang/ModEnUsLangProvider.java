@@ -179,7 +179,6 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.LIGHT_BALL.get(), "Light Ball");
         add(ModItems.COTTON.get(), "Cotton");
         add(ModItems.SCULK_HEART.get(), "Sculk Heart");
-        add(ModItems.DYEDREAM_STICK.get(), "Dyedream Stick");
         add(ModBlocks.LUMEN_TORCH.get(), "Lumen Torch");
         add(ModItems.BLACK_STICK.get(), "Black Stick");
         add(ModItems.NIGHTMARE_FUEL.get(), "Nightmare Fuel");
