@@ -185,6 +185,8 @@ textures/block/white_sandstone.png
 textures/block/white_sandstone_bottom.png
 textures/block/white_sandstone_top.png
 textures/block/wind_moor_sapling.png
+textures/color_palettes/stick.png
+textures/color_palettes/dyedream_stick.png
 textures/color_palettes/chain.png
 textures/color_palettes/congeal_wind_iron_chain.png
 textures/color_palettes/congeal_wind_iron_chain_block.png
@@ -339,6 +341,8 @@ textures/item/gun_mu.png
 textures/item/shuo_de_dao_li.png
 textures/item/use_guide.png
 textures/environment/black_rain.png
+textures/block/lumen_torch.png
+textures/particle/lumen_spark.png
 ```
 
 ---

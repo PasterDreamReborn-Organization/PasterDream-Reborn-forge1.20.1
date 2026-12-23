@@ -217,6 +217,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.GLASS_JAR_OF_INK.get());
                         output.accept(ModItems.SCULK_HEART.get());
                         output.accept(ModItems.BLACK_STICK.get());
+                        output.accept(ModItems.DYEDREAM_STICK.get());
                         output.accept(ModItems.LAMP_SHADOW_BROKEN_NOTE.get());
                         output.accept(ModItems.LAMP_SHADOW_UNKNOWN_NOTE.get());
                         output.accept(ModItems.DYEDREAM_BROKEN_NOTE.get());
@@ -524,6 +525,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SMOOTH_DYEDREAM_SANDSTONE_WALL.get());
                         output.accept(ModItems.DYEDREAM_CRYSTAL_LANTERN.get());
                         output.accept(ModItems.DYEDREAM_LANTERN.get());
+                        output.accept(ModItems.LUMEN_TORCH.get());
                         output.accept(ModItems.DYEDREAM_GLASS.get());
                         output.accept(ModItems.DYEDREAM_GLASS_PANE.get());
                         output.accept(ModItems.CARVE_DYEDREAM_GLASS.get());

@@ -2,6 +2,14 @@
   "sources": [
     {
       "type": "minecraft:paletted_permutations",
+      "textures": ["minecraft:item/stick"],
+      "palette_key": "pasterdream:color_palettes/stick",
+      "permutations": {
+        "pasterdream_dyedream_stick": "pasterdream:color_palettes/dyedream_stick"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
       "textures": ["minecraft:item/chain"],
       "palette_key": "pasterdream:color_palettes/chain",
       "permutations": {

@@ -191,6 +191,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.LIGHT_BALL.get(), "流明光球");
         add(ModItems.COTTON.get(), "棉花");
         add(ModItems.SCULK_HEART.get(), "回响之心");
+        add(ModItems.DYEDREAM_STICK.get(), "染梦木棍");
+        add(ModBlocks.LUMEN_TORCH.get(), "流明火把");
         add(ModItems.BLACK_STICK.get(), "黑石棍");
         add(ModItems.NIGHTMARE_FUEL.get(), "噩梦燃料");
         add("tooltip.pasterdreammod.nightmare_fuel", "§7傻子和疯子使用的邪恶残渣");

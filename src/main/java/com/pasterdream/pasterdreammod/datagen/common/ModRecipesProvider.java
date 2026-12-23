@@ -381,6 +381,22 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .unlockedBy(getHasName(ModItems.DYEDREAM_WOOD.get()), has(ModItems.DYEDREAM_WOOD.get()))
                 .save(pWriter, PasterDreamMod.MOD_ID + ":dyedream_planks_from_wood");
 
+        // 斜放避开按钮、压力板和原版木棍配方。
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.DYEDREAM_STICK.get(), 4)
+                .pattern(" #")
+                .pattern("# ")
+                .define('#', ModItems.DYEDREAM_PLANKS.get())
+                .unlockedBy(getHasName(ModItems.DYEDREAM_PLANKS.get()), has(ModItems.DYEDREAM_PLANKS.get()))
+                .save(pWriter);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.LUMEN_TORCH.get(), 4)
+                .pattern("L")
+                .pattern("S")
+                .define('L', ModItems.LIGHT_BALL.get())
+                .define('S', ModItems.DYEDREAM_STICK.get())
+                .unlockedBy(getHasName(ModItems.LIGHT_BALL.get()), has(ModItems.LIGHT_BALL.get()))
+                .save(pWriter);
+
         // 染梦木窗格 - 玻璃板 + 染梦木板
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_PANE.get(), 1)
                 .requires(Items.GLASS_PANE)
