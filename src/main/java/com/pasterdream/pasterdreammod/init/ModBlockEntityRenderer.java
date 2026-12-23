@@ -28,6 +28,8 @@ import com.pasterdream.pasterdreammod.world.block.weaponworkshop.coolerpot.Weapo
 import com.pasterdream.pasterdreammod.world.block.windknightaltar.WindKnightAltarBlockEntityRenderer;
 import com.pasterdream.pasterdreammod.world.block.SlumberPalmBlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import com.pasterdream.pasterdreammod.client.renderer.DyedreamChestRenderer;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
@@ -37,6 +39,7 @@ public class ModBlockEntityRenderer
     {
         event.enqueueWork(() ->
         {
+            Sheets.addWoodType(ModBlocks.DYEDREAM_WOOD_TYPE);
             BlockEntityRenderers.register(ModBlockEntities.CLAYPAN.get(), ClaypanBlockEntityRenderer::new);
             BlockEntityRenderers.register(ModBlockEntities.WEAPON_WORKSHOP_COOLER_POT.get(), WeaponWorkshopCoolerPotBlockEntityRenderer::new);
         });
@@ -47,6 +50,7 @@ public class ModBlockEntityRenderer
         event.registerBlockEntityRenderer(ModBlockEntities.QYM_DOLL.get(), QYMDollBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.UUZ_DOLL.get(), UUZDollBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DREAM_CAULDRON.get(), DreamCauldronBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.DYEDREAM_CHEST.get(), DyedreamChestRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.SHADOW_CHEST.get(), ShadowChestBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.THE_ENDLESS_BOOK_OF_DREAM_SEEKERS.get(), TheEndlessBookOfDreamSeekersBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BIRDS_NEST.get(), BirdsNestBlockEntityRenderer::new);

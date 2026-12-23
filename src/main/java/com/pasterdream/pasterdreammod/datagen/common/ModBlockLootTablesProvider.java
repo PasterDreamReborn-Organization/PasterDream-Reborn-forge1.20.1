@@ -131,6 +131,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.RAW_TITANIUM_BLOCK.get());
         dropSelf(ModBlocks.SALT_BLOCK.get());
         dropSelf(ModBlocks.TITANIUM_BLOCK.get());
+        dropSelf(ModBlocks.TITANIUM_CHAIN.get());
         dropSelf(ModBlocks.MOLTEN_GOLD_BLOCK.get());
         dropSelf(ModBlocks.CHARGED_AMETHYST_BLOCK.get());
         dropSelf(ModBlocks.BLACK_METAL_BLOCK.get());
@@ -156,6 +157,13 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.DYEDREAM_PANE.get());
         add(ModBlocks.DYEDREAM_DOOR.get(), createDoorTable(ModBlocks.DYEDREAM_DOOR.get()));
         dropSelf(ModBlocks.DYEDREAM_TRAPDOOR.get());
+        dropSelf(ModBlocks.DYEDREAM_SIGN.get());
+        dropSelf(ModBlocks.DYEDREAM_HANGING_SIGN.get());
+        add(ModBlocks.DYEDREAM_CHEST.get(), this::createNameableBlockEntityTable);
+        dropWhenSilkTouch(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get());
+        add(ModBlocks.DYEDREAM_BOOKSHELF.get(), block -> createSilkTouchDispatchTable(block,
+                applyExplosionDecay(block, LootItem.lootTableItem(Items.BOOK)
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(3))))));
         dropSelf(ModBlocks.DYEDREAM_PRESSURE_PLATE.get());
         dropSelf(ModBlocks.DYEDREAM_BUTTON.get());
 
@@ -195,6 +203,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         add(ModBlocks.MISTY_DREAMING_LOTUS.get(),
                 block -> LootHelpers.createhighflowerDrops(ModBlocks.MISTY_DREAMING_LOTUS.get()));
         dropSelf(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get());
+        dropSelf(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get());
         add(ModBlocks.BLAZE_FLOWER.get(),
                 block -> createSilkTouchDispatchTable(block,
                         applyExplosionDecay(block, LootItem.lootTableItem(Items.BLAZE_POWDER)
@@ -274,6 +283,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SHADOW_FUNGUS.get());
 
         dropSelf(ModBlocks.LIGHT_BALL.get());
+        dropSelf(ModBlocks.LUMEN_TORCH.get());
 
         dropSelf(ModBlocks.DYEDREAM_SAND.get());
         add(ModBlocks.DYEDREAM_GLASS.get(),

@@ -373,11 +373,20 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 ModItems.DYEDREAM_BUTTON.get(),
                 PasterDreamMod.MOD_ID);
 
+        dyedreamFurnishings(pWriter);
+
         // 染梦木头 → 染梦木板
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_PLANKS.get(), 4)
                 .requires(ModItems.DYEDREAM_WOOD.get())
                 .unlockedBy(getHasName(ModItems.DYEDREAM_WOOD.get()), has(ModItems.DYEDREAM_WOOD.get()))
                 .save(pWriter, PasterDreamMod.MOD_ID + ":dyedream_planks_from_wood");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.LUMEN_TORCH.get(), 4)
+                .requires(ModItems.LIGHT_BALL.get())
+                .requires(Items.STICK)
+                .requires(ModItems.DYEDREAM_DYE.get())
+                .unlockedBy(getHasName(ModItems.LIGHT_BALL.get()), has(ModItems.LIGHT_BALL.get()))
+                .save(pWriter);
 
         // 染梦木窗格 - 玻璃板 + 染梦木板
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_PANE.get(), 1)
@@ -1308,6 +1317,7 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
         dyeConversion(pWriter, Items.QUARTZ, ModItems.DYEDREAM_QUARTZ.get());
         dyeConversion(pWriter, Items.QUARTZ_BLOCK, ModItems.DYEDREAM_QUARTZ_BLOCK.get());
         dyeConversion(pWriter, Items.SHROOMLIGHT, ModBlocks.PINK_SHROOMLIGHT.get().asItem());
+        dyeConversion(pWriter, Items.TORCH, ModItems.LUMEN_TORCH.get());
         dyeConversion(pWriter, Items.SUGAR, ModItems.AMBER_CANDY.get());
         dyeConversion(pWriter, Items.ICE, ModBlocks.DYEDREAM_ICE.get().asItem());
         dyeConversion(pWriter, Items.PACKED_ICE, ModBlocks.DYEDREAM_PACKED_ICE.get().asItem());
@@ -1582,14 +1592,14 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .unlockedBy(getHasName(ModItems.DYEDREAM_DYE.get()), has(ModItems.DYEDREAM_DYE.get()))
                 .save(pWriter);
 
-        // 染梦灯笼（铁粒围染料，仿原版灯笼配方）
+        // 染梦灯笼（钛金粒围流明火把，仿原版灯笼配方）
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DYEDREAM_LANTERN.get(), 1)
                 .pattern("aaa")
                 .pattern("aba")
                 .pattern("aaa")
-                .define('a', net.minecraft.world.item.Items.IRON_NUGGET)
-                .define('b', ModItems.DYEDREAM_DYE.get())
-                .unlockedBy(getHasName(ModItems.DYEDREAM_DYE.get()), has(ModItems.DYEDREAM_DYE.get()))
+                .define('a', ModItems.TITANIUM_NUGGET.get())
+                .define('b', ModItems.LUMEN_TORCH.get())
+                .unlockedBy(getHasName(ModItems.LUMEN_TORCH.get()), has(ModItems.LUMEN_TORCH.get()))
                 .save(pWriter);
 
         // 暗影提灯（锁链 + 染梦玻璃板 + 粉色蜡烛 + 黑金属粒/锭，沿用原模组配方）
@@ -2032,6 +2042,16 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
         RecipeHelpers.storageDecompress(pWriter, ModItems.RAW_TITANIUM_BLOCK.get(), ModItems.RAW_TITANIUM.get(), PasterDreamMod.MOD_ID);
         RecipeHelpers.storageCompress(pWriter, ModItems.TITANIUM_INGOT.get(), ModItems.TITANIUM_BLOCK.get(), PasterDreamMod.MOD_ID);
         RecipeHelpers.storageDecompress(pWriter, ModItems.TITANIUM_BLOCK.get(), ModItems.TITANIUM_INGOT.get(), PasterDreamMod.MOD_ID);
+
+        // 钛金锁链
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TITANIUM_CHAIN.get())
+                .pattern("b")
+                .pattern("a")
+                .pattern("b")
+                .define('a', ModItems.TITANIUM_INGOT.get())
+                .define('b', ModItems.TITANIUM_NUGGET.get())
+                .unlockedBy(getHasName(ModItems.TITANIUM_INGOT.get()), has(ModItems.TITANIUM_INGOT.get()))
+                .save(pWriter);
 
         // ===== 炙焰金系列 =====
         // 烈焰粉 ×4 + 金锭 → 炙焰金锭（工作台）
@@ -3735,6 +3755,8 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 "golden_fox_trade_coin_pile");
         saveGoldenFoxTrade(pWriter, Ingredient.of(ModItems.MELT_DREAM_CRYSTAL_FRAGMENT.get()),
                 new ItemStack(ModItems.KAICHU_OMAMORI.get()), "golden_fox_trade_crystal_fragment");
+        saveGoldenFoxTrade(pWriter, Ingredient.of(ModItems.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get()),
+                new ItemStack(ModItems.KAICHU_OMAMORI.get()), "golden_fox_trade_golden_leaf_lily_of_the_valley");
         saveGoldenFoxTrade(pWriter, Ingredient.of(ModItems.MOLTEN_GOLD_APPLE.get()),
                 new ItemStack(ModItems.ENCHANTED_MOLTEN_GOLD_APPLE.get()), "golden_fox_trade_molten_gold_apple");
 
@@ -3917,5 +3939,33 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .define('b', ModItems.CONGEAL_WIND_IRON_BARS.get())
                 .unlockedBy(getHasName(ModItems.CONGEAL_WIND_IRON_INGOT.get()), has(ModItems.CONGEAL_WIND_IRON_INGOT.get()))
                 .save(pWriter);
+    }
+
+    private void dyedreamFurnishings(Consumer<FinishedRecipe> writer) {
+        Item planks = ModItems.DYEDREAM_PLANKS.get();
+        Item slab = ModItems.DYEDREAM_SLAB.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.DYEDREAM_BOAT.get())
+                .pattern("# #").pattern("###").define('#', planks)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.DYEDREAM_CHEST_BOAT.get())
+                .requires(ModItems.DYEDREAM_BOAT.get()).requires(net.minecraftforge.common.Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_boat", has(ModItems.DYEDREAM_BOAT.get())).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_SIGN.get(), 3)
+                .pattern("###").pattern("###").pattern(" S ").define('#', planks).define('S', Items.STICK)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_HANGING_SIGN.get(), 6)
+                .pattern("C C").pattern("###").pattern("###").define('C', Items.CHAIN).define('#', ModItems.DYEDREAM_LOG.get())
+                .unlockedBy("has_dyedream_log", has(ModItems.DYEDREAM_LOG.get())).save(writer);
+
+        // 竖排书芯、半砖箱侧，避开原版接受任意木板的书架和箱子配方。
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_BOOKSHELF.get())
+                .pattern("#B#").pattern("#B#").pattern("#B#").define('#', planks).define('B', Items.BOOK)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_CHISELED_BOOKSHELF.get())
+                .pattern("#S#").pattern("#S#").pattern("#S#").define('#', planks).define('S', slab)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_CHEST.get())
+                .pattern("###").pattern("S S").pattern("###").define('#', planks).define('S', slab)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
     }
 }

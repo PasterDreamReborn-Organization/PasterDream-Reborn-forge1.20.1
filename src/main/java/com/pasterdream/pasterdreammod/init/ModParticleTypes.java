@@ -13,6 +13,8 @@ public class ModParticleTypes {
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
             DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, PasterDreamMod.MOD_ID);
 
+    public static final RegistryObject<SimpleParticleType> LUMEN_SPARK_PARTICLE =
+            PARTICLE_TYPES.register("lumen_spark", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> LEAVES_PARTICLE =
             PARTICLE_TYPES.register("leaves", () -> new SimpleParticleType(false));
     public static final RegistryObject<SimpleParticleType> SHARP_SWORD_SLASH =

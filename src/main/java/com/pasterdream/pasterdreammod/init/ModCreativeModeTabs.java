@@ -473,6 +473,13 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.DYEDREAM_PANE.get());
                         output.accept(ModItems.DYEDREAM_DOOR.get());
                         output.accept(ModItems.DYEDREAM_TRAPDOOR.get());
+                        output.accept(ModItems.DYEDREAM_SIGN.get());
+                        output.accept(ModItems.DYEDREAM_HANGING_SIGN.get());
+                        output.accept(ModItems.DYEDREAM_BOOKSHELF.get());
+                        output.accept(ModItems.DYEDREAM_CHISELED_BOOKSHELF.get());
+                        output.accept(ModItems.DYEDREAM_CHEST.get());
+                        output.accept(ModItems.DYEDREAM_BOAT.get());
+                        output.accept(ModItems.DYEDREAM_CHEST_BOAT.get());
                         output.accept(ModItems.DYEDREAM_PRESSURE_PLATE.get());
                         output.accept(ModItems.DYEDREAM_BUTTON.get());
                         output.accept(ModItems.DYEDREAM_QUARTZ_ORE.get());
@@ -517,6 +524,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SMOOTH_DYEDREAM_SANDSTONE_WALL.get());
                         output.accept(ModItems.DYEDREAM_CRYSTAL_LANTERN.get());
                         output.accept(ModItems.DYEDREAM_LANTERN.get());
+                        output.accept(ModItems.LUMEN_TORCH.get());
                         output.accept(ModItems.DYEDREAM_GLASS.get());
                         output.accept(ModItems.DYEDREAM_GLASS_PANE.get());
                         output.accept(ModItems.CARVE_DYEDREAM_GLASS.get());
@@ -552,6 +560,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.RAW_TITANIUM_BLOCK.get());
                         output.accept(ModItems.SALT_BLOCK.get());
                         output.accept(ModItems.TITANIUM_BLOCK.get());
+                        output.accept(ModItems.TITANIUM_CHAIN.get());
                         output.accept(ModItems.MOLTEN_GOLD_BLOCK.get());
                         output.accept(ModItems.CHARGED_AMETHYST_BLOCK.get());
                         output.accept(ModItems.FOX_SCULPTURE.get());
@@ -1109,6 +1118,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.IRIDESCENT_FAIRY_JADE.get());
                         output.accept(ModItems.EMPTY_VESSEL.get());
                         output.accept(ModItems.DEBUG_TOOL.get());
+                        output.accept(ModItems.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get());
                     })
                     .build());
 

@@ -87,6 +87,8 @@ description: 新增或排查生物、弹射物、自定义箭矢等实体，处�
 
 ## 引用文档
 
+- 船与运输船参考 `world/entity/DyedreamBoat.java`、`DyedreamChestBoat.java` 和 `world/item/DyedreamBoatItem.java`，见 [染梦木制品](../../../document/rule/program/架构规范.md#染梦木制品)。
+
 - `document/rule/program/架构规范.md` — entity 模块职责
 - [易犯错误记录](../../../document/rule/program/易犯错误记录.md) — 高速定向弹射物的命中判定与客户端插值
 - [client-rendering](../client-rendering/SKILL.md) — 渲染器与模型细节

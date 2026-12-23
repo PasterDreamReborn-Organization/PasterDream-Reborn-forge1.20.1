@@ -179,6 +179,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.LIGHT_BALL.get(), "Light Ball");
         add(ModItems.COTTON.get(), "Cotton");
         add(ModItems.SCULK_HEART.get(), "Sculk Heart");
+        add(ModBlocks.LUMEN_TORCH.get(), "Lumen Torch");
         add(ModItems.BLACK_STICK.get(), "Black Stick");
         add(ModItems.NIGHTMARE_FUEL.get(), "Nightmare Fuel");
         add("tooltip.pasterdreammod.nightmare_fuel", "§7This is the stuff of nightmares!");
@@ -369,6 +370,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.RAW_TITANIUM_BLOCK.get(), "Raw Titanium Block");
         add(ModBlocks.SALT_BLOCK.get(), "Salt Block");
         add(ModBlocks.TITANIUM_BLOCK.get(), "Titanium Block");
+        add(ModBlocks.TITANIUM_CHAIN.get(), "Titanium Chain");
         add(ModBlocks.MOLTEN_GOLD_BLOCK.get(), "Molten Gold Block");
         add(ModBlocks.CHARGED_AMETHYST_BLOCK.get(), "Charged Amethyst Block");
         add(ModBlocks.RUST_BLACK_METAL_BLOCK.get(), "Rust Black Metal Block");
@@ -404,6 +406,15 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.DYEDREAM_PANE.get(), "Dyedream Pane");
         add(ModBlocks.DYEDREAM_DOOR.get(), "Dyedream Door");
         add(ModBlocks.DYEDREAM_TRAPDOOR.get(), "Dyedream Trapdoor");
+        add(ModItems.DYEDREAM_BOAT.get(), "Dyedream Boat");
+        add(ModItems.DYEDREAM_CHEST_BOAT.get(), "Dyedream Boat with Chest");
+        add(ModBlocks.DYEDREAM_SIGN.get(), "Dyedream Sign");
+        add(ModBlocks.DYEDREAM_HANGING_SIGN.get(), "Dyedream Hanging Sign");
+        add(ModBlocks.DYEDREAM_BOOKSHELF.get(), "Dyedream Bookshelf");
+        add(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get(), "Dyedream Chiseled Bookshelf");
+        add(ModBlocks.DYEDREAM_CHEST.get(), "Dyedream Chest");
+        add(ModEntities.DYEDREAM_BOAT.get(), "Dyedream Boat");
+        add(ModEntities.DYEDREAM_CHEST_BOAT.get(), "Dyedream Boat with Chest");
         add(ModBlocks.DYEDREAM_PRESSURE_PLATE.get(), "Dyedream Pressure Plate");
         add(ModBlocks.DYEDREAM_BUTTON.get(), "Dyedream Button");
         add(ModBlocks.PINK_SLIME_BLOCK.get(), "Pink Slime Block");
@@ -641,6 +652,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.DREAMING_LOTUS.get(), "Dreaming Lotus");
         add(ModBlocks.MISTY_DREAMING_LOTUS.get(), "Misty Dreaming Lotus");
         add(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), "Dyedream Lily of the Valley");
+        add(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "Golden Leaf Lily of the Valley");
         add(ModBlocks.BLAZE_FLOWER.get(), "Blaze Flower");
         add(ModBlocks.WHITE_ORCHID_FLOWER.get(), "White Orchid Flower");
         add(ModBlocks.EDELWEISS.get(), "Edelweiss");
@@ -682,6 +694,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.POTTED_DYEDREAM_MOSS.get(), "Potted Dyedream Moss");
         add(ModBlocks.POTTED_LINHT_FLOWER.get(), "Potted Linht Flower");
         add(ModBlocks.POTTED_DYEDREAM_LILY_OF_THE_VALLEY.get(), "Potted Dyedream Lily of the Valley");
+        add(ModBlocks.POTTED_GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "Potted Golden Leaf Lily of the Valley");
         add(ModBlocks.POTTED_SINGULARITY_FERN.get(), "Potted Singularity Fern");
         add(ModBlocks.POTTED_FERRARIA_CRISPA.get(), "Potted Ferraria Crispa");
         add(ModBlocks.POTTED_EUSTOMA.get(), "Potted Eustoma");
@@ -883,7 +896,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("effect.pasterdream.dark_watch", "Dark Watch");
         add("effect.pasterdream.dark_watch.description", "Obtained when wearing the full Shadow Alloy set, increases the damage of Lamp Shadow weapons, grants a counterattack buff when hit, and reduces damage taken from shadow mobs.");
         add("effect.pasterdream.wind_thunder_boon", "Boon of Wind and Thunder");
-        add("effect.pasterdream.wind_thunder_boon.description", "Obtained when wearing the full Fluffy Wind Alloy set, increases bow draw and crossbow reload speed, grants lightning immunity, reduces damage taken by 10% in rain and 20% in thunderstorms, has a chance to deflect projectiles, provides slow falling while holding space at the cost of hunger, and grants additional attribute bonuses in rainy weather.");
+        add("effect.pasterdream.wind_thunder_boon.description", "Obtained when wearing the full Fluffy Wind Alloy set, increases bow draw and crossbow reload speed, grants lightning immunity, reduces damage taken by 10% in rain and 20% in thunderstorms, has a chance to deflect projectiles, provides slow falling while holding space at the cost of hunger, and doubles Movement Speed and Skill Cooldown Reduction bonuses in non-clear weather.");
         add("tooltip.pasterdream.machine_light_wing.flight", "§7▪ §9Enables flight");
         add("tooltip.pasterdream.machine_light_wing.energy", "§7▪ §4Melt Dream Energy Cost: 1.2/min");
         add("tooltip.pasterdream.angel_wing.flight", "§7▪ §9Grants flight and fall damage immunity");
@@ -1536,7 +1549,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.2", "§7Set Bonus: §bBoon of Wind and Thunder");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.3", "§7▪ §9-25% bow draw and crossbow load time");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.4", "§7▪ §9Immune to lightning damage");
-        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9Per-piece bonuses doubled in non-clear weather");
+        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9Movement Speed and Skill Cooldown Reduction bonuses doubled in non-clear weather");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.6", "§7▪ §9-10% damage taken in rain, -20% in thunderstorms");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.7", "§7▪ §950% chance to deflect incoming projectiles");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.8", "§7▪ §9Hold jump while falling to slow fall (costs hunger)");
@@ -1591,6 +1604,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.empty_vessel.2", "§7▪ §999%+20%SAN §c1%-100%SAN");
         add("tooltip.pasterdream.empty_vessel.3", "§7Exclusive memento of GQ2529");
         add("tooltip.pasterdream.empty_vessel.4", "§6PasterDream Developer");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.1", "§7Exclusive memento of Alirea");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.2", "§ePatron Supporter");
 
         // Rebirth Dream Crystal
         add(ModItems.REBIRTH_DREAM_CRYSTAL.get(), "Rebirth Dream Crystal");
@@ -3063,6 +3078,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("effect.pasterdream.deadwind.description", "Obtained when moving against the wind in the Wind Journey. Decreases Blink range and movement speed, and increases Blink cooldown.");
         add("effect.pasterdream.windproof", "Windproof");
         add("effect.pasterdream.windproof.description", "Grants immunity to tailwind and deadwind effects for the duration.");
+        add("stat.pasterdream.wind_flight_tailwind", "Tailwind Flight Distance");
+        add("stat.pasterdream.wind_flight_deadwind", "Deadwind Flight Distance");
+        add("stat.pasterdream.break_wind_curtain_passes", "Break Wind Curtains Passed");
         add("effect.pasterdream.wind_runner", "Wind Runner");
         add("effect.pasterdream.wind_runner.description", "Obtained by eating the Wind Runner Jelly, allows elytra flight without an elytra while the effect lasts, and sleeping while the effect is active sends you to the Wind Journey world.");
         add("effect.pasterdream.misty_dream", "Misty Dream");

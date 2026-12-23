@@ -108,11 +108,15 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 | 泰拉剑气刀光与光影兼容 | `client/renderer/TerraswordWaveRenderer.java` + `helper/renderhelper/CustomRenderTypes.java`（见[易犯错误记录](../../../document/rule/program/易犯错误记录.md)「光影下的半透明发光实体渲染」） |
 | GUI 渲染辅助 | `helper/renderhelper/` |
 | GUI 组件 | `component/` |
+| 船与告示牌的共用模板和木种细节层 | [generate_wood_textures.py 使用说明](../../../tools/操作手册.md#七generate_wood_texturespy--船和告示牌材质) |
+| 锁链方块与物品换色 | `assets/minecraft/atlases/blocks.json`、`assets/pasterdream/textures/color_palettes/`、`ModBlockStateProvider.chainBlock`、`ModItemModelsProvider.chainItem` |
 | 美术资产清单 | `src/main/resources/ASSETS_MANIFEST.md` |
 
 ---
 
 ## 引用文档
+
+- 染梦船、告示牌与箱子的图集路径和渲染入口见 [染梦木制品](../../../document/rule/program/架构规范.md#染梦木制品)。
 
 - `document/rule/program/架构规范.md` — 客户端分离、粒子系统、GeckoLib 集成
 - [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「服务端粒子的发送距离与客户端粒子设置」— 远端战技粒子的发送与客户端设置

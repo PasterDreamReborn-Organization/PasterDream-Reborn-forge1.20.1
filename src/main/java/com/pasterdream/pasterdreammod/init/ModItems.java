@@ -18,6 +18,8 @@ import com.pasterdream.pasterdreammod.world.item.arrows.*;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.RebirthDreamCrystalItem;
 import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
 import com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.ElixirBottleItem;
+import com.pasterdream.pasterdreammod.world.item.DyedreamBoatItem;
+import com.pasterdream.pasterdreammod.world.item.DyedreamChestItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.core.Direction;
@@ -263,6 +265,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> SCULK_HEART = ITEMS.register("sculk_heart",
             () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> LUMEN_TORCH = ITEMS.register("lumen_torch",
+            () -> new StandingAndWallBlockItem(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get(),
+                    new Item.Properties(), Direction.DOWN));
     public static final RegistryObject<Item> BLACK_STICK = ITEMS.register("black_stick",
             () -> new Item(new Item.Properties()));
 
@@ -1286,6 +1291,8 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.SALT_BLOCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> TITANIUM_BLOCK = ITEMS.register("titanium_block",
             () -> new BlockItem(ModBlocks.TITANIUM_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> TITANIUM_CHAIN = ITEMS.register("titanium_chain",
+            () -> new BlockItem(ModBlocks.TITANIUM_CHAIN.get(), new Item.Properties()));
     public static final RegistryObject<Item> MOLTEN_GOLD_BLOCK = ITEMS.register("molten_gold_block",
             () -> new BlockItem(ModBlocks.MOLTEN_GOLD_BLOCK.get(), new Item.Properties().fireResistant()));
     public static final RegistryObject<Item> CHARGED_AMETHYST_BLOCK = ITEMS.register("charged_amethyst_block",
@@ -1657,6 +1664,19 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.DYEDREAM_DOOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> DYEDREAM_TRAPDOOR = ITEMS.register("dyedream_trapdoor",
             () -> new BlockItem(ModBlocks.DYEDREAM_TRAPDOOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DYEDREAM_BOAT = ITEMS.register("dyedream_boat",
+            () -> new DyedreamBoatItem(ModEntities.DYEDREAM_BOAT));
+    public static final RegistryObject<Item> DYEDREAM_CHEST_BOAT = ITEMS.register("dyedream_chest_boat",
+            () -> new DyedreamBoatItem(ModEntities.DYEDREAM_CHEST_BOAT));
+    public static final RegistryObject<Item> DYEDREAM_SIGN = ITEMS.register("dyedream_sign",
+            () -> new SignItem(new Item.Properties().stacksTo(16), ModBlocks.DYEDREAM_SIGN.get(), ModBlocks.DYEDREAM_WALL_SIGN.get()));
+    public static final RegistryObject<Item> DYEDREAM_HANGING_SIGN = ITEMS.register("dyedream_hanging_sign",
+            () -> new HangingSignItem(ModBlocks.DYEDREAM_HANGING_SIGN.get(), ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> DYEDREAM_BOOKSHELF = ITEMS.register("dyedream_bookshelf",
+            () -> new BlockItem(ModBlocks.DYEDREAM_BOOKSHELF.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DYEDREAM_CHISELED_BOOKSHELF = ITEMS.register("dyedream_chiseled_bookshelf",
+            () -> new BlockItem(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DYEDREAM_CHEST = ITEMS.register("dyedream_chest", DyedreamChestItem::new);
     public static final RegistryObject<Item> DYEDREAM_PRESSURE_PLATE = ITEMS.register("dyedream_pressure_plate",
             () -> new BlockItem(ModBlocks.DYEDREAM_PRESSURE_PLATE.get(), new Item.Properties()));
     public static final RegistryObject<Item> DYEDREAM_BUTTON = ITEMS.register("dyedream_button",
@@ -1749,6 +1769,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> DYEDREAM_LILY_OF_THE_VALLEY = ITEMS.register("dyedream_lily_of_the_valley",
             () -> new BlockItem(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), new Item.Properties()));//f13
+
+    public static final RegistryObject<Item> GOLDEN_LEAF_LILY_OF_THE_VALLEY = ITEMS.register("golden_leaf_lily_of_the_valley",
+            () -> new BlockItem(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
 
     public static final RegistryObject<Item> WHITE_ORCHID_FLOWER = ITEMS.register("white_orchid_flower",
             () -> new BlockItem(ModBlocks.WHITE_ORCHID_FLOWER.get(), new Item.Properties()));//f15

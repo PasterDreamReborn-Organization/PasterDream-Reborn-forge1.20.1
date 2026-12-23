@@ -127,6 +127,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CONGEAL_WIND_IRON_BARS.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_LANTERN.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_CHAIN.get())
+                .add(ModBlocks.TITANIUM_CHAIN.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_TRAPDOOR.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_PRESSURE_PLATE.get())
                 .add(ModBlocks.CONGEAL_WIND_BLOCK.get())
@@ -279,6 +280,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.EDELWEISS.get())
                 .add(ModBlocks.NIPPY_EDELWEISS.get())
                 .add(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get())
+                .add(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get())
                 .add(ModBlocks.LINHT_FLOWER.get())
                 .add(ModBlocks.MISTY_DREAMING_LOTUS.get())
                 .add(ModBlocks.DREAMING_LOTUS.get());
@@ -293,6 +295,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.EDELWEISS.get())
                 .add(ModBlocks.NIPPY_EDELWEISS.get())
                 .add(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get())
+                .add(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get())
                 .add(ModBlocks.LINHT_FLOWER.get())
                 .add(ModBlocks.DYEDREAM_LILY_PAD.get())
                 .add(ModBlocks.DYEDREAM_LOTUS.get());
@@ -586,7 +589,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         // ===== 木板建材系列 =====
 
         tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get())
                 .add(ModBlocks.DYEDREAM_PLANKS.get())
+                .add(ModBlocks.DYEDREAM_SIGN.get(), ModBlocks.DYEDREAM_WALL_SIGN.get())
+                .add(ModBlocks.DYEDREAM_HANGING_SIGN.get(), ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get())
+                .add(ModBlocks.DYEDREAM_BOOKSHELF.get(), ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get())
+                .add(ModBlocks.DYEDREAM_CHEST.get())
                 .add(ModBlocks.DYEDREAM_STAIRS.get())
                 .add(ModBlocks.DYEDREAM_SLAB.get())
                 .add(ModBlocks.DYEDREAM_FENCE.get())
@@ -667,12 +675,20 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.SHADOW_BUTTON.get())
                 .add(ModBlocks.WIND_MOOR_BUTTON.get());
 
-        // ===== 阴影书架（forge:bookshelves 兼容标签） =====
+        tag(BlockTags.STANDING_SIGNS).add(ModBlocks.DYEDREAM_SIGN.get());
+        tag(BlockTags.WALL_SIGNS).add(ModBlocks.DYEDREAM_WALL_SIGN.get());
+        tag(ModBlockTags.WOODEN_TORCHES).add(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get());
+        tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.DYEDREAM_HANGING_SIGN.get());
+        tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get());
+        tag(Tags.Blocks.CHESTS_WOODEN).add(ModBlocks.DYEDREAM_CHEST.get());
+
+        // ===== 普通书架 =====
         tag(Tags.Blocks.BOOKSHELVES)
+                .add(ModBlocks.DYEDREAM_BOOKSHELF.get())
                 .add(ModBlocks.SHADOW_BOOKSHELF.get());
 
-        // 阴影书架提供附魔能力（与书架同，需在附魔台两格内且中间方块可传导）
         tag(BlockTags.ENCHANTMENT_POWER_PROVIDER)
+                .add(ModBlocks.DYEDREAM_BOOKSHELF.get())
                 .add(ModBlocks.SHADOW_BOOKSHELF.get());
 
         // ===== 模组玻璃板 =====
@@ -824,6 +840,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.MALVA_SINENSIS_CAVAN.get())
                 .add(ModBlocks.LINHT_FLOWER.get())
                 .add(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get())
+                .add(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get())
                 .add(ModBlocks.BLAZE_FLOWER.get())
                 .add(ModBlocks.WHITE_ORCHID_FLOWER.get())
                 .add(ModBlocks.EDELWEISS.get())

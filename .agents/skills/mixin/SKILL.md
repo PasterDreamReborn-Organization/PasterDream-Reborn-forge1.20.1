@@ -45,6 +45,8 @@ description: 评估或修改针对原版或其他模组的 Mixin 注入，排查
 
 ## 正反例
 
+- 可选 Lootr 箱子材质参考 `LootrChestRendererMixin`，在 Forge 材质钩子返回后处理。见 [染梦木制品](../../../document/rule/program/架构规范.md#染梦木制品)。
+
 - 正例：`BlockElementMixin` 用 `@Inject(at = HEAD, cancellable)` 短路，保留原方法体与其他模组注入；注释明确说明「避免 @Overwrite 冲突」。
 - 正例：`ItemElytraMixin` 不使用 `@Overwrite`，避免与其它模组对 `IForgeItem` 默认方法的注入冲突。
 - 反例：为改一个判断就整段 `@Overwrite` 原方法体，导致机械动力等模组的 `@Inject` 失效。

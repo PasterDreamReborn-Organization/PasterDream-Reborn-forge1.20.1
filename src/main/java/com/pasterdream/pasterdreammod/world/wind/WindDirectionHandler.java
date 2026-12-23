@@ -9,6 +9,7 @@ import com.pasterdream.pasterdreammod.init.ModGameRules;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
 import com.pasterdream.pasterdreammod.init.ModSounds;
+import com.pasterdream.pasterdreammod.init.ModStats;
 import com.pasterdream.pasterdreammod.world.dimension.WindJourneyDimension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -197,11 +198,13 @@ public final class WindDirectionHandler {
                     double total = data.getDouble("wind_flight_tailwind") + dist;
                     data.putDouble("wind_flight_tailwind", total);
                     ModCriteriaTriggers.WIND_FLIGHT.trigger(player, WindFlightTrigger.FlightType.TAILWIND, total);
+                    player.getStats().setValue(player, ModStats.WIND_FLIGHT_TAILWIND, (int) Math.round(total));
                 }
                 if (deadwind) {
                     double total = data.getDouble("wind_flight_deadwind") + dist;
                     data.putDouble("wind_flight_deadwind", total);
                     ModCriteriaTriggers.WIND_FLIGHT.trigger(player, WindFlightTrigger.FlightType.DEADWIND, total);
+                    player.getStats().setValue(player, ModStats.WIND_FLIGHT_DEADWIND, (int) Math.round(total));
                 }
             }
         }

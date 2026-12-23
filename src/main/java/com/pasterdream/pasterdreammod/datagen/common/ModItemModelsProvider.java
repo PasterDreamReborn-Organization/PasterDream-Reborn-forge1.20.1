@@ -476,6 +476,11 @@ public class ModItemModelsProvider extends ItemModelProvider {
         fenceItem(ModBlocks.DYEDREAM_FENCE, ModBlocks.DYEDREAM_PLANKS);
         buttonItem(ModBlocks.DYEDREAM_BUTTON, ModBlocks.DYEDREAM_PLANKS);
         basicItem(ModItems.DYEDREAM_DOOR.get());
+        basicItem(ModItems.DYEDREAM_BOAT.get());
+        basicItem(ModItems.DYEDREAM_CHEST_BOAT.get());
+        basicItem(ModItems.DYEDREAM_SIGN.get());
+        basicItem(ModItems.DYEDREAM_HANGING_SIGN.get());
+        withExistingParent("dyedream_chest", mcLoc("item/chest")).texture("particle", modLoc("block/dyedream_planks"));
         withExistingParent(ModItems.DYEDREAM_PANE.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/dyedream_trapdoor"));
 
@@ -558,6 +563,8 @@ public class ModItemModelsProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("block/misty_dreaming_lotus_top"));
         withExistingParent(ModItems.DYEDREAM_LILY_OF_THE_VALLEY.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/dyedream_lily_of_the_valley"));
+        withExistingParent(ModItems.GOLDEN_LEAF_LILY_OF_THE_VALLEY.getId().getPath(), mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/golden_leaf_lily_of_the_valley"));
         withExistingParent(ModItems.BLAZE_FLOWER.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/blaze_flower"));
         withExistingParent(ModItems.WHITE_ORCHID_FLOWER.getId().getPath(), mcLoc("item/generated"))
@@ -568,6 +575,8 @@ public class ModItemModelsProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("block/nippy_edelweiss"));
         withExistingParent(ModItems.LIGHT_BALL.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/light_ball"));
+        withExistingParent(ModItems.LUMEN_TORCH.getId().getPath(), mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/lumen_torch"));
 
         withExistingParent(ModItems.DYEDREAM_MOSS.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/dyedream_moss"));
@@ -635,11 +644,12 @@ public class ModItemModelsProvider extends ItemModelProvider {
         withExistingParent(ModItems.CONGEAL_WIND_IRON_BARS.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/congeal_wind_iron_bars"));
 
+        basicItem(ModItems.DYEDREAM_LANTERN.get());
         withExistingParent(ModItems.CONGEAL_WIND_IRON_LANTERN.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/congeal_wind_iron_lantern"));
 
-        withExistingParent(ModItems.CONGEAL_WIND_IRON_CHAIN.getId().getPath(), mcLoc("item/generated"))
-                .texture("layer0", modLoc("block/congeal_wind_iron_chain"));
+        chainItem(ModItems.CONGEAL_WIND_IRON_CHAIN);
+        chainItem(ModItems.TITANIUM_CHAIN);
 
         basicItem(ModItems.NIGHTMARE_FUEL.get());
 
@@ -725,6 +735,14 @@ public class ModItemModelsProvider extends ItemModelProvider {
             path = folder + "/" + path;
         }
         return getBuilder(path).parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", ResourceLocation.tryParse(PasterDreamMod.MOD_ID + ":" + "item/" + resource));
+    }
+
+    private void chainItem(RegistryObject<Item> chain) {
+        // 由 minecraft/atlases/blocks.json 在加载图集时为原版锁链换色。
+        String name = chain.getId().getPath();
+        ResourceLocation sprite = mcLoc("item/chain_" + PasterDreamMod.MOD_ID + "_" + name);
+        existingFileHelper.trackGenerated(sprite, TEXTURE);
+        withExistingParent(name, mcLoc("item/generated")).texture("layer0", sprite);
     }
 
     private <T extends Block> void buttonItem(RegistryObject<T> block, RegistryObject<Block> base) {

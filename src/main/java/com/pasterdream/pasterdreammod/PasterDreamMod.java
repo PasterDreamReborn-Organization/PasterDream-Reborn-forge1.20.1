@@ -20,6 +20,7 @@ import com.pasterdream.pasterdreammod.event.NetherChestLootInjection;
 import com.pasterdream.pasterdreammod.event.PlayerEvents;
 import com.pasterdream.pasterdreammod.event.RecipeUnlockHandler;
 import com.pasterdream.pasterdreammod.init.*;
+import com.pasterdream.pasterdreammod.world.item.DyedreamBoatItem;
 import com.pasterdream.pasterdreammod.world.item.prophecycard.ProphecyCardItem;
 import com.pasterdream.pasterdreammod.world.item.PebbleItem;
 import com.pasterdream.pasterdreammod.world.item.PotionBottleRegistry;
@@ -102,6 +103,7 @@ public class PasterDreamMod
         ModNetwork.register();                      //注册网络包
         ModEnchantment.register(modEventBus);       //注册附魔
         ModCriteriaTriggers.init();                 //注册自定义进度触发器
+        ModStats.register(modEventBus);             //注册自定义统计信息
         PotionBottleRegistry.register(modEventBus); //注册药剂瓶物品
 
         modEventBus.addListener(this::commonSetup);
@@ -153,6 +155,10 @@ public class PasterDreamMod
     //在这里输入通用端注册内容
     private void commonSetup(final FMLCommonSetupEvent event)
     {
+        event.enqueueWork(() -> {
+            ModBlockEntities.registerDyedreamBlocks();
+            DyedreamBoatItem.registerDispenserBehaviors();
+        });
         FluidHandlerResolvers.FluidHandlerResolverRegister();
         ModFluidContainerRelation.registerFluidContainerRelation();
         ModDreamNotesContentRelation.registerDreamNotesContentRelation();
@@ -163,6 +169,7 @@ public class PasterDreamMod
         ProphecyCardItem.registerAllCardEffects();
         ModEnhanceStoneAttributeRelation.registerModEnhanceStoneAttributeRelation();
         ModShadowDungeonStructureSet.register();
+        ModStats.init();
 
         // 药剂瓶：发射器行为 + 砸碎效果绑定
         PotionBottleRegistry.registerDispenserBehavior();

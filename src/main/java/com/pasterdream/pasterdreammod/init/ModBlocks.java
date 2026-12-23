@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.world.block.DyedreamChestBlock;
 import com.pasterdream.pasterdreammod.tag.ModBlockTags;
 import com.pasterdream.pasterdreammod.world.behavior.ModTreeGrowers;
 import com.pasterdream.pasterdreammod.world.block.*;
@@ -151,6 +152,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> RAW_TITANIUM_BLOCK = BLOCKS.register("raw_titanium_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.POLISHED_DEEPSLATE).strength(10f, 6f).requiresCorrectToolForDrops()));
     public static final RegistryObject<Block> SALT_BLOCK = BLOCKS.register("salt_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).instrument(NoteBlockInstrument.SNARE).sound(SoundType.SAND).strength(0.5f, 0.1f)));
     public static final RegistryObject<Block> TITANIUM_BLOCK = BLOCKS.register("titanium_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).sound(SoundType.METAL).strength(11f, 7f).requiresCorrectToolForDrops()));
+    public static final RegistryObject<Block> TITANIUM_CHAIN = BLOCKS.register("titanium_chain", () -> new ChainBlock(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).sound(SoundType.CHAIN).strength(5f, 6f).requiresCorrectToolForDrops().noOcclusion()));
     public static final RegistryObject<Block> MOLTEN_GOLD_BLOCK = BLOCKS.register("molten_gold_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.METAL).strength(7f, 4f).requiresCorrectToolForDrops()));
     public static final RegistryObject<Block> CHARGED_AMETHYST_BLOCK = BLOCKS.register("charged_amethyst_block", () -> new HalfTransparentBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).instrument(NoteBlockInstrument.HAT).sound(SoundType.AMETHYST).strength(2f, 1.5f).requiresCorrectToolForDrops().noOcclusion().isRedstoneConductor((bs, br, bp) -> false)));
     // ===== 黑金属系列 =====
@@ -191,6 +193,23 @@ public class ModBlocks {
     public static final RegistryObject<Block> DYEDREAM_PANE = BLOCKS.register("dyedream_pane", () -> new IronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape()));
     public static final RegistryObject<Block> DYEDREAM_DOOR = BLOCKS.register("dyedream_door", () -> new DoorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape(), BlockSetType.OAK));
     public static final RegistryObject<Block> DYEDREAM_TRAPDOOR = BLOCKS.register("dyedream_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noOcclusion().dynamicShape(), BlockSetType.OAK));
+
+    public static final WoodType DYEDREAM_WOOD_TYPE = WoodType.register(new WoodType(PasterDreamMod.MOD_ID + ":dyedream", BlockSetType.OAK));
+    public static final RegistryObject<Block> DYEDREAM_SIGN = BLOCKS.register("dyedream_sign",
+            () -> new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN).mapColor(MapColor.COLOR_PINK), DYEDREAM_WOOD_TYPE));
+    public static final RegistryObject<Block> DYEDREAM_WALL_SIGN = BLOCKS.register("dyedream_wall_sign",
+            () -> new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).mapColor(MapColor.COLOR_PINK).lootFrom(DYEDREAM_SIGN), DYEDREAM_WOOD_TYPE));
+    public static final RegistryObject<Block> DYEDREAM_HANGING_SIGN = BLOCKS.register("dyedream_hanging_sign",
+            () -> new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.COLOR_PINK), DYEDREAM_WOOD_TYPE));
+    public static final RegistryObject<Block> DYEDREAM_WALL_HANGING_SIGN = BLOCKS.register("dyedream_wall_hanging_sign",
+            () -> new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).mapColor(MapColor.COLOR_PINK).lootFrom(DYEDREAM_HANGING_SIGN), DYEDREAM_WOOD_TYPE));
+    public static final RegistryObject<Block> DYEDREAM_BOOKSHELF = BLOCKS.register("dyedream_bookshelf",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.BOOKSHELF).mapColor(MapColor.COLOR_PINK)));
+    public static final RegistryObject<Block> DYEDREAM_CHISELED_BOOKSHELF = BLOCKS.register("dyedream_chiseled_bookshelf",
+            () -> new ChiseledBookShelfBlock(BlockBehaviour.Properties.copy(Blocks.CHISELED_BOOKSHELF).mapColor(MapColor.COLOR_PINK)));
+    public static final RegistryObject<Block> DYEDREAM_CHEST = BLOCKS.register("dyedream_chest",
+            () -> new DyedreamChestBlock(BlockBehaviour.Properties.copy(Blocks.CHEST).mapColor(MapColor.COLOR_PINK)));
+
     public static final RegistryObject<Block> DYEDREAM_PRESSURE_PLATE = BLOCKS.register("dyedream_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noCollission().dynamicShape().forceSolidOn(), BlockSetType.OAK));
     public static final RegistryObject<Block> DYEDREAM_BUTTON = BLOCKS.register("dyedream_button", () -> new ButtonBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).ignitedByLava().instrument(NoteBlockInstrument.BASS).sound(SoundType.WOOD).strength(2f, 3f).noCollission().dynamicShape(), BlockSetType.OAK, 30, true));
     // ===== 眠椰树系列 =====
@@ -472,6 +491,10 @@ public class ModBlocks {
             () -> new FlowerBlock(() -> MobEffects.MOVEMENT_SPEED, 0, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY)
                     .instabreak().noCollission().noOcclusion().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
 
+    public static final RegistryObject<Block> GOLDEN_LEAF_LILY_OF_THE_VALLEY = BLOCKS.register("golden_leaf_lily_of_the_valley",
+            () -> new GoldenLeafLilyOfTheValleyBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+                    .instabreak().noCollission().noOcclusion().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)));
+
     public static final RegistryObject<Block> BLAZE_FLOWER = BLOCKS.register("blaze_flower",
             () -> new FlowerBlock(() -> MobEffects.MOVEMENT_SPEED, 0, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
                     .instabreak().noCollission().noOcclusion().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY))
@@ -528,6 +551,13 @@ public class ModBlocks {
             return box(5, 5, 5, 11, 11, 11);
         }
     });
+
+    public static final RegistryObject<Block> LUMEN_TORCH = BLOCKS.register("lumen_torch",
+            () -> new LumenTorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH)
+                    .mapColor(MapColor.COLOR_PINK).lightLevel(state -> 14)));
+    public static final RegistryObject<Block> LUMEN_WALL_TORCH = BLOCKS.register("lumen_wall_torch",
+            () -> new LumenTorchBlock.Wall(BlockBehaviour.Properties.copy(Blocks.WALL_TORCH)
+                    .mapColor(MapColor.COLOR_PINK).lightLevel(state -> 14).lootFrom(LUMEN_TORCH)));
 
     public static final RegistryObject<Block> DYEDREAM_LILY_PAD = BLOCKS.register("dyedream_lily_pad", DyedreamLilyPadBlock::new);
     public static final RegistryObject<Block> DYEDREAM_LOTUS = BLOCKS.register("dyedream_lotus", DyedreamLotusBlock::new);
@@ -908,6 +938,7 @@ public class ModBlocks {
     public static final RegistryObject<Block> POTTED_DYEDREAM_MOSS = registerPotted(DYEDREAM_MOSS, "potted_dyedream_moss", 7);
     public static final RegistryObject<Block> POTTED_LINHT_FLOWER = registerPotted(LINHT_FLOWER, "potted_linht_flower", 12);
     public static final RegistryObject<Block> POTTED_DYEDREAM_LILY_OF_THE_VALLEY = registerPotted(DYEDREAM_LILY_OF_THE_VALLEY, "potted_dyedream_lily_of_the_valley");
+    public static final RegistryObject<Block> POTTED_GOLDEN_LEAF_LILY_OF_THE_VALLEY = registerPotted(GOLDEN_LEAF_LILY_OF_THE_VALLEY, "potted_golden_leaf_lily_of_the_valley");
     public static final RegistryObject<Block> POTTED_SINGULARITY_FERN = registerPotted(SINGULARITY_FERN, "potted_singularity_fern");
     public static final RegistryObject<Block> POTTED_FERRARIA_CRISPA = registerPotted(FERRARIA_CRISPA, "potted_ferraria_crispa");
     public static final RegistryObject<Block> POTTED_EUSTOMA = registerPotted(EUSTOMA, "potted_eustoma");

@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.Block;
 
 public class ModBlockTags {
 
+    public static final TagKey<Block> WOODEN_TORCHES = create("wooden_torches");
     public static final TagKey<Block> MOD_GLASS_PANE = create("glass_panes");
     public static final TagKey<Block> MOD_GLASS = create("glass");
     public static final TagKey<Block> STRIPPED_LOGS = createForgeTag("stripped_logs");

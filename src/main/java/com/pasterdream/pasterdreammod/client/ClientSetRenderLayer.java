@@ -11,12 +11,15 @@ public class ClientSetRenderLayer
     {
         // ===== cutout 渲染（镂空/十字） =====
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.DYEDREAM_LANTERN.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.LUMEN_TORCH.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.LUMEN_WALL_TORCH.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.DYEDREAM_PANE.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.SHADOW_PANE.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.WIND_MOOR_PANE.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.RUST_BLACK_METAL_BARS.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.CONGEAL_WIND_IRON_BARS.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.CONGEAL_WIND_IRON_CHAIN.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.TITANIUM_CHAIN.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.CONGEAL_WIND_IRON_TRAPDOOR.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.CONGEAL_WIND_IRON_LANTERN.get(), RenderType.cutout());
 
@@ -89,6 +92,7 @@ public class ClientSetRenderLayer
         // ===== 植物系列（花） =====
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.EDELWEISS.get(), RenderType.cutout());
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.NIPPY_EDELWEISS.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), RenderType.cutout());
 
         // ===== 盆栽植物 =====
         for (var potted : ModBlocks.POTTED_PLANTS.values()) {

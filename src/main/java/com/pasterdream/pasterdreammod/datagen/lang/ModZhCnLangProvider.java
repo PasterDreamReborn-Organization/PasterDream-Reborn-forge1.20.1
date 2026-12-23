@@ -191,6 +191,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.LIGHT_BALL.get(), "流明光球");
         add(ModItems.COTTON.get(), "棉花");
         add(ModItems.SCULK_HEART.get(), "回响之心");
+        add(ModBlocks.LUMEN_TORCH.get(), "流明火把");
         add(ModItems.BLACK_STICK.get(), "黑石棍");
         add(ModItems.NIGHTMARE_FUEL.get(), "噩梦燃料");
         add("tooltip.pasterdreammod.nightmare_fuel", "§7傻子和疯子使用的邪恶残渣");
@@ -383,6 +384,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.RAW_TITANIUM_BLOCK.get(), "粗钛金块");
         add(ModBlocks.SALT_BLOCK.get(), "盐块");
         add(ModBlocks.TITANIUM_BLOCK.get(), "钛金块");
+        add(ModBlocks.TITANIUM_CHAIN.get(), "钛金锁链");
         add(ModBlocks.MOLTEN_GOLD_BLOCK.get(), "炙焰金块");
         add(ModBlocks.CHARGED_AMETHYST_BLOCK.get(), "盈能紫水晶块");
         add(ModBlocks.RUST_BLACK_METAL_BLOCK.get(), "锈蚀金属块");
@@ -418,6 +420,15 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.DYEDREAM_PANE.get(), "染梦木窗格");
         add(ModBlocks.DYEDREAM_DOOR.get(), "染梦木门");
         add(ModBlocks.DYEDREAM_TRAPDOOR.get(), "染梦木活板门");
+        add(ModItems.DYEDREAM_BOAT.get(), "染梦木船");
+        add(ModItems.DYEDREAM_CHEST_BOAT.get(), "染梦运输船");
+        add(ModBlocks.DYEDREAM_SIGN.get(), "染梦告示牌");
+        add(ModBlocks.DYEDREAM_HANGING_SIGN.get(), "悬挂式染梦告示牌");
+        add(ModBlocks.DYEDREAM_BOOKSHELF.get(), "染梦书架");
+        add(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get(), "染梦雕纹书架");
+        add(ModBlocks.DYEDREAM_CHEST.get(), "染梦箱子");
+        add(ModEntities.DYEDREAM_BOAT.get(), "染梦木船");
+        add(ModEntities.DYEDREAM_CHEST_BOAT.get(), "染梦运输船");
         add(ModBlocks.DYEDREAM_PRESSURE_PLATE.get(), "染梦木压力板");
         add(ModBlocks.DYEDREAM_BUTTON.get(), "染梦木按钮");
         add(ModBlocks.PINK_SLIME_BLOCK.get(), "粉色粘液块");
@@ -655,6 +666,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.DREAMING_LOTUS.get(), "冶梦莲");
         add(ModBlocks.MISTY_DREAMING_LOTUS.get(), "迷梦冶梦莲");
         add(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), "染梦铃兰");
+        add(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "金叶铃兰");
         add(ModBlocks.BLAZE_FLOWER.get(), "烈焰花");
         add(ModBlocks.WHITE_ORCHID_FLOWER.get(), "白厄花");
         add(ModBlocks.EDELWEISS.get(), "雪绒花");
@@ -696,6 +708,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.POTTED_DYEDREAM_MOSS.get(), "盆栽染梦苔藓");
         add(ModBlocks.POTTED_LINHT_FLOWER.get(), "盆栽苓灯花");
         add(ModBlocks.POTTED_DYEDREAM_LILY_OF_THE_VALLEY.get(), "盆栽染梦铃兰");
+        add(ModBlocks.POTTED_GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "盆栽金叶铃兰");
         add(ModBlocks.POTTED_SINGULARITY_FERN.get(), "盆栽奇异蕨");
         add(ModBlocks.POTTED_FERRARIA_CRISPA.get(), "盆栽魔星兰");
         add(ModBlocks.POTTED_EUSTOMA.get(), "盆栽洋桔梗");
@@ -887,7 +900,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.dark_watch", "黑暗守望");
         add("effect.pasterdream.dark_watch.description", "穿戴全套暗影合金套装时获得，提高灯影武器的伤害，受到攻击时给予反击buff，并提供对暗影生物的减伤。");
         add("effect.pasterdream.wind_thunder_boon", "风雷之佑");
-        add("effect.pasterdream.wind_thunder_boon.description", "穿戴全套萦风合金套装时获得，提高拉弓和弩装填的速度，免疫雷电伤害，在雨天降低10%所受伤害并在雷雨天降低20%所受伤害，概率免疫弹射物伤害，坠落时按住空格消耗饥饿值提供缓降，在雨天时还会提供额外属性加成。");
+        add("effect.pasterdream.wind_thunder_boon.description", "穿戴全套萦风合金套装时获得，提高拉弓和弩装填的速度，免疫雷电伤害，在雨天降低10%所受伤害并在雷雨天降低20%所受伤害，概率免疫弹射物伤害，坠落时按住空格消耗饥饿值提供缓降，非晴朗天气时移动速度与战技冷却缩减增益翻倍。");
         add("tooltip.pasterdream.machine_light_wing.flight", "§7▪ §9启用飞行能力");
         add("tooltip.pasterdream.machine_light_wing.energy", "§7▪ §4融梦能量消耗：1.2/min");
         add("tooltip.pasterdream.angel_wing.flight", "§7▪ §9获得飞行能力且免疫摔落伤害");
@@ -1717,7 +1730,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.2", "§7套装效果：§b风雷之佑");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.3", "§7▪ §9拉弓与弩装填时间-25%");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.4", "§7▪ §9免疫雷电伤害");
-        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9非晴朗天气时单件增益翻倍");
+        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9非晴朗天气时移动速度与战技冷却缩减增益翻倍");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.6", "§7▪ §9雨天受到伤害-10%，雷雨天-20%");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.7", "§7▪ §950%概率弹开命中你的弹射物");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.8", "§7▪ §9下落时按住空格可缓降（消耗饥饿度）");
@@ -1777,6 +1790,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.empty_vessel.2", "§7▪ §999%+20%SAN §c1%-100%SAN");
         add("tooltip.pasterdream.empty_vessel.3", "§7GQ2529的专属遗物");
         add("tooltip.pasterdream.empty_vessel.4", "§6PasterDream开发者");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.1", "§7Alirea的专属遗物");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.2", "§e赞助支持者");
 
         // 重生之梦水晶
         add(ModItems.REBIRTH_DREAM_CRYSTAL.get(), "重生之梦水晶");
@@ -3169,6 +3184,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.deadwind.description", "在风之旅途逆风时获得，降低瞬身术移动距离和移动速度，并增加瞬身术冷却时间。");
         add("effect.pasterdream.windproof", "防风");
         add("effect.pasterdream.windproof.description", "效果期间免疫顺风和逆风效果。");
+        add("stat.pasterdream.wind_flight_tailwind", "顺风飞行距离");
+        add("stat.pasterdream.wind_flight_deadwind", "逆风飞行距离");
+        add("stat.pasterdream.break_wind_curtain_passes", "穿过破风幕帐次数");
         add("effect.pasterdream.wind_runner", "风行者");
         add("effect.pasterdream.wind_runner.description", "食用风行者果冻获得，效果持续期间无需鞘翅即可进行鞘翅飞行，携带该效果入睡即可进入风之旅途世界。");
         add("effect.pasterdream.misty_dream", "迷梦");
