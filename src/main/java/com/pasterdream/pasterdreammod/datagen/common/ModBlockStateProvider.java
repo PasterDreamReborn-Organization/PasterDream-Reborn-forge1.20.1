@@ -646,7 +646,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.DYEDREAM_LANTERN.get())
                 .partialState().with(LanternBlock.HANGING, false).modelForState().modelFile(lanternStanding).addModel()
                 .partialState().with(LanternBlock.HANGING, true).modelForState().modelFile(lanternHanging).addModel();
-        simpleBlockItem(ModBlocks.DYEDREAM_LANTERN.get(), lanternStanding);
 
         // ===== 冰晶岩与冰凌晶芽 =====
         simpleBlockWithItem(ModBlocks.ICE_STONE.get(), cubeAll(ModBlocks.ICE_STONE.get()));

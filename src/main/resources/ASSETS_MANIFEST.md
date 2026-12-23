@@ -227,6 +227,7 @@ textures/item/dream_train_ticket.png
 textures/item/dyedream_boat.png
 textures/item/dyedream_chest_boat.png
 textures/item/dyedream_hanging_sign.png
+textures/item/dyedream_lantern.png
 textures/item/dyedream_sign.png
 textures/item/dyedream_broken_note.png
 textures/item/dyedream_unknown_note.png
