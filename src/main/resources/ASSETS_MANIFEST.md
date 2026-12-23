@@ -29,8 +29,16 @@ This manifest currently covers **textures** only, determined by pixel-level comp
 ```
 textures/block/black_metal_block.png
 textures/block/dyedream_bud_block.png
+textures/block/dyedream_desk.png
+textures/block/dyedream_door_bottom.png
+textures/block/dyedream_door_top.png
+textures/block/dyedream_log.png
+textures/block/dyedream_log_top.png
+textures/block/dyedream_planks.png
+textures/block/dyedream_trapdoor.png
 textures/block/large_dyedream_bud.png
 textures/block/medium_dyedream_bud.png
+textures/block/model_break_particle_provider_block_1.png
 textures/block/small_dyedream_bud.png
 textures/block/molten_gold_block.png
 textures/block/molten_gold_ore.png
@@ -51,6 +59,7 @@ textures/item/chenjingmen_desert_sword.png
 textures/item/deep_sea_treasure.png
 textures/item/desert_sword.png
 textures/item/dyedream_deep_sea_treasure.png
+textures/item/dyedream_door.png
 textures/item/elixir_bottle_overlay.png
 textures/item/empty_prophecy_card.png
 textures/item/glass_cup.png
