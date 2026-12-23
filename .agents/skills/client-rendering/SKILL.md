@@ -109,6 +109,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 | GUI 渲染辅助 | `helper/renderhelper/` |
 | GUI 组件 | `component/` |
 | 船与告示牌的共用模板和木种细节层 | [generate_wood_textures.py 使用说明](../../../tools/操作手册.md#七generate_wood_texturespy--船和告示牌材质) |
+| 锁链方块与物品换色 | `assets/minecraft/atlases/blocks.json`、`assets/pasterdream/textures/color_palettes/`、`ModBlockStateProvider.chainBlock`、`ModItemModelsProvider.chainItem` |
 | 美术资产清单 | `src/main/resources/ASSETS_MANIFEST.md` |
 
 ---

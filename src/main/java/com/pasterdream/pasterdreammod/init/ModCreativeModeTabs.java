@@ -559,6 +559,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.RAW_TITANIUM_BLOCK.get());
                         output.accept(ModItems.SALT_BLOCK.get());
                         output.accept(ModItems.TITANIUM_BLOCK.get());
+                        output.accept(ModItems.TITANIUM_CHAIN.get());
                         output.accept(ModItems.MOLTEN_GOLD_BLOCK.get());
                         output.accept(ModItems.CHARGED_AMETHYST_BLOCK.get());
                         output.accept(ModItems.FOX_SCULPTURE.get());

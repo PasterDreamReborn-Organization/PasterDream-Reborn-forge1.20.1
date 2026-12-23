@@ -1584,12 +1584,12 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .unlockedBy(getHasName(ModItems.DYEDREAM_DYE.get()), has(ModItems.DYEDREAM_DYE.get()))
                 .save(pWriter);
 
-        // 染梦灯笼（铁粒围染料，仿原版灯笼配方）
+        // 染梦灯笼（钛金粒围染梦染料，仿原版灯笼配方）
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DYEDREAM_LANTERN.get(), 1)
                 .pattern("aaa")
                 .pattern("aba")
                 .pattern("aaa")
-                .define('a', net.minecraft.world.item.Items.IRON_NUGGET)
+                .define('a', ModItems.TITANIUM_NUGGET.get())
                 .define('b', ModItems.DYEDREAM_DYE.get())
                 .unlockedBy(getHasName(ModItems.DYEDREAM_DYE.get()), has(ModItems.DYEDREAM_DYE.get()))
                 .save(pWriter);
@@ -2034,6 +2034,16 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
         RecipeHelpers.storageDecompress(pWriter, ModItems.RAW_TITANIUM_BLOCK.get(), ModItems.RAW_TITANIUM.get(), PasterDreamMod.MOD_ID);
         RecipeHelpers.storageCompress(pWriter, ModItems.TITANIUM_INGOT.get(), ModItems.TITANIUM_BLOCK.get(), PasterDreamMod.MOD_ID);
         RecipeHelpers.storageDecompress(pWriter, ModItems.TITANIUM_BLOCK.get(), ModItems.TITANIUM_INGOT.get(), PasterDreamMod.MOD_ID);
+
+        // 钛金锁链
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.TITANIUM_CHAIN.get())
+                .pattern("b")
+                .pattern("a")
+                .pattern("b")
+                .define('a', ModItems.TITANIUM_INGOT.get())
+                .define('b', ModItems.TITANIUM_NUGGET.get())
+                .unlockedBy(getHasName(ModItems.TITANIUM_INGOT.get()), has(ModItems.TITANIUM_INGOT.get()))
+                .save(pWriter);
 
         // ===== 炙焰金系列 =====
         // 烈焰粉 ×4 + 金锭 → 炙焰金锭（工作台）

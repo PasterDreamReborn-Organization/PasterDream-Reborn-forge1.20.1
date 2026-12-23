@@ -127,6 +127,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.CONGEAL_WIND_IRON_BARS.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_LANTERN.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_CHAIN.get())
+                .add(ModBlocks.TITANIUM_CHAIN.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_TRAPDOOR.get())
                 .add(ModBlocks.CONGEAL_WIND_IRON_PRESSURE_PLATE.get())
                 .add(ModBlocks.CONGEAL_WIND_BLOCK.get())

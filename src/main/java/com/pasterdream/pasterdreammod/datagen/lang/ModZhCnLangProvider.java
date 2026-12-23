@@ -383,6 +383,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.RAW_TITANIUM_BLOCK.get(), "粗钛金块");
         add(ModBlocks.SALT_BLOCK.get(), "盐块");
         add(ModBlocks.TITANIUM_BLOCK.get(), "钛金块");
+        add(ModBlocks.TITANIUM_CHAIN.get(), "钛金锁链");
         add(ModBlocks.MOLTEN_GOLD_BLOCK.get(), "炙焰金块");
         add(ModBlocks.CHARGED_AMETHYST_BLOCK.get(), "盈能紫水晶块");
         add(ModBlocks.RUST_BLACK_METAL_BLOCK.get(), "锈蚀金属块");

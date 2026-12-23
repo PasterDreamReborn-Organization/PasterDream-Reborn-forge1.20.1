@@ -131,6 +131,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.RAW_TITANIUM_BLOCK.get());
         dropSelf(ModBlocks.SALT_BLOCK.get());
         dropSelf(ModBlocks.TITANIUM_BLOCK.get());
+        dropSelf(ModBlocks.TITANIUM_CHAIN.get());
         dropSelf(ModBlocks.MOLTEN_GOLD_BLOCK.get());
         dropSelf(ModBlocks.CHARGED_AMETHYST_BLOCK.get());
         dropSelf(ModBlocks.BLACK_METAL_BLOCK.get());

@@ -9,6 +9,7 @@ import com.pasterdream.pasterdreammod.world.block.SlumberPalmWallBlock;
 import com.pasterdream.pasterdreammod.world.block.portal.DyedreamWorldPortalBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.block.*;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -130,11 +131,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.CONGEAL_WIND_IRON_LANTERN.get())
                 .partialState().with(LanternBlock.HANGING, false).modelForState().modelFile(congealWindIronLanternStanding).addModel()
                 .partialState().with(LanternBlock.HANGING, true).modelForState().modelFile(congealWindIronLanternHanging).addModel();
-        // 凝风铁锁链（模型手写维护：assets/pasterdream/models/block/congeal_wind_iron_chain.json）
-        getVariantBuilder(ModBlocks.CONGEAL_WIND_IRON_CHAIN.get())
-                .partialState().with(ChainBlock.AXIS, Direction.Axis.X).modelForState().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/congeal_wind_iron_chain"))).rotationX(90).rotationY(90).addModel()
-                .partialState().with(ChainBlock.AXIS, Direction.Axis.Y).modelForState().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/congeal_wind_iron_chain"))).addModel()
-                .partialState().with(ChainBlock.AXIS, Direction.Axis.Z).modelForState().modelFile(new ModelFile.UncheckedModelFile(modLoc("block/congeal_wind_iron_chain"))).rotationX(90).addModel();
+        chainBlock(ModBlocks.CONGEAL_WIND_IRON_CHAIN);
         // 凝风铁活板门
         trapdoorBlockWithRenderType((TrapDoorBlock) ModBlocks.CONGEAL_WIND_IRON_TRAPDOOR.get(),
                 modLoc("block/congeal_wind_iron_trapdoor"),
@@ -148,6 +145,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ModBlocks.RAW_TITANIUM_BLOCK.get(), cubeAll(ModBlocks.RAW_TITANIUM_BLOCK.get()));
         simpleBlockWithItem(ModBlocks.SALT_BLOCK.get(), cubeAll(ModBlocks.SALT_BLOCK.get()));
         simpleBlockWithItem(ModBlocks.TITANIUM_BLOCK.get(), cubeAll(ModBlocks.TITANIUM_BLOCK.get()));
+        chainBlock(ModBlocks.TITANIUM_CHAIN);
         simpleBlockWithItem(ModBlocks.MOLTEN_GOLD_BLOCK.get(), cubeAll(ModBlocks.MOLTEN_GOLD_BLOCK.get()));
 
         var chargedAmethystModel = models().cubeAll(ModBlocks.CHARGED_AMETHYST_BLOCK.getId().getPath(), blockTexture(ModBlocks.CHARGED_AMETHYST_BLOCK.get())).renderType("translucent");
@@ -925,6 +923,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         // 暗影高炉核心
         shadowBlastFurnaceCore();
+    }
+
+    private void chainBlock(RegistryObject<Block> chain) {
+        // 方块调色板与灯笼挂环对色，链环排列由原版图集纹理决定。
+        String name = chain.getId().getPath();
+        var sprite = mcLoc("block/chain_" + PasterDreamMod.MOD_ID + "_" + name);
+        models().existingFileHelper.trackGenerated(sprite, PackType.CLIENT_RESOURCES, ".png", "textures");
+        var model = models().withExistingParent(name, mcLoc("block/chain"))
+                .texture("all", sprite)
+                .texture("particle", "#all");
+        getVariantBuilder(chain.get())
+                .partialState().with(ChainBlock.AXIS, Direction.Axis.X).modelForState().modelFile(model).rotationX(90).rotationY(90).addModel()
+                .partialState().with(ChainBlock.AXIS, Direction.Axis.Y).modelForState().modelFile(model).addModel()
+                .partialState().with(ChainBlock.AXIS, Direction.Axis.Z).modelForState().modelFile(model).rotationX(90).addModel();
     }
 
     private void simpleBuildingFamily(BuildingBlockFamily family) {
