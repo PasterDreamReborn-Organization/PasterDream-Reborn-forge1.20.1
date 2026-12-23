@@ -69,5 +69,7 @@ description: 运行或排查 runData，新增或修改数据生成 Provider，�
 
 ## 引用文档
 
+- 墙上告示牌共用物品翻译键，见 [易犯错误记录](../../../document/rule/program/易犯错误记录.md#贴墙告示牌与立地吊挂告示牌共用翻译键)。雕纹书架的六槽组合见 `ModBlockStateProvider.dyedreamFurnishings`。
+
 - `document/rule/program/目录结构组织.md` — 数据生成器输出目录、Provider 全列表
 - `document/rule/program/容器配方平衡系统.md` — 配方容器平衡 datagen 写法

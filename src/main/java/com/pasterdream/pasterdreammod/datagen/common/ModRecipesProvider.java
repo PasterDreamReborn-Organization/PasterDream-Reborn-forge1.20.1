@@ -373,6 +373,8 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 ModItems.DYEDREAM_BUTTON.get(),
                 PasterDreamMod.MOD_ID);
 
+        dyedreamFurnishings(pWriter);
+
         // 染梦木头 → 染梦木板
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_PLANKS.get(), 4)
                 .requires(ModItems.DYEDREAM_WOOD.get())
@@ -3917,5 +3919,33 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .define('b', ModItems.CONGEAL_WIND_IRON_BARS.get())
                 .unlockedBy(getHasName(ModItems.CONGEAL_WIND_IRON_INGOT.get()), has(ModItems.CONGEAL_WIND_IRON_INGOT.get()))
                 .save(pWriter);
+    }
+
+    private void dyedreamFurnishings(Consumer<FinishedRecipe> writer) {
+        Item planks = ModItems.DYEDREAM_PLANKS.get();
+        Item slab = ModItems.DYEDREAM_SLAB.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, ModItems.DYEDREAM_BOAT.get())
+                .pattern("# #").pattern("###").define('#', planks)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, ModItems.DYEDREAM_CHEST_BOAT.get())
+                .requires(ModItems.DYEDREAM_BOAT.get()).requires(net.minecraftforge.common.Tags.Items.CHESTS_WOODEN)
+                .unlockedBy("has_boat", has(ModItems.DYEDREAM_BOAT.get())).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_SIGN.get(), 3)
+                .pattern("###").pattern("###").pattern(" S ").define('#', planks).define('S', Items.STICK)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_HANGING_SIGN.get(), 6)
+                .pattern("C C").pattern("###").pattern("###").define('C', Items.CHAIN).define('#', ModItems.DYEDREAM_LOG.get())
+                .unlockedBy("has_dyedream_log", has(ModItems.DYEDREAM_LOG.get())).save(writer);
+
+        // 竖排书芯、半砖箱侧，避开原版接受任意木板的书架和箱子配方。
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_BOOKSHELF.get())
+                .pattern("#B#").pattern("#B#").pattern("#B#").define('#', planks).define('B', Items.BOOK)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_CHISELED_BOOKSHELF.get())
+                .pattern("#S#").pattern("#S#").pattern("#S#").define('#', planks).define('S', slab)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DYEDREAM_CHEST.get())
+                .pattern("###").pattern("S S").pattern("###").define('#', planks).define('S', slab)
+                .unlockedBy(getHasName(planks), has(planks)).save(writer);
     }
 }

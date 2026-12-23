@@ -9,6 +9,8 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 
 public class ModEntityRenderer {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.DYEDREAM_BOAT.get(), context -> new DyedreamBoatRenderer(context, false));
+        event.registerEntityRenderer(ModEntities.DYEDREAM_CHEST_BOAT.get(), context -> new DyedreamBoatRenderer(context, true));
         event.registerEntityRenderer(ModEntities.TERRASWORD_WAVE.get(), TerraswordWaveRenderer::new);
         event.registerEntityRenderer(ModEntities.FOX_FIRE.get(), FoxFireRenderer::new);
         event.registerEntityRenderer(ModEntities.MELT_DREAM_CRYSTAL_ENTITY.get(), MeltDreamCrystalEntityRenderer::new);

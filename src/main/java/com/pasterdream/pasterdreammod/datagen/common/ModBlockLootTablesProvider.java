@@ -156,6 +156,13 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.DYEDREAM_PANE.get());
         add(ModBlocks.DYEDREAM_DOOR.get(), createDoorTable(ModBlocks.DYEDREAM_DOOR.get()));
         dropSelf(ModBlocks.DYEDREAM_TRAPDOOR.get());
+        dropSelf(ModBlocks.DYEDREAM_SIGN.get());
+        dropSelf(ModBlocks.DYEDREAM_HANGING_SIGN.get());
+        add(ModBlocks.DYEDREAM_CHEST.get(), this::createNameableBlockEntityTable);
+        dropWhenSilkTouch(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get());
+        add(ModBlocks.DYEDREAM_BOOKSHELF.get(), block -> createSilkTouchDispatchTable(block,
+                applyExplosionDecay(block, LootItem.lootTableItem(Items.BOOK)
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(3))))));
         dropSelf(ModBlocks.DYEDREAM_PRESSURE_PLATE.get());
         dropSelf(ModBlocks.DYEDREAM_BUTTON.get());
 

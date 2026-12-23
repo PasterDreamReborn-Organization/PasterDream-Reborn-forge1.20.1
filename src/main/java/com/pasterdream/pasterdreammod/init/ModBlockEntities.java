@@ -48,6 +48,9 @@ import com.pasterdream.pasterdreammod.world.block.weaponworkshop.coolerpot.Weapo
 import com.pasterdream.pasterdreammod.world.block.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableBlockEntity;
 import com.pasterdream.pasterdreammod.world.block.weaponworkshop.grindstone.WeaponWorkshopGrindStoneBlockEntity;
 import com.pasterdream.pasterdreammod.world.block.windknightaltar.WindKnightAltarBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.DyedreamChestBlockEntity;
+import com.google.common.collect.ImmutableSet;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -57,6 +60,20 @@ import net.minecraftforge.registries.RegistryObject;
 public class ModBlockEntities
 {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, PasterDreamMod.MOD_ID);
+    public static final RegistryObject<BlockEntityType<DyedreamChestBlockEntity>> DYEDREAM_CHEST = BLOCK_ENTITIES.register("dyedream_chest",
+            () -> BlockEntityType.Builder.of(DyedreamChestBlockEntity::new, ModBlocks.DYEDREAM_CHEST.get()).build(null));
+
+    // 原版告示牌的编辑、同步和雕纹书架的存档都依赖对应的原版方块实体类型。
+    public static void registerDyedreamBlocks() {
+        extend(BlockEntityType.SIGN, ModBlocks.DYEDREAM_SIGN.get(), ModBlocks.DYEDREAM_WALL_SIGN.get());
+        extend(BlockEntityType.HANGING_SIGN, ModBlocks.DYEDREAM_HANGING_SIGN.get(), ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get());
+        extend(BlockEntityType.CHISELED_BOOKSHELF, ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get());
+    }
+
+    private static void extend(BlockEntityType<?> type, Block... blocks) {
+        type.validBlocks = ImmutableSet.<Block>builder().addAll(type.validBlocks).add(blocks).build();
+    }
+
 
     public static final RegistryObject<BlockEntityType<QYMDollBlockEntity>> QYM_DOLL = BLOCK_ENTITIES.register("qym_doll", () -> BlockEntityType.Builder.of(QYMDollBlockEntity::new, ModBlocks.QYM_DOLL.get()).build(null));
     public static final RegistryObject<BlockEntityType<UUZDollBlockEntity>> UUZ_DOLL = BLOCK_ENTITIES.register("uuz_doll", () -> BlockEntityType.Builder.of(UUZDollBlockEntity::new, ModBlocks.UUZ_DOLL.get()).build(null));

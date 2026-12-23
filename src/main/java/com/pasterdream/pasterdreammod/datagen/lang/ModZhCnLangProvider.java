@@ -418,6 +418,15 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModBlocks.DYEDREAM_PANE.get(), "染梦木窗格");
         add(ModBlocks.DYEDREAM_DOOR.get(), "染梦木门");
         add(ModBlocks.DYEDREAM_TRAPDOOR.get(), "染梦木活板门");
+        add(ModItems.DYEDREAM_BOAT.get(), "染梦木船");
+        add(ModItems.DYEDREAM_CHEST_BOAT.get(), "染梦运输船");
+        add(ModBlocks.DYEDREAM_SIGN.get(), "染梦告示牌");
+        add(ModBlocks.DYEDREAM_HANGING_SIGN.get(), "悬挂式染梦告示牌");
+        add(ModBlocks.DYEDREAM_BOOKSHELF.get(), "染梦书架");
+        add(ModBlocks.DYEDREAM_CHISELED_BOOKSHELF.get(), "染梦雕纹书架");
+        add(ModBlocks.DYEDREAM_CHEST.get(), "染梦箱子");
+        add(ModEntities.DYEDREAM_BOAT.get(), "染梦木船");
+        add(ModEntities.DYEDREAM_CHEST_BOAT.get(), "染梦运输船");
         add(ModBlocks.DYEDREAM_PRESSURE_PLATE.get(), "染梦木压力板");
         add(ModBlocks.DYEDREAM_BUTTON.get(), "染梦木按钮");
         add(ModBlocks.PINK_SLIME_BLOCK.get(), "粉色粘液块");

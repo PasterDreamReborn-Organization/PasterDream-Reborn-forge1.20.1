@@ -473,6 +473,13 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.DYEDREAM_PANE.get());
                         output.accept(ModItems.DYEDREAM_DOOR.get());
                         output.accept(ModItems.DYEDREAM_TRAPDOOR.get());
+                        output.accept(ModItems.DYEDREAM_SIGN.get());
+                        output.accept(ModItems.DYEDREAM_HANGING_SIGN.get());
+                        output.accept(ModItems.DYEDREAM_BOOKSHELF.get());
+                        output.accept(ModItems.DYEDREAM_CHISELED_BOOKSHELF.get());
+                        output.accept(ModItems.DYEDREAM_CHEST.get());
+                        output.accept(ModItems.DYEDREAM_BOAT.get());
+                        output.accept(ModItems.DYEDREAM_CHEST_BOAT.get());
                         output.accept(ModItems.DYEDREAM_PRESSURE_PLATE.get());
                         output.accept(ModItems.DYEDREAM_BUTTON.get());
                         output.accept(ModItems.DYEDREAM_QUARTZ_ORE.get());
