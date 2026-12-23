@@ -589,6 +589,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         // ===== 木板建材系列 =====
 
         tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get())
                 .add(ModBlocks.DYEDREAM_PLANKS.get())
                 .add(ModBlocks.DYEDREAM_SIGN.get(), ModBlocks.DYEDREAM_WALL_SIGN.get())
                 .add(ModBlocks.DYEDREAM_HANGING_SIGN.get(), ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get())
@@ -676,6 +677,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.STANDING_SIGNS).add(ModBlocks.DYEDREAM_SIGN.get());
         tag(BlockTags.WALL_SIGNS).add(ModBlocks.DYEDREAM_WALL_SIGN.get());
+        tag(ModBlockTags.WOODEN_TORCHES).add(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get());
         tag(BlockTags.CEILING_HANGING_SIGNS).add(ModBlocks.DYEDREAM_HANGING_SIGN.get());
         tag(BlockTags.WALL_HANGING_SIGNS).add(ModBlocks.DYEDREAM_WALL_HANGING_SIGN.get());
         tag(Tags.Blocks.CHESTS_WOODEN).add(ModBlocks.DYEDREAM_CHEST.get());

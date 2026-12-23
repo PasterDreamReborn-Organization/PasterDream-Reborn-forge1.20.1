@@ -646,7 +646,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.DYEDREAM_LANTERN.get())
                 .partialState().with(LanternBlock.HANGING, false).modelForState().modelFile(lanternStanding).addModel()
                 .partialState().with(LanternBlock.HANGING, true).modelForState().modelFile(lanternHanging).addModel();
-        simpleBlockItem(ModBlocks.DYEDREAM_LANTERN.get(), lanternStanding);
 
         // ===== 冰晶岩与冰凌晶芽 =====
         simpleBlockWithItem(ModBlocks.ICE_STONE.get(), cubeAll(ModBlocks.ICE_STONE.get()));
@@ -788,6 +787,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.FOURLEAF_CLOVER.get(), models().getExistingFile(modLoc("block/fourleaf_clover")));
         var light_ball = models().cross(ModBlocks.LIGHT_BALL.getId().getPath(), blockTexture(ModBlocks.LIGHT_BALL.get())).renderType("cutout");
         simpleBlock(ModBlocks.LIGHT_BALL.get(),light_ball);
+
+        // 与红石火把共用原版立地和贴墙模板，火把头的轮廓由贴图控制。
+        var torchTexture = blockTexture(ModBlocks.LUMEN_TORCH.get());
+        simpleBlock(ModBlocks.LUMEN_TORCH.get(), models()
+                .withExistingParent(ModBlocks.LUMEN_TORCH.getId().getPath(), mcLoc("block/template_torch"))
+                .texture("torch", torchTexture));
+        var wallTorch = models()
+                .withExistingParent(ModBlocks.LUMEN_WALL_TORCH.getId().getPath(), mcLoc("block/template_torch_wall"))
+                .texture("torch", torchTexture);
+        getVariantBuilder(ModBlocks.LUMEN_WALL_TORCH.get()).forAllStates(state -> {
+            Direction facing = state.getValue(WallTorchBlock.FACING);
+            return ConfiguredModel.builder().modelFile(wallTorch).rotationY(((int) facing.toYRot() + 90) % 360).build();
+        });
 
 
         //植株方块

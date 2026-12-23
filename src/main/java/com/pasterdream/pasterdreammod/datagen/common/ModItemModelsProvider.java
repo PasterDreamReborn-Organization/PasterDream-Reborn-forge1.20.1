@@ -575,6 +575,8 @@ public class ModItemModelsProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("block/nippy_edelweiss"));
         withExistingParent(ModItems.LIGHT_BALL.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/light_ball"));
+        withExistingParent(ModItems.LUMEN_TORCH.getId().getPath(), mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/lumen_torch"));
 
         withExistingParent(ModItems.DYEDREAM_MOSS.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/dyedream_moss"));
@@ -642,6 +644,7 @@ public class ModItemModelsProvider extends ItemModelProvider {
         withExistingParent(ModItems.CONGEAL_WIND_IRON_BARS.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/congeal_wind_iron_bars"));
 
+        basicItem(ModItems.DYEDREAM_LANTERN.get());
         withExistingParent(ModItems.CONGEAL_WIND_IRON_LANTERN.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/congeal_wind_iron_lantern"));
 

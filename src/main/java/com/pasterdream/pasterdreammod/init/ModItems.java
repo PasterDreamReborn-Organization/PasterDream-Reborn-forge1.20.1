@@ -265,6 +265,9 @@ public class ModItems {
 
     public static final RegistryObject<Item> SCULK_HEART = ITEMS.register("sculk_heart",
             () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> LUMEN_TORCH = ITEMS.register("lumen_torch",
+            () -> new StandingAndWallBlockItem(ModBlocks.LUMEN_TORCH.get(), ModBlocks.LUMEN_WALL_TORCH.get(),
+                    new Item.Properties(), Direction.DOWN));
     public static final RegistryObject<Item> BLACK_STICK = ITEMS.register("black_stick",
             () -> new Item(new Item.Properties()));
 

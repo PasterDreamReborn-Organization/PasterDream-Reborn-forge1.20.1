@@ -381,6 +381,13 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .unlockedBy(getHasName(ModItems.DYEDREAM_WOOD.get()), has(ModItems.DYEDREAM_WOOD.get()))
                 .save(pWriter, PasterDreamMod.MOD_ID + ":dyedream_planks_from_wood");
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.LUMEN_TORCH.get(), 4)
+                .requires(ModItems.LIGHT_BALL.get())
+                .requires(Items.STICK)
+                .requires(ModItems.DYEDREAM_DYE.get())
+                .unlockedBy(getHasName(ModItems.LIGHT_BALL.get()), has(ModItems.LIGHT_BALL.get()))
+                .save(pWriter);
+
         // 染梦木窗格 - 玻璃板 + 染梦木板
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModItems.DYEDREAM_PANE.get(), 1)
                 .requires(Items.GLASS_PANE)
@@ -1310,6 +1317,7 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
         dyeConversion(pWriter, Items.QUARTZ, ModItems.DYEDREAM_QUARTZ.get());
         dyeConversion(pWriter, Items.QUARTZ_BLOCK, ModItems.DYEDREAM_QUARTZ_BLOCK.get());
         dyeConversion(pWriter, Items.SHROOMLIGHT, ModBlocks.PINK_SHROOMLIGHT.get().asItem());
+        dyeConversion(pWriter, Items.TORCH, ModItems.LUMEN_TORCH.get());
         dyeConversion(pWriter, Items.SUGAR, ModItems.AMBER_CANDY.get());
         dyeConversion(pWriter, Items.ICE, ModBlocks.DYEDREAM_ICE.get().asItem());
         dyeConversion(pWriter, Items.PACKED_ICE, ModBlocks.DYEDREAM_PACKED_ICE.get().asItem());
@@ -1584,14 +1592,14 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .unlockedBy(getHasName(ModItems.DYEDREAM_DYE.get()), has(ModItems.DYEDREAM_DYE.get()))
                 .save(pWriter);
 
-        // 染梦灯笼（钛金粒围染梦染料，仿原版灯笼配方）
+        // 染梦灯笼（钛金粒围流明火把，仿原版灯笼配方）
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DYEDREAM_LANTERN.get(), 1)
                 .pattern("aaa")
                 .pattern("aba")
                 .pattern("aaa")
                 .define('a', ModItems.TITANIUM_NUGGET.get())
-                .define('b', ModItems.DYEDREAM_DYE.get())
-                .unlockedBy(getHasName(ModItems.DYEDREAM_DYE.get()), has(ModItems.DYEDREAM_DYE.get()))
+                .define('b', ModItems.LUMEN_TORCH.get())
+                .unlockedBy(getHasName(ModItems.LUMEN_TORCH.get()), has(ModItems.LUMEN_TORCH.get()))
                 .save(pWriter);
 
         // 暗影提灯（锁链 + 染梦玻璃板 + 粉色蜡烛 + 黑金属粒/锭，沿用原模组配方）

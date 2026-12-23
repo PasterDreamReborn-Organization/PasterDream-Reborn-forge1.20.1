@@ -283,6 +283,7 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SHADOW_FUNGUS.get());
 
         dropSelf(ModBlocks.LIGHT_BALL.get());
+        dropSelf(ModBlocks.LUMEN_TORCH.get());
 
         dropSelf(ModBlocks.DYEDREAM_SAND.get());
         add(ModBlocks.DYEDREAM_GLASS.get(),

@@ -524,6 +524,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SMOOTH_DYEDREAM_SANDSTONE_WALL.get());
                         output.accept(ModItems.DYEDREAM_CRYSTAL_LANTERN.get());
                         output.accept(ModItems.DYEDREAM_LANTERN.get());
+                        output.accept(ModItems.LUMEN_TORCH.get());
                         output.accept(ModItems.DYEDREAM_GLASS.get());
                         output.accept(ModItems.DYEDREAM_GLASS_PANE.get());
                         output.accept(ModItems.CARVE_DYEDREAM_GLASS.get());

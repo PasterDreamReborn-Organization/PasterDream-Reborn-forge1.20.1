@@ -227,6 +227,7 @@ textures/item/dream_train_ticket.png
 textures/item/dyedream_boat.png
 textures/item/dyedream_chest_boat.png
 textures/item/dyedream_hanging_sign.png
+textures/item/dyedream_lantern.png
 textures/item/dyedream_sign.png
 textures/item/dyedream_broken_note.png
 textures/item/dyedream_unknown_note.png
@@ -339,6 +340,8 @@ textures/item/gun_mu.png
 textures/item/shuo_de_dao_li.png
 textures/item/use_guide.png
 textures/environment/black_rain.png
+textures/block/lumen_torch.png
+textures/particle/lumen_spark.png
 ```
 
 ---

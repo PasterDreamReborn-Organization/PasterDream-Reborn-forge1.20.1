@@ -552,6 +552,13 @@ public class ModBlocks {
         }
     });
 
+    public static final RegistryObject<Block> LUMEN_TORCH = BLOCKS.register("lumen_torch",
+            () -> new LumenTorchBlock(BlockBehaviour.Properties.copy(Blocks.TORCH)
+                    .mapColor(MapColor.COLOR_PINK).lightLevel(state -> 14)));
+    public static final RegistryObject<Block> LUMEN_WALL_TORCH = BLOCKS.register("lumen_wall_torch",
+            () -> new LumenTorchBlock.Wall(BlockBehaviour.Properties.copy(Blocks.WALL_TORCH)
+                    .mapColor(MapColor.COLOR_PINK).lightLevel(state -> 14).lootFrom(LUMEN_TORCH)));
+
     public static final RegistryObject<Block> DYEDREAM_LILY_PAD = BLOCKS.register("dyedream_lily_pad", DyedreamLilyPadBlock::new);
     public static final RegistryObject<Block> DYEDREAM_LOTUS = BLOCKS.register("dyedream_lotus", DyedreamLotusBlock::new);
 
