@@ -563,6 +563,8 @@ public class ModItemModelsProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("block/misty_dreaming_lotus_top"));
         withExistingParent(ModItems.DYEDREAM_LILY_OF_THE_VALLEY.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/dyedream_lily_of_the_valley"));
+        withExistingParent(ModItems.GOLDEN_LEAF_LILY_OF_THE_VALLEY.getId().getPath(), mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/golden_leaf_lily_of_the_valley"));
         withExistingParent(ModItems.BLAZE_FLOWER.getId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/blaze_flower"));
         withExistingParent(ModItems.WHITE_ORCHID_FLOWER.getId().getPath(), mcLoc("item/generated"))

@@ -711,6 +711,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.BLAZE_FLOWER.get(), blaze_flower);
         var dyedream_lily_of_the_valley = models().cross(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.getId().getPath(), blockTexture(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get())).renderType("cutout");
         simpleBlock(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), dyedream_lily_of_the_valley);
+        var golden_leaf_lily_of_the_valley = models().cross(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.getId().getPath(), blockTexture(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get()));
+        simpleBlock(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), golden_leaf_lily_of_the_valley);
 
         var white_orchid_flower = models().cross(ModBlocks.WHITE_ORCHID_FLOWER.getId().getPath(), blockTexture(ModBlocks.WHITE_ORCHID_FLOWER.get())).renderType("cutout");
         simpleBlock(ModBlocks.WHITE_ORCHID_FLOWER.get(), white_orchid_flower);

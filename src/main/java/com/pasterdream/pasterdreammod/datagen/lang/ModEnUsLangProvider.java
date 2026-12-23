@@ -650,6 +650,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.DREAMING_LOTUS.get(), "Dreaming Lotus");
         add(ModBlocks.MISTY_DREAMING_LOTUS.get(), "Misty Dreaming Lotus");
         add(ModBlocks.DYEDREAM_LILY_OF_THE_VALLEY.get(), "Dyedream Lily of the Valley");
+        add(ModBlocks.GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "Golden Leaf Lily of the Valley");
         add(ModBlocks.BLAZE_FLOWER.get(), "Blaze Flower");
         add(ModBlocks.WHITE_ORCHID_FLOWER.get(), "White Orchid Flower");
         add(ModBlocks.EDELWEISS.get(), "Edelweiss");
@@ -691,6 +692,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModBlocks.POTTED_DYEDREAM_MOSS.get(), "Potted Dyedream Moss");
         add(ModBlocks.POTTED_LINHT_FLOWER.get(), "Potted Linht Flower");
         add(ModBlocks.POTTED_DYEDREAM_LILY_OF_THE_VALLEY.get(), "Potted Dyedream Lily of the Valley");
+        add(ModBlocks.POTTED_GOLDEN_LEAF_LILY_OF_THE_VALLEY.get(), "Potted Golden Leaf Lily of the Valley");
         add(ModBlocks.POTTED_SINGULARITY_FERN.get(), "Potted Singularity Fern");
         add(ModBlocks.POTTED_FERRARIA_CRISPA.get(), "Potted Ferraria Crispa");
         add(ModBlocks.POTTED_EUSTOMA.get(), "Potted Eustoma");
@@ -1600,6 +1602,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.empty_vessel.2", "§7▪ §999%+20%SAN §c1%-100%SAN");
         add("tooltip.pasterdream.empty_vessel.3", "§7Exclusive memento of GQ2529");
         add("tooltip.pasterdream.empty_vessel.4", "§6PasterDream Developer");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.1", "§7Exclusive memento of Alirea");
+        add("tooltip.pasterdream.golden_leaf_lily_of_the_valley.2", "§ePatron Supporter");
 
         // Rebirth Dream Crystal
         add(ModItems.REBIRTH_DREAM_CRYSTAL.get(), "Rebirth Dream Crystal");
