@@ -47,22 +47,27 @@ final class DimensionLoadingRenderer {
     // 染梦保留原有粉边，其余描边与 travelerstitles.pasterdream.*.color 一致。
     private static final Map<ResourceLocation, Theme> THEMES = Map.of(
             DyedreamDimension.DYEDREAM_WORLD.location(),
-            new Theme("THE DYEDREAM WORLD", 0xFF90BD, 0xA63769, PasterDreamClientConfig.DYEDREAM_BACKGROUND),
+            new Theme("THE DYEDREAM WORLD", 0xFF90BD, 0xA63769,
+                    LoadingProgressBar.DYEDREAM, PasterDreamClientConfig.DYEDREAM_BACKGROUND),
             LampShadowDimension.LAMP_SHADOW_WORLD.location(),
-            new Theme("UNDER THE LAMP SHADOW", 0xBDBDBD, 0x595963, PasterDreamClientConfig.LAMP_SHADOW_BACKGROUND),
+            new Theme("UNDER THE LAMP SHADOW", 0xBDBDBD, 0x595963,
+                    LoadingProgressBar.LAMP_SHADOW, PasterDreamClientConfig.LAMP_SHADOW_BACKGROUND),
             AaroncosArenaWorldDimension.AARONCOS_ARENA_WORLD.location(),
-            new Theme("AARONCOS ARENA", 0x900A0A, 0x490610, PasterDreamClientConfig.AARONCOS_ARENA_BACKGROUND),
+            new Theme("AARONCOS ARENA", 0x900A0A, 0x490610,
+                    LoadingProgressBar.AARONCOS_ARENA, PasterDreamClientConfig.AARONCOS_ARENA_BACKGROUND),
             WindJourneyDimension.WIND_JOURNEY_WORLD.location(),
-            new Theme("WIND JOURNEY WORLD", 0x7CE8AB, 0x26795B, PasterDreamClientConfig.WIND_JOURNEY_BACKGROUND)
+            new Theme("WIND JOURNEY WORLD", 0x7CE8AB, 0x26795B,
+                    LoadingProgressBar.WIND_JOURNEY, PasterDreamClientConfig.WIND_JOURNEY_BACKGROUND)
     );
     // 只用于梦境回程，不加入 THEMES，避免主世界读档和普通跨维度传送触发。
-    private static final Theme REALITY = new Theme("REALITY", 0xFFDF48, 0xB27210, PasterDreamClientConfig.REALITY_BACKGROUND);
+    private static final Theme REALITY = new Theme("REALITY", 0xFFDF48, 0xB27210,
+            LoadingProgressBar.REALITY, PasterDreamClientConfig.REALITY_BACKGROUND);
 
     private record Theme(LoadingTitle modTitle, LoadingTitle title, LoadingProgressBar bar,
                          ForgeConfigSpec.ConfigValue<String> background) {
-        Theme(String name, int outline, int shadow, ForgeConfigSpec.ConfigValue<String> background) {
+        Theme(String name, int outline, int shadow, LoadingProgressBar bar, ForgeConfigSpec.ConfigValue<String> background) {
             this(new LoadingTitle("PASTER DREAM", outline, shadow), new LoadingTitle(name, outline, shadow),
-                    new LoadingProgressBar(outline, shadow), background);
+                    bar, background);
         }
     }
 
