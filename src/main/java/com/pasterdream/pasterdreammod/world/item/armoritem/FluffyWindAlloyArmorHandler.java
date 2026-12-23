@@ -100,7 +100,7 @@ public final class FluffyWindAlloyArmorHandler {
         }
     }
 
-    /** 非晴朗天气时额外挂一组属性修饰器，使单件增益翻倍。 */
+    /** 非晴朗天气时额外挂一组属性修饰器，使移动速度与战技冷却缩减增益翻倍。 */
     private static void applyWeatherBonus(Player player, boolean active) {
         toggleModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), WEATHER_SPEED_UUID,
                 "pasterdream.wind_weather_speed", WEATHER_SPEED_BONUS,

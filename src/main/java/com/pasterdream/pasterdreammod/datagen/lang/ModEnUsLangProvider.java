@@ -894,7 +894,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("effect.pasterdream.dark_watch", "Dark Watch");
         add("effect.pasterdream.dark_watch.description", "Obtained when wearing the full Shadow Alloy set, increases the damage of Lamp Shadow weapons, grants a counterattack buff when hit, and reduces damage taken from shadow mobs.");
         add("effect.pasterdream.wind_thunder_boon", "Boon of Wind and Thunder");
-        add("effect.pasterdream.wind_thunder_boon.description", "Obtained when wearing the full Fluffy Wind Alloy set, increases bow draw and crossbow reload speed, grants lightning immunity, reduces damage taken by 10% in rain and 20% in thunderstorms, has a chance to deflect projectiles, provides slow falling while holding space at the cost of hunger, and grants additional attribute bonuses in rainy weather.");
+        add("effect.pasterdream.wind_thunder_boon.description", "Obtained when wearing the full Fluffy Wind Alloy set, increases bow draw and crossbow reload speed, grants lightning immunity, reduces damage taken by 10% in rain and 20% in thunderstorms, has a chance to deflect projectiles, provides slow falling while holding space at the cost of hunger, and doubles Movement Speed and Skill Cooldown Reduction bonuses in non-clear weather.");
         add("tooltip.pasterdream.machine_light_wing.flight", "§7▪ §9Enables flight");
         add("tooltip.pasterdream.machine_light_wing.energy", "§7▪ §4Melt Dream Energy Cost: 1.2/min");
         add("tooltip.pasterdream.angel_wing.flight", "§7▪ §9Grants flight and fall damage immunity");
@@ -1547,7 +1547,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.2", "§7Set Bonus: §bBoon of Wind and Thunder");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.3", "§7▪ §9-25% bow draw and crossbow load time");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.4", "§7▪ §9Immune to lightning damage");
-        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9Per-piece bonuses doubled in non-clear weather");
+        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9Movement Speed and Skill Cooldown Reduction bonuses doubled in non-clear weather");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.6", "§7▪ §9-10% damage taken in rain, -20% in thunderstorms");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.7", "§7▪ §950% chance to deflect incoming projectiles");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.8", "§7▪ §9Hold jump while falling to slow fall (costs hunger)");
