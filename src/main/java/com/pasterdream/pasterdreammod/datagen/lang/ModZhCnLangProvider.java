@@ -898,7 +898,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.dark_watch", "黑暗守望");
         add("effect.pasterdream.dark_watch.description", "穿戴全套暗影合金套装时获得，提高灯影武器的伤害，受到攻击时给予反击buff，并提供对暗影生物的减伤。");
         add("effect.pasterdream.wind_thunder_boon", "风雷之佑");
-        add("effect.pasterdream.wind_thunder_boon.description", "穿戴全套萦风合金套装时获得，提高拉弓和弩装填的速度，免疫雷电伤害，在雨天降低10%所受伤害并在雷雨天降低20%所受伤害，概率免疫弹射物伤害，坠落时按住空格消耗饥饿值提供缓降，在雨天时还会提供额外属性加成。");
+        add("effect.pasterdream.wind_thunder_boon.description", "穿戴全套萦风合金套装时获得，提高拉弓和弩装填的速度，免疫雷电伤害，在雨天降低10%所受伤害并在雷雨天降低20%所受伤害，概率免疫弹射物伤害，坠落时按住空格消耗饥饿值提供缓降，非晴朗天气时移动速度与战技冷却缩减增益翻倍。");
         add("tooltip.pasterdream.machine_light_wing.flight", "§7▪ §9启用飞行能力");
         add("tooltip.pasterdream.machine_light_wing.energy", "§7▪ §4融梦能量消耗：1.2/min");
         add("tooltip.pasterdream.angel_wing.flight", "§7▪ §9获得飞行能力且免疫摔落伤害");
@@ -1728,7 +1728,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.2", "§7套装效果：§b风雷之佑");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.3", "§7▪ §9拉弓与弩装填时间-25%");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.4", "§7▪ §9免疫雷电伤害");
-        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9非晴朗天气时单件增益翻倍");
+        add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.5", "§7▪ §9非晴朗天气时移动速度与战技冷却缩减增益翻倍");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.6", "§7▪ §9雨天受到伤害-10%，雷雨天-20%");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.7", "§7▪ §950%概率弹开命中你的弹射物");
         add("tooltip.pasterdreammod.fluffy_wind_alloy_armor.8", "§7▪ §9下落时按住空格可缓降（消耗饥饿度）");
