@@ -2949,11 +2949,11 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("message.pasterdream.sleep.dream_of_crack.1", "§5你在睡梦中惊醒，背后冒出了些许冷汗，你回忆起自己梦见了往日探索中遇见的奇怪裂隙，在慢慢靠近并凝视着你。");
         add("message.pasterdream.sleep.dream_of_crack.2", "§5那裂隙很可能有古怪，或许应该返回那里去调查一下。");
         add("message.pasterdream.sleep.dream_of_crack.3", "§5我必须知道发生了什么……");
-        add("message.pasterdream.sleep.dream_of_crack.4", "一张寻梦者笔记出现在了你的口袋里");
-        add("message.pasterdream.dyedream_world.found_note", "你发现了一张寻梦者笔记，并收进了你的背包");
-        add("message.pasterdream.story.pure_and_flawless.found_note", "你发现了一张寻梦者笔记，并收进了你的背包");
-        add("message.pasterdream.story.dream_fertilizer.found_note", "你发现了一张寻梦者笔记，并收进了你的背包");
-        add("message.pasterdream.dream_accumulator.found_note", "你发现了一张寻梦者笔记，并收进了你的背包");
+        add("message.pasterdream.sleep.dream_of_crack.4", "一本寻梦者笔记出现在了你的口袋里");
+        add("message.pasterdream.dyedream_world.found_note", "你发现了一本寻梦者笔记，并收进了你的背包");
+        add("message.pasterdream.story.pure_and_flawless.found_note", "你发现了一本寻梦者笔记，并收进了你的背包");
+        add("message.pasterdream.story.dream_fertilizer.found_note", "你发现了一本寻梦者笔记，并收进了你的背包");
+        add("message.pasterdream.dream_accumulator.found_note", "你发现了一本寻梦者笔记，并收进了你的背包");
         add("message.pasterdream.story_guide.not_entered_lamp_shadow", "你尚未踏足灯影之下");
         add("message.pasterdream.story_guide.all_done", "灯影之下的所有笔记都已解析完毕");
         add("message.pasterdream.story_guide.not_entered_dyedream", "你尚未踏足染梦世界");
