@@ -5,7 +5,7 @@ import com.pasterdream.pasterdreammod.init.ModBlockEntities;
 import com.pasterdream.pasterdreammod.world.block.itemcontainer.crate.CrateBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
@@ -26,9 +26,9 @@ public class ShadowChestBlockEntity extends CrateBlockEntity implements GeoBlock
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int id, Inventory inv, Player player)
+    protected AbstractContainerMenu createCrateMenu(int id, Inventory inv, IItemHandler handler)
     {
-        return new ShadowChestMenu(id, inv, this);
+        return new ShadowChestMenu(id, inv, this, handler);
     }
 
     @Override

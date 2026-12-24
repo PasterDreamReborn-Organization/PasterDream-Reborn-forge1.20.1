@@ -116,6 +116,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 
 ## 引用文档
 
+- 自定义储物容器的金银饰边材质见 [Lootr 自定义容器](../../../document/rule/program/架构规范.md#lootr-自定义容器)，入口为 `CrateTrimRenderer`。
 - 染梦船、告示牌与箱子的图集路径和渲染入口见 [染梦木制品](../../../document/rule/program/架构规范.md#染梦木制品)。
 
 - `document/rule/program/架构规范.md` — 客户端分离、粒子系统、GeckoLib 集成

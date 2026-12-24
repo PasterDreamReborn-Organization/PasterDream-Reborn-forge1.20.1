@@ -91,6 +91,9 @@ dependencies {
     // JEI（本地 libs）
     implementation fg.deobf("blank:jei-1.20.1-forge:15.20.0.112")
 
+    // Lootr（开发环境可选兼容）
+    implementation fg.deobf("blank:lootr-forge-1.20:0.7.34.85")
+
     // Patchouli（本地 libs）
     implementation fg.deobf("blank:Patchouli:1.20.1-85-FORGE")
 

@@ -181,6 +181,12 @@ textures/block/stripped_slumber_palm_log.png
 textures/block/stripped_slumber_palm_log_top.png
 textures/block/chiseled_white_sandstone.png
 textures/block/cut_white_sandstone.png
+textures/block/lootr/picnic_basket_gold.png
+textures/block/lootr/picnic_basket_silver.png
+textures/block/lootr/shadow_chest_gold.png
+textures/block/lootr/shadow_chest_silver.png
+textures/block/lootr/wind_moor_crate_gold.png
+textures/block/lootr/wind_moor_crate_silver.png
 textures/block/white_sandstone.png
 textures/block/white_sandstone_bottom.png
 textures/block/white_sandstone_top.png
