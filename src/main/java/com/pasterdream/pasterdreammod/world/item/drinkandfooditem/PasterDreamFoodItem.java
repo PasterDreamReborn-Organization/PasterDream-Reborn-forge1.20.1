@@ -23,9 +23,9 @@ import java.util.List;
 
 public class PasterDreamFoodItem extends Item
 {
-    public final int useDuration;
-    public final double sanAdd;
-    public final double meltDreamEnergyAdd;
+    public int useDuration;
+    public double sanAdd;
+    public double meltDreamEnergyAdd;
 
     public PasterDreamFoodItem(PasterDreamDrinkAndFoodProperties properties)
     {
