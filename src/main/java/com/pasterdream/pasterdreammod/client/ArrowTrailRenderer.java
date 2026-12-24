@@ -3,6 +3,7 @@ package com.pasterdream.pasterdreammod.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.config.PasterDreamClientConfig;
 import com.pasterdream.pasterdreammod.helper.renderhelper.CustomRenderTypes;
 import com.pasterdream.pasterdreammod.world.entity.TrailArrowEntity;
 import net.minecraft.client.Minecraft;
@@ -63,7 +64,7 @@ public final class ArrowTrailRenderer {
             return;
         }
         ClientLevel level = Minecraft.getInstance().level;
-        if (level == null) {
+        if (level == null || !PasterDreamClientConfig.CUSTOM_ARROW_TRAILS.get()) {
             SNAPSHOTS.clear();
             return;
         }
@@ -109,7 +110,7 @@ public final class ArrowTrailRenderer {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.level == null || SNAPSHOTS.isEmpty()) {
+        if (minecraft.level == null || SNAPSHOTS.isEmpty() || !PasterDreamClientConfig.CUSTOM_ARROW_TRAILS.get()) {
             return;
         }
 
