@@ -16,11 +16,15 @@ public abstract class ItemContainerMenu<T extends ItemContainerBlockEntity> exte
 
     public ItemContainerMenu(MenuType<?> type, int id, Inventory playerInventory, T blockEntity)
     {
+        this(type, id, playerInventory, blockEntity, blockEntity.getItemHandler());
+    }
+
+    protected ItemContainerMenu(MenuType<?> type, int id, Inventory playerInventory, T blockEntity, IItemHandler handler)
+    {
         super(type, id);
         this.blockEntity = blockEntity;
         this.playerInventory = playerInventory;
 
-        IItemHandler handler = blockEntity.getItemHandler();
         addContainerSlot(handler);
         addPlayerInventory(getPlayerInventoryX(), getPlayerInventoryY());
     }

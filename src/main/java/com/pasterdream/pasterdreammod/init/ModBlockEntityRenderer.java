@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.init;
 
+import com.pasterdream.pasterdreammod.client.renderer.CrateTrimRenderer;
 import com.pasterdream.pasterdreammod.world.block.aaroncoseye.AaroncosEyeTileRenderer;
 import com.pasterdream.pasterdreammod.world.block.aaroncoshandchest.AaroncosHandChestTileRenderer;
 import com.pasterdream.pasterdreammod.world.block.itemcontainer.crate.shadowchest.ShadowChestBlockEntityRenderer;
@@ -51,6 +52,8 @@ public class ModBlockEntityRenderer
         event.registerBlockEntityRenderer(ModBlockEntities.UUZ_DOLL.get(), UUZDollBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DREAM_CAULDRON.get(), DreamCauldronBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DYEDREAM_CHEST.get(), DyedreamChestRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.WIND_MOOR_CRATE.get(), context -> CrateTrimRenderer.WIND_MOOR_CRATE::render);
+        event.registerBlockEntityRenderer(ModBlockEntities.PICNIC_BASKET.get(), context -> CrateTrimRenderer.PICNIC_BASKET::render);
         event.registerBlockEntityRenderer(ModBlockEntities.SHADOW_CHEST.get(), ShadowChestBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.THE_ENDLESS_BOOK_OF_DREAM_SEEKERS.get(), TheEndlessBookOfDreamSeekersBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BIRDS_NEST.get(), BirdsNestBlockEntityRenderer::new);

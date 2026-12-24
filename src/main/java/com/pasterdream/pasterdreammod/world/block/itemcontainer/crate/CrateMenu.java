@@ -5,12 +5,14 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.SlotItemHandler;
+import net.minecraftforge.items.wrapper.InvWrapper;
+import net.minecraft.world.inventory.Slot;
 
 public abstract class CrateMenu<T extends CrateBlockEntity> extends ItemContainerMenu<T>
 {
-    public CrateMenu(MenuType<?> type, int id, Inventory playerInventory, T blockEntity)
+    public CrateMenu(MenuType<?> type, int id, Inventory playerInventory, T blockEntity, IItemHandler handler)
     {
-        super(type, id, playerInventory, blockEntity);
+        super(type, id, playerInventory, blockEntity, handler);
     }
 
     public int getPlayerInventoryX()
@@ -29,7 +31,13 @@ public abstract class CrateMenu<T extends CrateBlockEntity> extends ItemContaine
         {
             for (int j = 0; j < 5; j++)
             {
-                addSlot(new SlotItemHandler(handler, i * 5 + j, 40 + j * 18, 20 + i * 18));
+                int index = i * 5 + j;
+                int x = 40 + j * 18;
+                int y = 20 + i * 18;
+                // 原版 Slot 会将原地堆叠变更同步到 Lootr 的 SavedData。
+                addSlot(handler instanceof InvWrapper wrapper
+                        ? new Slot(wrapper.getInv(), index, x, y)
+                        : new SlotItemHandler(handler, index, x, y));
             }
         }
     }
