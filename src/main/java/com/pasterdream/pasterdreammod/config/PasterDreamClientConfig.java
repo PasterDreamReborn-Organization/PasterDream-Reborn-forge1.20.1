@@ -39,6 +39,9 @@ public class PasterDreamClientConfig {
     public static final ForgeConfigSpec.BooleanValue DIMENSION_LOADING_SCREEN = BUILDER
             .comment("进入帕斯特之梦的四个维度，或从梦境返回主世界时使用专属加载页面。关闭后恢复原版页面。")
             .define("dimension_loading_screen", true);
+    public static final ForgeConfigSpec.BooleanValue DIMENSION_LOADING_SCREEN_ON_WORLD_LOAD = BUILDER
+            .comment("打开上次在梦境中退出的单人存档时使用专属加载页面，默认开启。需开启 dimension_loading_screen，关闭此项不影响游戏内跨维度传送。")
+            .define("dimension_loading_screen_on_world_load", true);
     public static final ForgeConfigSpec.BooleanValue DIMENSION_LOADING_TIPS = BUILDER
             .comment("在专属加载页面的标题下方居中显示提示，默认开启。关闭提示不影响背景和标题动画。")
             .define("dimension_loading_tips", true);
