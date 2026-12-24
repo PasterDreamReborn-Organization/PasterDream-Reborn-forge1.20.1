@@ -3330,7 +3330,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tip.pasterdream.bat_command", "/kill @e[type=minecraft:bat]");
         add("tip.pasterdream.white_fox_pesticide", "白狐牌杀虫剂，专业消杀小精灵，海鸥和各种出生1000年！");
         add("tip.pasterdream.pink_slime", "你看这个粉红史莱姆……欸你有看见它吗？我看不见。");
-        add("tip.pasterdream.pink_sheep", "方块人可以梦到粉红羊吗？");
+        add("tip.pasterdream.pink_sheep", "方块人会梦见粉红羊吗？");
 
         // 梦境短句
         add("tip.pasterdream.fall_into_dreams", "人类坠入梦境。");

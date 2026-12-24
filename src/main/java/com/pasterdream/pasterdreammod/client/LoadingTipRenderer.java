@@ -34,6 +34,7 @@ public class LoadingTipRenderer {
     private static final int LINE_HEIGHT = 10;
     private static String currentTip = "";
     private static DimensionLoadingRenderer dimensionRenderer;
+    private static boolean joiningSingleplayerWorld;
     private static final Random RANDOM = new Random();
 
     private static final Set<Class<? extends Screen>> LOADING_SCREENS = Set.of(
@@ -47,10 +48,15 @@ public class LoadingTipRenderer {
             "menu.savingLevel"
     );
 
+    private static boolean useSavedWorldTheme() {
+        return PasterDreamClientConfig.DIMENSION_LOADING_SCREEN.get()
+                && PasterDreamClientConfig.DIMENSION_LOADING_SCREEN_ON_WORLD_LOAD.get();
+    }
+
     public static void prepareWorldLoad(String levelId) {
         currentTip = "";
         dimensionRenderer = null;
-        if (!PasterDreamClientConfig.DIMENSION_LOADING_SCREEN.get()) return;
+        if (!useSavedWorldTheme()) return;
         var directory = Minecraft.getInstance().getLevelSource().getBaseDir().resolve(levelId);
         dimensionRenderer = DimensionLoadingRenderer.forDimension(SavedPlayerDimension.read(directory), null);
     }
@@ -60,6 +66,8 @@ public class LoadingTipRenderer {
         if (event.getScreen().getClass() != ProgressScreen.class) return;
         // 在旧界面关闭后、首帧之前识别回程，即使首帧被覆盖也不会丢失来源维度。
         Minecraft minecraft = Minecraft.getInstance();
+        // 首次加入时还没有旧世界，记到接收地形结束，避免按实际维度重新启用已关闭的读档主题。
+        joiningSingleplayerWorld = minecraft.level == null && minecraft.hasSingleplayerServer();
         if (minecraft.level != null) {
             dimensionRenderer = DimensionLoadingRenderer.forTransition(minecraft.level, minecraft.getConnection());
         }
@@ -70,7 +78,7 @@ public class LoadingTipRenderer {
         if (!(event.getNewScreen() instanceof LevelLoadingScreen)) return;
         // 此时原版已读取并升级存档。重新核对实际玩家数据，也覆盖快速启动、备份恢复等入口。
         IntegratedServer server = Minecraft.getInstance().getSingleplayerServer();
-        if (server == null || !PasterDreamClientConfig.DIMENSION_LOADING_SCREEN.get()) {
+        if (server == null || !useSavedWorldTheme()) {
             dimensionRenderer = null;
             return;
         }
@@ -81,7 +89,8 @@ public class LoadingTipRenderer {
     @SubscribeEvent
     public static void onScreenRenderPre(ScreenEvent.Render.Pre event) {
         Screen screen = event.getScreen();
-        dimensionRenderer = DimensionLoadingRenderer.forScreen(screen, dimensionRenderer);
+        dimensionRenderer = joiningSingleplayerWorld && !useSavedWorldTheme()
+                ? null : DimensionLoadingRenderer.forScreen(screen, dimensionRenderer);
         if (dimensionRenderer != null) {
             event.setCanceled(true);
             List<FormattedCharSequence> tips = PasterDreamClientConfig.DIMENSION_LOADING_TIPS.get()
@@ -93,6 +102,7 @@ public class LoadingTipRenderer {
     @SubscribeEvent
     public static void onScreenClosing(ScreenEvent.Closing event) {
         if (event.getScreen() instanceof ReceivingLevelScreen) {
+            joiningSingleplayerWorld = false;
             dimensionRenderer = null;
             currentTip = "";
         }

@@ -62,7 +62,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 - 主题进度条与等待动画见 `client/LoadingProgressBar.java`。专用材质 `textures/gui/loading_progress.png` 按枚举中的纵向偏移选取主题，左右端饰由 `PasterDreamClientConfig.DIMENSION_LOADING_BAR_STYLE` 选择（`dimension_loading_bar_style`），中段平铺。调整标题色时同步核对对应材质。条身上方的原版状态文字见 `DimensionLoadingRenderer.loadingMessage`。进度来源和显示阶段见 [架构规范](../../../document/rule/program/架构规范.md#客户端分离)。
 - 梦境回主世界的 `REALITY` 主题由 `LoadingTipRenderer.onScreenInit` 和 `DimensionLoadingRenderer.forTransition` 选择，背景配置为 `reality_background`。不要把主世界登记为普通目标主题，详见 [架构规范](../../../document/rule/program/架构规范.md#客户端分离)。
 - `loading_gui_tips` 控制普通页面提示，`loading_gui_tips_position` 指定四角位置（默认 `BOTTOM_LEFT`）。`dimension_loading_tips` 独立控制专属页面标题下的居中提示。
-- 单人读档首屏见 `mixin/WorldListEntryMixin.java`、`client/SavedPlayerDimension.java` 和 `LoadingTipRenderer.onScreenOpening`。各阶段的维度来源见 [架构规范](../../../document/rule/program/架构规范.md)「客户端分离」。
+- 单人读档开关 `dimension_loading_screen_on_world_load` 见 `LoadingTipRenderer.useSavedWorldTheme`。首屏预读见 `mixin/WorldListEntryMixin.java` 和 `client/SavedPlayerDimension.java`，准备区块和接收地形见 `LoadingTipRenderer.onScreenOpening`、`onScreenInit` 和 `onScreenRenderPre`。各阶段的维度来源见 [架构规范](../../../document/rule/program/架构规范.md#客户端分离)。
 - `PasterDreamTipsManager.java` 维护默认提示的 `tip.pasterdream.*` 键。正文和标题通过两个语言 Provider 生成，由 `client/LoadingTipRenderer.java` 按客户端语言解析。
 - `PasterDreamTips.add(String)` 接受翻译键或纯文本。未找到对应翻译时显示传入的字符串。`getDefaultTips()` 返回默认提示的翻译键。
 
