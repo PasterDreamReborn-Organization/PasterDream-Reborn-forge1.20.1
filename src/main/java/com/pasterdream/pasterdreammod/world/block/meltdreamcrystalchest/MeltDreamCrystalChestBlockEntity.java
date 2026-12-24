@@ -51,6 +51,7 @@ import java.util.*;
 
 public class MeltDreamCrystalChestBlockEntity extends BlockEntity implements GeoBlockEntity, AnimatableSync
 {
+    private static final int CLOSE_TICKS = 13;
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private ListTag lootTablesNbt = new ListTag();
     private int animationState = 0; //0:关闭,1:普通,2:稀有,3:传奇
@@ -62,6 +63,10 @@ public class MeltDreamCrystalChestBlockEntity extends BlockEntity implements Geo
     public MeltDreamCrystalChestBlockEntity(BlockPos pos, BlockState state)
     {
         super(ModBlockEntities.MELT_DREAM_CRYSTAL_CHEST.get(), pos, state);
+        if (isClosing())
+        {
+            totalTicks = CLOSE_TICKS;
+        }
     }
 
     public record LootTableEntry(String lootTable, int weight, float luckMultiplier, int quality) {}
@@ -103,6 +108,11 @@ public class MeltDreamCrystalChestBlockEntity extends BlockEntity implements Geo
         tag.put("LootTables", lootTablesNbt);
     }
 
+    public boolean isClosing()
+    {
+        return getBlockState().getValue(MeltDreamCrystalChestBlock.CLOSING);
+    }
+
     public void setLootTablesNbt(ListTag list)
     {
         lootTablesNbt = list.copy();
@@ -123,7 +133,7 @@ public class MeltDreamCrystalChestBlockEntity extends BlockEntity implements Geo
 
     public void openChest(ServerPlayer player)
     {
-        if (animationState != 0)
+        if (isClosing() || animationState != 0)
         {   //已打开
             return;
         }
@@ -173,6 +183,16 @@ public class MeltDreamCrystalChestBlockEntity extends BlockEntity implements Geo
     {
         if (level.isClientSide)
         {
+            return;
+        }
+
+        if (blockEntity.isClosing())
+        {
+            if (--blockEntity.totalTicks <= 0)
+            {
+                level.setBlockAndUpdate(blockPosition, blockState.setValue(MeltDreamCrystalChestBlock.CLOSING, false));
+                blockEntity.setChanged();
+            }
             return;
         }
 
@@ -441,14 +461,18 @@ public class MeltDreamCrystalChestBlockEntity extends BlockEntity implements Geo
     {
         AnimationController<MeltDreamCrystalChestBlockEntity> controller = state.getController();
 
-        if(animationState == 0)
+        if (isClosing())
+        {
+            controller.setAnimation(RawAnimation.begin().thenPlay("4"));
+        }
+        else if (animationState == 0)
         {
             controller.setAnimation(RawAnimation.begin().thenLoop("0"));
         }
-            else
-            {
-                controller.setAnimation(RawAnimation.begin().thenPlay(String.valueOf(animationState)));
-            }
+        else
+        {
+            controller.setAnimation(RawAnimation.begin().thenPlay(String.valueOf(animationState)));
+        }
 
         return PlayState.CONTINUE;
     }

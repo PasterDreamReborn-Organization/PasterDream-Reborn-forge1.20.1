@@ -9,7 +9,9 @@ public class MeltDreamCrystalChestBlockModel extends GeoModel<MeltDreamCrystalCh
     @Override
     public ResourceLocation getModelResource(MeltDreamCrystalChestBlockEntity animatable)
     {
-        return ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "geo/melt_dream_crystal_chest.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, animatable.isClosing()
+                ? "geo/opened_melt_dream_crystal_chest.geo.json"
+                : "geo/melt_dream_crystal_chest.geo.json");
     }
 
     @Override

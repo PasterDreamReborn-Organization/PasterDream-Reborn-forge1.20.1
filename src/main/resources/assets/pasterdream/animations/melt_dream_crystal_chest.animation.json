@@ -4,6 +4,23 @@
 		"0": {
 			"loop": true
 		},
+		"4": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 0.64,
+			"bones": {
+				"group2": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.64": {
+							"vector": [80, 0, 0],
+							"easing": "easeInOutSine"
+						}
+					}
+				}
+			}
+		},
 		"1": {
 			"loop": "hold_on_last_frame",
 			"animation_length": 3.52,
