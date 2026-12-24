@@ -129,7 +129,9 @@ public class MeltDreamCrystalChestResetToolItem extends Item
 
                 Direction facing = state.getValue(MeltDreamCrystalChestBlock.FACING);
 
-                BlockState blockState = ModBlocks.MELT_DREAM_CRYSTAL_CHEST.get().defaultBlockState().setValue(MeltDreamCrystalChestBlock.FACING, facing);
+                BlockState blockState = ModBlocks.MELT_DREAM_CRYSTAL_CHEST.get().defaultBlockState()
+                        .setValue(MeltDreamCrystalChestBlock.FACING, facing)
+                        .setValue(MeltDreamCrystalChestBlock.CLOSING, true);
                 level.setBlock(pos, blockState, 3);
 
                 BlockEntity blockEntity = level.getBlockEntity(pos);

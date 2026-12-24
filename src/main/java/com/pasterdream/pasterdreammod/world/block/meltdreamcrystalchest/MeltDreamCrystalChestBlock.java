@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -27,9 +29,19 @@ import org.jetbrains.annotations.Nullable;
 
 public class MeltDreamCrystalChestBlock extends HorizontalDirectionalGeckolibBaseEntityBlock
 {
+    public static final BooleanProperty CLOSING = BooleanProperty.create("closing");
+
     public MeltDreamCrystalChestBlock(Properties properties)
     {
         super(properties);
+        registerDefaultState(defaultBlockState().setValue(CLOSING, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
+        super.createBlockStateDefinition(builder);
+        builder.add(CLOSING);
     }
 
     @Nullable
@@ -47,7 +59,7 @@ public class MeltDreamCrystalChestBlock extends HorizontalDirectionalGeckolibBas
 
     @Override
     public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
-        if (world.getBlockEntity(pos) instanceof MeltDreamCrystalChestBlockEntity chest && chest.getAnimationState() != 0) {
+        if (world.getBlockEntity(pos) instanceof MeltDreamCrystalChestBlockEntity chest && (chest.isClosing() || chest.getAnimationState() != 0)) {
             return;
         }
         for (int l = 0; l < 2; ++l) {
