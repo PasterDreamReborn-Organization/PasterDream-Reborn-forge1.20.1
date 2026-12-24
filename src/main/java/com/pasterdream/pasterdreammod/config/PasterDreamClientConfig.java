@@ -12,6 +12,10 @@ public class PasterDreamClientConfig {
 
     private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
 
+    public static final ForgeConfigSpec.BooleanValue CUSTOM_ARROW_TRAILS = BUILDER
+            .comment("显示自定义箭矢的拖尾，默认开启。关闭后仍保留箭矢自身的粒子效果。")
+            .define("custom_arrow_trails", true);
+
     public static final ForgeConfigSpec.ConfigValue<Boolean> LOADING_GUI_TIPS = BUILDER
             .comment("在普通加载页面的角落显示提示，默认开启。")
             .define("loading_gui_tips", true);

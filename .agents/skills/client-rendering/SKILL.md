@@ -105,6 +105,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 | 动画文件 | `assets/pasterdream/animations/` |
 | 模型 | `client/model/` |
 | 渲染器 | `client/renderer/` |
+| 自定义箭矢拖尾 | `world/entity/TrailArrowEntity.java` 采样，`client/ArrowTrailRenderer.java` 绘制，开关见 `PasterDreamClientConfig.CUSTOM_ARROW_TRAILS` |
 | 泰拉剑气刀光与光影兼容 | `client/renderer/TerraswordWaveRenderer.java` + `helper/renderhelper/CustomRenderTypes.java`（见[易犯错误记录](../../../document/rule/program/易犯错误记录.md)「光影下的半透明发光实体渲染」） |
 | GUI 渲染辅助 | `helper/renderhelper/` |
 | GUI 组件 | `component/` |

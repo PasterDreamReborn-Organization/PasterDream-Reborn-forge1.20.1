@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.world.entity;
 
+import com.pasterdream.pasterdreammod.config.PasterDreamClientConfig;
 import com.pasterdream.pasterdreammod.world.entity.arrows.behavior.ArrowBehavior;
 import com.pasterdream.pasterdreammod.world.entity.arrows.behavior.ArrowBehaviors;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -126,6 +127,10 @@ public abstract class TrailArrowEntity extends Arrow {
 
     /** 每 tick 采样：落地后停止增长并延时清空，飞行中按点数上限保留。 */
     private void updateClientTrail() {
+        if (!PasterDreamClientConfig.CUSTOM_ARROW_TRAILS.get()) {
+            this.clientTrail.clear();
+            return;
+        }
         if (this.inGround) {
             if (this.inGroundTime > GROUND_TRAIL_LIFETIME) {
                 this.clientTrail.clear();
