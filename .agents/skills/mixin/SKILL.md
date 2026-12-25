@@ -20,6 +20,8 @@ description: 评估或修改针对原版或其他模组的 Mixin 注入，排查
 
 ---
 
+- 暮影之笼的定位命令见 `LocateCommandMixin.java`，坐标来源见 [worldgen](../worldgen/SKILL.md) 的 `TwilightLanternPlacedData`。
+
 ## 实现步骤
 
 1. 从项目对应版本的源码或依赖字节码核对目标方法签名、调用链与可注入点。若有 minecraft-dev-mcp，可用 `analyze_mixin` / `search_minecraft_code` 辅助定位。
