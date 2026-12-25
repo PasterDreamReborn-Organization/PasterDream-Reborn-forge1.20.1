@@ -1,5 +1,7 @@
 # PasterDream: Reborn
 
+> **April Fools' 2027** · This branch is mostly for jokes. Removed items and blocks might return, and some familiar bugs might be back on purpose. We may also try out ideas for future releases here. [Design notes in Chinese](document/design/2027愚人节特别版.md)
+
 [![Visits](https://starry-trace-sky-moe-counter.vercel.app/get/@PasterDream-Reborn?theme=rule34)](https://github.com/PasterDreamReborn-Organization/PasterDream-Reborn-forge1.20.1)
 
 ![Language](https://img.shields.io/badge/Language-Java_17-blue.svg?style=for-the-badge)

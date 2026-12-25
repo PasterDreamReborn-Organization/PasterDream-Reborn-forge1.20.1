@@ -1,5 +1,7 @@
 # 帕斯特之梦: 重生
 
+> **2027 愚人节特别版** · 这个分支主要用来整活。删掉的物品和方块可能回归，修过的 Bug 也可能是我们特意加回来的。部分新玩法会在这里试水，是否进入正式版另行评估。[查看特别版策划](document/design/2027愚人节特别版.md)
+
 ![访问次数](https://starry-trace-sky-moe-counter.vercel.app/get/@PasterDream-Reborn?theme=rule34)
 
 ![编程语言](https://img.shields.io/badge/编程语言-Java_17-blue.svg?style=for-the-badge)
