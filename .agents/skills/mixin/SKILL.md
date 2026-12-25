@@ -20,6 +20,8 @@ description: 评估或修改针对原版或其他模组的 Mixin 注入，排查
 
 ---
 
+- 暮影之笼的定位命令见 `LocateCommandMixin.java`，坐标来源见 [worldgen](../worldgen/SKILL.md) 的 `TwilightLanternPlacedData`。
+
 ## 实现步骤
 
 1. 从项目对应版本的源码或依赖字节码核对目标方法签名、调用链与可注入点。若有 minecraft-dev-mcp，可用 `analyze_mixin` / `search_minecraft_code` 辅助定位。
@@ -36,6 +38,7 @@ description: 评估或修改针对原版或其他模组的 Mixin 注入，排查
 |------|------|
 | Mixin 注入类 | `src/main/java/com/pasterdream/pasterdreammod/mixin/` |
 | Mixin 配置 | `src/main/resources/pasterdream.mixins.json` |
+| 亚伦柯斯竞技场天空与云 | `LevelRendererMixin`，雾色和黑雨见 [客户端渲染](../client-rendering/SKILL.md#文件速查) |
 | 单人读档首屏 | `WorldListEntryMixin` → [客户端加载提示](../client-rendering/SKILL.md#加载界面提示) |
 | MixinExtras 依赖/打包 | `build.gradle`（`jarJar`，0.5.5；发布默认 jar 即含 `META-INF/jarjar/mixinextras-forge-0.5.5.jar`，纯包为 `-slim`） |
 | 规范文档 | `document/rule/program/架构规范.md` |

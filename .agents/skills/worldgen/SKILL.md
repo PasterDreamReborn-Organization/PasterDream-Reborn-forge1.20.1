@@ -75,6 +75,7 @@ TeleportHelper.resendActiveEffects(player); // helper/TeleportHelper.java
 | 结构 Provider | `worldgen/structures/` |
 | 世界生成 datagen | `datagen/common/ModWorldGenProvider.java` |
 | 结构生成辅助 | `helper/structuregenerate/` |
+| 暮影之笼选址与存档 | `event/ModWorldGenEvents.java` → `findRoofPlacementY`、`TwilightLanternPlacedData`，定位见 `mixin/LocateCommandMixin.java` |
 | 结构生成事件 | `event/ModWorldGenEvents.java` |
 | 跨维度传送补发效果 | `helper/TeleportHelper.java` |
 
