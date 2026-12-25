@@ -8,9 +8,6 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -37,9 +34,6 @@ import java.util.List;
 
 public class AaroncosRightHandEntity extends AbstractAaroncosEntity
 {
-    public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(AaroncosRightHandEntity.class, EntityDataSerializers.STRING);
-    public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(AaroncosRightHandEntity.class, EntityDataSerializers.STRING);
-
     private SkillType activeSkill = SkillType.NONE;
 
     // 可调参数
