@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "jeed"
+    }
+  ],
   "type": "jeed:effect_provider",
   "effect": "pasterdream:highly_toxic",
   "providers": [

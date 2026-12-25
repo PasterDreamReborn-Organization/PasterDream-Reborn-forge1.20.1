@@ -212,3 +212,16 @@ tasks.register('checkItemIds', Exec) {
 tasks.named('check').configure {
     dependsOn 'checkItemIds'
 }
+
+// 限伤计算只依赖纯 Java 类，验证时不启动游戏或加载 Forge。
+tasks.register('checkBossDamage', JavaExec) {
+    group = 'verification'
+    description = '校验 BOSS 软硬上限、爆发额度、恢复及嵌套伤害结算'
+    dependsOn 'testClasses'
+    classpath = files(sourceSets.test.output.classesDirs, sourceSets.main.output.classesDirs)
+    mainClass = 'com.pasterdream.pasterdreammod.helper.BossDamageLimiterTest'
+}
+
+tasks.named('check').configure {
+    dependsOn 'checkBossDamage'
+}

@@ -55,6 +55,7 @@ description: 调整或排查暗影难度分级、玩家覆盖、gamerule、暗�
 | 属性缩放 | `event/ModMobSpawnEvents.java` |
 | 战利品加成 | `event/ModMobDrops.java` |
 | BOSS 奖励箱掉落加成 | `world/block/aaroncoshandchest/AaroncosHandChestTileEntity.java` |
+| BOSS 单次限伤 | `ShadowDifficultyHelper.getBossDamageCapMultiplier()`，见[独立倍率与档位](../../../document/rule/program/暗影难度系统.md#boss-限伤倍率) |
 | 低理智刷怪 | `event/LowSanSpawnHandler.java` |
 | 难度命令 | `command/san/ShadowDifficulty.java` |
 | 低 SAN 视觉命令 | `command/san/LowSanEffect.java` |
