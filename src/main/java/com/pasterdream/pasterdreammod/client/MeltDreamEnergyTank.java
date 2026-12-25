@@ -13,10 +13,9 @@ public class MeltDreamEnergyTank
 {
     private static final int BAR_WIDTH = 72;
     private static final int BAR_HEIGHT = 12;
-    private static final int CHANGE_DISPLAY_TICKS = 120;
 
     private static double lastValue = -1;
-    private static int changeTimer = 0;
+    private static int lastChangeTick;
 
     public static final IGuiOverlay MELT_DREAM_ENERGY_TANK = (gui, guiGraphics, partialTick, width, height) ->
     {
@@ -34,16 +33,15 @@ public class MeltDreamEnergyTank
             }
             if (max == 0) return;
 
-            if (Math.abs(value - lastValue) > 0.001) {
+            if (player.tickCount < lastChangeTick || Math.abs(value - lastValue) > 0.001) {
                 lastValue = value;
-                changeTimer = CHANGE_DISPLAY_TICKS;
-            } else if (changeTimer > 0) {
-                changeTimer--;
+                lastChangeTick = player.tickCount;
             }
 
             boolean sneaking = player.isShiftKeyDown();
             boolean visible = PasterDreamClientConfig.meltDreamEnergyBarAlwaysShow
-                    || (PasterDreamClientConfig.meltDreamEnergyBarShowOnChange && changeTimer > 0)
+                    || (PasterDreamClientConfig.meltDreamEnergyBarShowOnChange
+                    && player.tickCount - lastChangeTick < PasterDreamClientConfig.meltDreamEnergyBarChangeDisplayTicks)
                     || (PasterDreamClientConfig.meltDreamEnergyBarShowOnSneak && sneaking);
 
             if (!visible) return;

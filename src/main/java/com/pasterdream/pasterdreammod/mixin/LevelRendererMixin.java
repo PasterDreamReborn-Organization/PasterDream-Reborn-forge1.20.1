@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
+import com.pasterdream.pasterdreammod.world.dimension.AaroncosArenaWorldDimension;
 import com.pasterdream.pasterdreammod.world.dimension.LampShadowDimension;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -49,6 +50,14 @@ public class LevelRendererMixin
     {
         if (Minecraft.getInstance().level == null)
         {
+            return;
+        }
+
+        // 保留竞技场雾色清屏背景，避免回退到主世界天空。
+        if (Minecraft.getInstance().level.dimension().equals(AaroncosArenaWorldDimension.AARONCOS_ARENA_WORLD))
+        {
+            setupFog.run();
+            ci.cancel();
             return;
         }
 
@@ -99,9 +108,11 @@ public class LevelRendererMixin
     }
 
     @Inject(method = "renderClouds", at = @At("HEAD"), cancellable = true)
-    private void pasterdream$cancelWindJourneyClouds(PoseStack poseStack, Matrix4f projectionMatrix, float partialTick, double camX, double camY, double camZ, CallbackInfo ci)
+    private void pasterdream$cancelDimensionClouds(PoseStack poseStack, Matrix4f projectionMatrix, float partialTick, double camX, double camY, double camZ, CallbackInfo ci)
     {
-        if (Minecraft.getInstance().level != null && Minecraft.getInstance().level.dimension().location().equals(ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "wind_journey_world")))
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level != null && (level.dimension().equals(AaroncosArenaWorldDimension.AARONCOS_ARENA_WORLD)
+                || level.dimension().location().equals(ResourceLocation.fromNamespaceAndPath(PasterDreamMod.MOD_ID, "wind_journey_world"))))
         {
             ci.cancel();
         }

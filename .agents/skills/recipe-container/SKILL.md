@@ -101,6 +101,7 @@ description: 新增、调整或排查合成与加工配方、工艺方块、容�
 | 配方 datagen | `datagen/common/ModRecipesProvider.java` |
 | 配方工具 | `datagen/util/RecipeHelpers.java` |
 | JEI 插件 | `compat/jei/ModJEIPlugin.java` |
+| JEED 效果来源配方 | `src/main/resources/data/jeed/recipes/`，见[可选模组的加载条件](../../../document/rule/program/易犯错误记录.md#可选模组的配方类型未注册) |
 | JEI 信息页登记 | `compat/jei/info/ModJEIInfoRegistry.java` |
 
 ---

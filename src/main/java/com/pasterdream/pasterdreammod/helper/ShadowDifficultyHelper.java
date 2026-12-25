@@ -77,6 +77,11 @@ public final class ShadowDifficultyHelper {
         return getDifficulty(entity.level());
     }
 
+    /** 仅调整单次软硬上限，独立于暗影生物的攻击倍率。 */
+    public static float getBossDamageCapMultiplier(LivingEntity boss) {
+        return (float) getValue(Config.bossDamageCapMultipliers, getDifficultyContext(boss), 1.0);
+    }
+
     // ===== 每玩家覆盖管理 =====
 
     /** 设置玩家的暗影难度覆盖 */

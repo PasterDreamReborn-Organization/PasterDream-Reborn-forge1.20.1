@@ -105,6 +105,10 @@ public class PasterDreamClientConfig {
             .comment("融梦能量条：数值变化时显示（仅 alwaysShow=false 时生效），默认 true")
             .define("meltDreamEnergyBarShowOnChange", true);
 
+    private static final ForgeConfigSpec.IntValue MELT_DREAM_ENERGY_BAR_CHANGE_DISPLAY_TICKS = BUILDER
+            .comment("融梦能量条数值变化后的显示时长（tick），默认 100（5 秒），再次变化时重新计时")
+            .defineInRange("meltDreamEnergyBarChangeDisplayTicks", 100, 1, Integer.MAX_VALUE);
+
     private static final ForgeConfigSpec.BooleanValue MELT_DREAM_ENERGY_BAR_SHOW_ON_SNEAK = BUILDER
             .comment("融梦能量条：蹲下时显示（仅 alwaysShow=false 时生效），默认 true")
             .define("meltDreamEnergyBarShowOnSneak", true);
@@ -229,6 +233,7 @@ public class PasterDreamClientConfig {
     public static boolean meltDreamEnergyBarShowInSpectator;
     public static boolean meltDreamEnergyBarAlwaysShow;
     public static boolean meltDreamEnergyBarShowOnChange;
+    public static int meltDreamEnergyBarChangeDisplayTicks;
     public static boolean meltDreamEnergyBarShowOnSneak;
     public static int sanBarXFromRight;
     public static int sanBarYFromBottom;
@@ -274,6 +279,7 @@ public class PasterDreamClientConfig {
         meltDreamEnergyBarShowInSpectator = MELT_DREAM_ENERGY_BAR_SHOW_IN_SPECTATOR.get();
         meltDreamEnergyBarAlwaysShow = MELT_DREAM_ENERGY_BAR_ALWAYS_SHOW.get();
         meltDreamEnergyBarShowOnChange = MELT_DREAM_ENERGY_BAR_SHOW_ON_CHANGE.get();
+        meltDreamEnergyBarChangeDisplayTicks = MELT_DREAM_ENERGY_BAR_CHANGE_DISPLAY_TICKS.get();
         meltDreamEnergyBarShowOnSneak = MELT_DREAM_ENERGY_BAR_SHOW_ON_SNEAK.get();
         sanBarXFromRight = SAN_BAR_X_FROM_RIGHT.get();
         sanBarYFromBottom = SAN_BAR_Y_FROM_BOTTOM.get();

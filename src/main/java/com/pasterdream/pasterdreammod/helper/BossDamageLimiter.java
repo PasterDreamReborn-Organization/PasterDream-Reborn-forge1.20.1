@@ -1,105 +1,93 @@
 package com.pasterdream.pasterdreammod.helper;
 
-import com.pasterdream.pasterdreammod.Config;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.LivingEntity;
-
 /**
- * BOSS 三层限伤系统：单发上限 + 距离衰减 + DPS 桶。
- * 参考 Cataclysm 设计。每个实例绑定一个 {@link BossLimitProfile}，
- * 运行期实时读取 {@link Config#getBossLimitValues(BossLimitProfile)}。
+ * 每只 BOSS 持有一个实例。只在尝试受击时恢复额度，不需要逐 tick 更新。
+ * 同一实体的追加伤害可能在外层 LivingHurtEvent 中再次进入 hurt。
  */
-public class BossDamageLimiter {
+public final class BossDamageLimiter {
     private final BossLimitProfile profile;
-    private float damageBucket;
+    private double spent;
+    private long lastTick;
+    private Hit current;
 
     public BossDamageLimiter(BossLimitProfile profile) {
         this.profile = profile;
     }
 
-    /** 每 tick 衰减 DPS 桶 */
-    public void tick() {
-        BossLimitValues v = Config.getBossLimitValues(profile);
-        if (v.damageCapEnabled() && v.dpsCapEnabled() && damageBucket > 0) {
-            damageBucket = Math.max(0, damageBucket - v.dpsCap() / 20f);
-        }
+    public BossLimitProfile profile() {
+        return profile;
     }
 
-    /**
-     * 对传入伤害应用三层限伤（每一层均受配置开关控制）。
-     * @return 修改后的伤害值，-1 表示免疫（距离过远）
-     */
-    public float limit(LivingEntity self, DamageSource source, float amount) {
-        // 仅 /kill 等绕过限伤
-        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))
-            return amount;
-
-        BossLimitValues v = Config.getBossLimitValues(profile);
-        boolean singleHitEnabled = v.damageCapEnabled();
-        boolean dpsEnabled = singleHitEnabled && v.dpsCapEnabled();
-        boolean rangeEnabled = v.rangeCapEnabled();
-
-        float effectiveCap = getEffectiveCap(self, v);
-
-        // 第一层：单发上限
-        if (singleHitEnabled) {
-            amount = Math.min(amount, effectiveCap);
+    /** 只做预检。真正的额度要等护甲、抗性、吸收和追加伤害都结算后再确定。 */
+    public boolean begin(BossLimitValues values, long tick, float scale, float rangeFactor) {
+        if (!(rangeFactor > 0)) return false;
+        if (values.dpsCapEnabled()) {
+            long elapsed = Math.max(0L, tick - lastTick);
+            spent = Math.max(0, Math.min(spent, values.burstCapacity()) - elapsed * values.dpsCap() / 20.0);
+            lastTick = tick;
+            if (spent >= values.burstCapacity()) return false;
+        } else {
+            spent = 0;
         }
+        current = new Hit(current, values, scale, rangeFactor);
+        return true;
+    }
 
-        // 第二层：距离衰减
-        if (rangeEnabled && source.getEntity() != null) {
-            double distSqr = self.distanceToSqr(source.getEntity());
-            double limitSqr = v.rangeCap() * v.rangeCap();
-            double maxLimit = v.rangeCap() * 1.5;
-            double maxLimitSqr = maxLimit * maxLimit;
+    public float beforeArmor(float amount) {
+        if (current == null) return amount;
+        return current.values.beforeArmor(amount, current.scale, current.rangeFactor);
+    }
 
-            if (distSqr >= maxLimitSqr)
-                return -1;
-            if (distSqr > limitSqr) {
-                double distance = Math.sqrt(distSqr);
-                float multiplier = (float) ((maxLimit - distance) / (maxLimit - v.rangeCap()));
-                amount *= multiplier;
-                if (amount <= 0)
-                    return -1;
-            }
-        }
-
-        // 第三层：DPS 桶
-        if (dpsEnabled) {
-            float projected = damageBucket + amount;
-            if (projected > effectiveCap) {
-                float roomLeft = effectiveCap - damageBucket;
-                if (roomLeft > 0) {
-                    amount = roomLeft;
-                    damageBucket = effectiveCap;
-                } else {
-                    amount = 0.1f;
-                }
+    /** 在 LivingDamageEvent 末尾预留额度，避免后续嵌套命中重复使用。 */
+    public float limitFinal(float amount, float health) {
+        if (current == null) return amount;
+        if (!(amount > 0)) return 0;
+        BossLimitValues values = current.values;
+        if (values.damageCapEnabled()) amount = Math.min(amount, values.damageCap() * current.scale);
+        if (values.dpsCapEnabled()) {
+            double room = Math.max(0, values.burstCapacity() - spent);
+            if (amount >= (float) room) {
+                amount = (float) room;
+                spent = values.burstCapacity();
             } else {
-                damageBucket += amount;
+                spent += amount;
             }
         }
-
+        current.reserved = amount;
+        current.healthBefore = health;
         return amount;
     }
 
-    /** 回滚桶状态（hurt 失败时调用） */
-    public void rollback(float prevBucket) {
-        this.damageBucket = prevBucket;
-    }
-
-    public float getDamageBucket() {
-        return damageBucket;
-    }
-
-    private float getEffectiveCap(LivingEntity self, BossLimitValues v) {
-        if (v.shadowDifficultyAffectsDamageCap()) {
-            int tier = ShadowDifficultyHelper.getDifficultyContext(self);
-            double atkMult = ShadowDifficultyHelper.getAttackMultiplier(tier);
-            if (atkMult > 0)
-                return (float) (v.damageCap() / atkMult);
+    /** 与成功的 begin 配对。取消、免疫、过量伤害均只按本次实际扣血记账。 */
+    public boolean finish(float health) {
+        Hit hit = current;
+        current = hit.parent;
+        float lost = Math.max(0, hit.healthBefore - health - hit.nestedLoss);
+        float actual = Math.min(hit.reserved, lost);
+        // float 生命值相减会损失精度，避免几百万分之一点的余额让耗尽判定失效。
+        if (hit.values.dpsCapEnabled() && (actual == 0 || hit.reserved - actual > Math.ulp(hit.healthBefore))) {
+            spent = Math.max(0, spent - (hit.reserved - actual));
         }
-        return v.damageCap();
+        for (Hit parent = current; parent != null; parent = parent.parent) {
+            if (parent.reserved > 0) parent.nestedLoss += actual;
+        }
+        return actual > 0;
+    }
+
+    private static final class Hit {
+        final Hit parent;
+        final BossLimitValues values;
+        final float scale;
+        final float rangeFactor;
+        float healthBefore;
+        float reserved;
+        float nestedLoss;
+
+        Hit(Hit parent, BossLimitValues values, float scale, float rangeFactor) {
+            this.parent = parent;
+            this.values = values;
+            this.scale = scale;
+            this.rangeFactor = rangeFactor;
+        }
     }
 }

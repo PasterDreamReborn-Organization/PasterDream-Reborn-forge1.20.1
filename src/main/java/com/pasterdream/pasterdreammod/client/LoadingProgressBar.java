@@ -49,13 +49,17 @@ enum LoadingProgressBar {
         int top = y - FRAME_HEIGHT / 2;
         int filled = progress < 0 ? 0 : Math.round(length * progress / 100F);
         // 每个主题的第 30 行起，三帧流星右侧依次存放三对左右端饰。
-        int capU = switch (PasterDreamClientConfig.DIMENSION_LOADING_BAR_STYLE.get()) {
+        var style = PasterDreamClientConfig.DIMENSION_LOADING_BAR_STYLE.get();
+        int capU = switch (style) {
             case D -> 48;
             case E -> 48 + 2 * CAP_WIDTH;
             case F -> 48 + 4 * CAP_WIDTH;
         };
         blit(graphics, left - CAP_WIDTH, top, capU, 30, CAP_WIDTH, FRAME_HEIGHT);
         blit(graphics, left + length, top, capU + CAP_WIDTH, 30, CAP_WIDTH, FRAME_HEIGHT);
+        if (style == PasterDreamClientConfig.LoadingBarStyle.D) {
+            drawDiamondEdges(graphics, left, left + length, y, filled > 0, filled == length);
+        }
         // 中段与填充同步平铺，最后一片仅裁宽度。
         for (int offset = 0; offset < length; offset += TILE_WIDTH) {
             int tile = Math.min(TILE_WIDTH, length - offset);
@@ -69,6 +73,26 @@ enum LoadingProgressBar {
                 : left + Math.min(filled, length - 1);
         int frame = 1 + (int) Math.round(Math.sin(elapsed * Math.PI / 550));
         blit(graphics, star - STAR_SIZE / 2, y - STAR_SIZE / 2, frame * 16, 30, STAR_SIZE, STAR_SIZE);
+    }
+
+    // D 型端饰的上边框已包含斜边起点，下端需画到管道阴影行。
+    private void drawDiamondEdges(GuiGraphics graphics, int left, int right, int y,
+                                  boolean fillLeft, boolean fillRight) {
+        // 下斜边外紧邻的一格沿用条身阴影色。
+        blit(graphics, left - 5, y + 5, 0, FRAME_HEIGHT / 2 + 5, 1, 1);
+        blit(graphics, right + 4, y + 5, 0, FRAME_HEIGHT / 2 + 5, 1, 1);
+        for (int dy = -4; dy <= 5; dy++) {
+            int inset = Math.abs(dy);
+            // 进度开始时填到左侧斜边，满进度时填到右侧斜边。
+            if (inset > 0 && inset <= FILL_HEIGHT / 2 + 1) {
+                int row = FRAME_HEIGHT / 2 + dy;
+                int fillRow = inset <= FILL_HEIGHT / 2 ? 18 + FILL_HEIGHT / 2 + dy : row;
+                blit(graphics, left - inset, y + dy, TILE_WIDTH - inset, fillLeft ? fillRow : row, inset, 1);
+                blit(graphics, right, y + dy, 0, fillRight ? fillRow : row, inset, 1);
+            }
+            graphics.fill(left - inset - 1, y + dy, left - inset, y + dy + 1, 0xFF201529);
+            graphics.fill(right + inset, y + dy, right + inset + 1, y + dy + 1, 0xFF201529);
+        }
     }
 
     private int drawComet(GuiGraphics graphics, int left, int y, int length, long elapsed) {
