@@ -24,8 +24,8 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
-          if [[ "${SOURCE_BRANCH,,}" == special/* ]]; then
-            echo "::error::禁止将 special/ 分支合入正式开发线。请从目标分支新建分支并挑选需要的提交。"
+          if [[ "${SOURCE_BRANCH,,}" == special/* || "${SOURCE_BRANCH,,}" == special-dev/* ]]; then
+            echo "::error::禁止将 special/ 或 special-dev/ 分支合入正式开发线。请从目标分支新建分支并挑选需要的提交。"
             exit 1
           fi
 
