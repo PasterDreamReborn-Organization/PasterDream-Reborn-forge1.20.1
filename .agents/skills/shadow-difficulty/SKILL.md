@@ -67,5 +67,7 @@ description: 调整或排查暗影难度分级、玩家覆盖、gamerule、暗�
 
 ## 引用文档
 
+- SAN 效果关闭后的刷怪分界见 `document/rule/program/暗影难度系统.md` 的区间说明。
+
 - `document/rule/program/暗影难度系统.md` — 完整设计、倍率表、区间边界、刷怪配置
 - [capability](../capability/SKILL.md) — SAN 能力系统（难度刷怪依赖 SAN 比率）
