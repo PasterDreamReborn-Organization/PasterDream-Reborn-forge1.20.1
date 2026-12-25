@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.compat.jei.researchtablecopy;
 
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredient;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredient;
-import com.pasterdream.pasterdreammod.world.block.researchtable.ResearchTableCopyRecipe;
+import com.pasterdream.pasterdreammod.world.block.machine.researchtable.ResearchTableCopyRecipe;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;

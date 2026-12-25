@@ -4,7 +4,7 @@ import com.pasterdream.pasterdreammod.helper.MagicDamageHelper;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
-import com.pasterdream.pasterdreammod.world.block.windknightaltar.WindKnightAltarProcedure;
+import com.pasterdream.pasterdreammod.world.block.functionblock.windknightaltar.WindKnightAltarProcedure;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;

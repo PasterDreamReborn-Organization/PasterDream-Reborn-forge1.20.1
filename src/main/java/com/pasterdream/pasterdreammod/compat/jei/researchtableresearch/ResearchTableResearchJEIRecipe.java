@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.compat.jei.researchtableresearch;
 
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredient;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredient;
-import com.pasterdream.pasterdreammod.world.block.researchtable.ResearchTableResearchRecipe;
+import com.pasterdream.pasterdreammod.world.block.machine.researchtable.ResearchTableResearchRecipe;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;

@@ -1,11 +1,8 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.tag.ModBlockTags;
-import com.pasterdream.pasterdreammod.world.block.cropblock.CropBindingContent;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import com.pasterdream.pasterdreammod.world.block.blockhelper.cropblock.CropBindingContent;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 
 import java.util.Map;

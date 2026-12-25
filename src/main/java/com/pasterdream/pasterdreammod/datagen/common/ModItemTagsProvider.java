@@ -5,7 +5,7 @@ import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.tag.ModBlockTags;
 import com.pasterdream.pasterdreammod.tag.ModItemTags;
-import com.pasterdream.pasterdreammod.world.block.dreamcauldron.potion.CauldronPotionTags;
+import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion.CauldronPotionTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;

@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.worldgen.feature;
 
 import com.mojang.serialization.Codec;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.world.block.CalciteConeBlock;
+import com.pasterdream.pasterdreammod.world.block.natureblock.CalciteConeBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;

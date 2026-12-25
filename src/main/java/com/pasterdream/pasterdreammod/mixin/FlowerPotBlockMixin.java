@@ -1,8 +1,8 @@
 package com.pasterdream.pasterdreammod.mixin;
 
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.world.block.PottedCropBlock;
-import com.pasterdream.pasterdreammod.world.block.cropblock.MatureCropItem;
+import com.pasterdream.pasterdreammod.world.block.blockhelper.pottedcropblock.PottedCropBlock;
+import com.pasterdream.pasterdreammod.world.block.blockhelper.cropblock.MatureCropItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;

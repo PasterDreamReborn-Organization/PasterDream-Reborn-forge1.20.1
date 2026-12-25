@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.worldgen.feature;
 
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModTreeDecoratorTypes;
-import com.pasterdream.pasterdreammod.world.block.FigVineBlock;
+import com.pasterdream.pasterdreammod.world.block.planet.windjourneyplanet.FigVineBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;

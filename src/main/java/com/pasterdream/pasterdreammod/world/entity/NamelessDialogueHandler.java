@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.world.entity;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.helper.AdvancementHelper;
 import com.pasterdream.pasterdreammod.init.ModEffects;
-import com.pasterdream.pasterdreammod.world.block.twilightlantern.LampShadowWorldTeleporter;
+import com.pasterdream.pasterdreammod.world.block.functionblock.twilightlantern.LampShadowWorldTeleporter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
