@@ -214,6 +214,8 @@ public class ModBiomes {
                         .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(EntityType.SHEEP, 12, 4, 4))
                         .addSpawn(MobCategory.CREATURE,
+                                new MobSpawnSettings.SpawnerData(EntityType.PIG, 10, 4, 4))
+                        .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(ModEntities.PINK_SLIME.get(), 40, 2, 4))
                         .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(ModEntities.PINK_CHICKEN.get(), 10, 1, 1))
@@ -242,6 +244,8 @@ public class ModBiomes {
                 .mobSpawnSettings(new MobSpawnSettings.Builder()
                         .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(EntityType.ALLAY, 10, 4, 4))
+                        .addSpawn(MobCategory.CREATURE,
+                                new MobSpawnSettings.SpawnerData(EntityType.PIG, 10, 4, 4))
                         .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(ModEntities.PINK_CHICKEN.get(), 40, 4, 4))
                         .addSpawn(MobCategory.CREATURE,
@@ -532,6 +536,8 @@ public class ModBiomes {
                         .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(EntityType.SHEEP, 10, 4, 4))
                         .addSpawn(MobCategory.CREATURE,
+                                new MobSpawnSettings.SpawnerData(EntityType.PIG, 8, 4, 4))
+                        .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(ModEntities.PINK_SLIME.get(), 20, 2, 4))
                         .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(ModEntities.PINK_CHICKEN.get(), 10, 1, 1))
@@ -562,6 +568,8 @@ public class ModBiomes {
                                 new MobSpawnSettings.SpawnerData(EntityType.ALLAY, 20, 1, 2))
                         .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(EntityType.SHEEP, 12, 4, 4))
+                        .addSpawn(MobCategory.CREATURE,
+                                new MobSpawnSettings.SpawnerData(EntityType.PIG, 10, 4, 4))
                         .addSpawn(MobCategory.CREATURE,
                                 new MobSpawnSettings.SpawnerData(ModEntities.PINK_SLIME.get(), 40, 2, 4))
                         .addSpawn(MobCategory.CREATURE,
