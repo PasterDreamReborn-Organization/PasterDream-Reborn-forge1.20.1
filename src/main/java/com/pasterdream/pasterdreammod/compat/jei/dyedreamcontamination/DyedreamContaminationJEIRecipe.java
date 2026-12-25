@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.compat.jei.dyedreamcontamination;
 
-import com.pasterdream.pasterdreammod.world.block.portal.DyedreamContaminationRecipe;
+import com.pasterdream.pasterdreammod.world.block.functionblock.portal.dyedreamcrack.DyedreamContaminationRecipe;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;

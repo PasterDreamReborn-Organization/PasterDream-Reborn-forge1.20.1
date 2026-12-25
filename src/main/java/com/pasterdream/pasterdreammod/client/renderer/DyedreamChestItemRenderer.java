@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.world.block.DyedreamChestBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.dyedreamchest.DyedreamChestBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;

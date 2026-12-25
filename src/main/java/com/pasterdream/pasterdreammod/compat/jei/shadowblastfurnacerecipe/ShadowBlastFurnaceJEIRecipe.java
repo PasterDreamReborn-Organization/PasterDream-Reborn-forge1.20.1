@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.compat.jei.shadowblastfurnacerecipe;
 
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredient;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredient;
-import com.pasterdream.pasterdreammod.world.block.shadowblastfurnace.ShadowBlastFurnaceRecipe;
+import com.pasterdream.pasterdreammod.world.block.machine.shadowblastfurnace.ShadowBlastFurnaceRecipe;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;

@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.recipe.weaponworkshopcraftingtable;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemStackWithoutCount;
 import com.pasterdream.pasterdreammod.recipe.genericrecipe.recipematchandprocess.genericmatcher.SingleItemMatcher;
 import com.pasterdream.pasterdreammod.recipe.genericrecipe.recipematchandprocess.genericmatcher.ItemMatcher;
-import com.pasterdream.pasterdreammod.world.block.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableRecipe;
+import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableRecipe;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;

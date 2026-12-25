@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.worldgen.feature;
 
 import com.mojang.serialization.Codec;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
-import com.pasterdream.pasterdreammod.world.block.SlumberPalmWallBlock;
+import com.pasterdream.pasterdreammod.world.block.planet.windjourneyplanet.slumberpalm.slumberpalmblock.SlumberPalmWallBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;

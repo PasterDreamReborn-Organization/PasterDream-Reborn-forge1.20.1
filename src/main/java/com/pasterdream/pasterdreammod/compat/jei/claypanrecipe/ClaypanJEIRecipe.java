@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.compat.jei.claypanrecipe;
 
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredient;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredient;
-import com.pasterdream.pasterdreammod.world.block.claypan.ClaypanRecipe;
+import com.pasterdream.pasterdreammod.world.block.machine.claypan.ClaypanRecipe;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;

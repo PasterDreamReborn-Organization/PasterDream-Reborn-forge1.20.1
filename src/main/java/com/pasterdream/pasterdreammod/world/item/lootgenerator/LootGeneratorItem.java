@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.world.item.lootgenerator;
 
-import com.pasterdream.pasterdreammod.world.block.itemcontainer.crate.CrateBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.crate.CrateBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;

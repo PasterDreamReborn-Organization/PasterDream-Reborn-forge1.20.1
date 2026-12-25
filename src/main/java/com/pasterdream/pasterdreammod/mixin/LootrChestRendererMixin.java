@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.pasterdream.pasterdreammod.client.renderer.DyedreamChestRenderer;
-import com.pasterdream.pasterdreammod.world.block.DyedreamChestBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.dyedreamchest.DyedreamChestBlockEntity;
 import net.minecraft.client.renderer.blockentity.ChestRenderer;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.world.level.block.ChestBlock;

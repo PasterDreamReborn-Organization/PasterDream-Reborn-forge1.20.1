@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.compat.lootr;
 
-import com.pasterdream.pasterdreammod.world.block.itemcontainer.crate.CrateBlockEntity;
-import com.pasterdream.pasterdreammod.world.block.itemcontainer.crate.CrateMenu;
+import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.crate.CrateBlockEntity;
+import com.pasterdream.pasterdreammod.world.block.machine.itemcontainer.crate.CrateMenu;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;

@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.compat.jei.dreamcauldronrecipe;
 
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredient;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredient;
-import com.pasterdream.pasterdreammod.world.block.dreamcauldron.DreamCauldronRecipe;
+import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronRecipe;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;

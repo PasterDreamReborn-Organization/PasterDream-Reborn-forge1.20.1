@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.network.shadowselect;
 
-import com.pasterdream.pasterdreammod.world.block.twilightlantern.ShadowChoiceHandler;
+import com.pasterdream.pasterdreammod.world.block.functionblock.twilightlantern.ShadowChoiceHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;

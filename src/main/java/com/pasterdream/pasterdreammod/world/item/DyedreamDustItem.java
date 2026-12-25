@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.world.item;
 
 import com.pasterdream.pasterdreammod.Config;
-import com.pasterdream.pasterdreammod.world.block.portal.DyedreamWorldPortalShape;
+import com.pasterdream.pasterdreammod.world.block.functionblock.portal.dyedreamworldportal.DyedreamWorldPortalShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
