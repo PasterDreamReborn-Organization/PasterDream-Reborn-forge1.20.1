@@ -98,7 +98,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 
 | 用途 | 路径 |
 |------|------|
-| 亚伦柯斯黑雨 | `world/dimension/AaroncosArenaWorldDimension.java` 的 `renderSnowAndRain`、`tickRain` 与 `client/AaroncosRainRenderer.java`（横向半径 `FANCY_RADIUS` / `FAST_RADIUS`、下落周期 `FALL_CYCLE_TICKS`、上方高度 `ABOVE_CAMERA`、密度 `STREAKS_PER_COLUMN`、渐变时长 `FADE_TICKS`），专用贴图 `textures/environment/aaroncos_black_rain.png` |
+| 亚伦柯斯竞技场 | `LevelRendererMixin` 跳过天空和云，`client/AaroncosRainRenderer.java` 用 `ComputeFogColor` 设置灰色背景，光影启用时由 `onArenaSky` 在 `AFTER_LEVEL` 以远平面深度测试覆盖光影天空，客户端 tick 更新黑雨，`AFTER_PARTICLES` 绘制。维度天气回调仅屏蔽原版天气。黑雨参数（横向半径 `FANCY_RADIUS` / `FAST_RADIUS`、下落周期 `FALL_CYCLE_TICKS`、上方高度 `ABOVE_CAMERA`、密度 `STREAKS_PER_COLUMN`、渐变时长 `FADE_TICKS`），专用贴图 `textures/environment/aaroncos_black_rain.png` |
 | 渲染层 | `client/ClientSetRenderLayer.java` |
 | 粒子行为 | `client/particle/` |
 | 粒子注册 | `init/ModParticleTypes.java` |

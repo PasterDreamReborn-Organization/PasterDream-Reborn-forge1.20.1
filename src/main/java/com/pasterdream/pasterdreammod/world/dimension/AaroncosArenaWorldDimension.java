@@ -240,14 +240,12 @@ public final class AaroncosArenaWorldDimension {
                 public boolean renderSnowAndRain(net.minecraft.client.multiplayer.ClientLevel level, int ticks,
                                                  float partialTick, net.minecraft.client.renderer.LightTexture light,
                                                  double x, double y, double z) {
-                    com.pasterdream.pasterdreammod.client.AaroncosRainRenderer.render(level, ticks, partialTick, x, y, z);
                     return true;
                 }
 
                 @Override
                 public boolean tickRain(net.minecraft.client.multiplayer.ClientLevel level, int ticks,
                                         net.minecraft.client.Camera camera) {
-                    com.pasterdream.pasterdreammod.client.AaroncosRainRenderer.tick(level);
                     // 竞技场仅绘制黑雨，跳过原版落地水花和雨声。
                     return true;
                 }
