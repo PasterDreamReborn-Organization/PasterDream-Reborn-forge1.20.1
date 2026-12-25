@@ -72,6 +72,7 @@ description: 新增或排查生物、弹射物、自定义箭矢等实体，处�
 | 用途 | 路径 |
 |------|------|
 | 实体实现 | `world/entity/` |
+| BOSS 受击 | `world/entity/IBossDamageLimited.java`、`event/BossDamageEvents.java`，见[限伤顺序与接入](../../../document/rule/program/架构规范.md#boss-限伤) |
 | 父子类共享同步字段 | `world/entity/aaroncos/AbstractAaroncosEntity.java`，见[同名静态字段问题](../../../document/rule/program/易犯错误记录.md#实体父类与子类的同名静态同步字段) |
 | 箭矢行为 | `world/entity/arrows/behavior/` |
 | 实体类型注册 | `init/ModEntities.java` |

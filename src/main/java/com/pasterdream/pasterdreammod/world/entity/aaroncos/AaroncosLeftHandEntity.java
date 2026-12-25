@@ -181,26 +181,8 @@ public class AaroncosLeftHandEntity extends AbstractAaroncosEntity
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        if (!level().isClientSide() && canUseSkill()) {
-            // Sword skill trigger (hurt-triggered, requires target)
-            if (skillLock == 0 && switchState == 1 && swordCd == 0 && getHealth() > 1 && getTarget() != null
-                    && distanceToSqr(getTarget()) <= SWORD_TRIGGER_DIST) {
-                startSwordSkill();
-            }
-            // Bossbar update & bloodlock check on hurt
-            updateBossbarData();
-            checkBloodlock();
-        }
-        if (source.is(DamageTypes.IN_FIRE))
-            return false;
-
-        float prevBucket = damageLimiter.getDamageBucket();
-        amount = damageLimiter.limit(this, source, amount);
-        if (amount < 0) return false;
-        boolean result = super.hurt(source, amount);
-        if (!result) damageLimiter.rollback(prevBucket);
-        return result;
+    protected void tryHurtSkill() {
+        if (swordCd == 0 && distanceToSqr(getTarget()) <= SWORD_TRIGGER_DIST) startSwordSkill();
     }
 
     @Override
@@ -220,7 +202,6 @@ public class AaroncosLeftHandEntity extends AbstractAaroncosEntity
     @Override
     public void baseTick() {
         super.baseTick();
-        damageLimiter.tick();
         updateSisterSynergy();
 
         if (!level().isClientSide()) {
@@ -430,7 +411,8 @@ public class AaroncosLeftHandEntity extends AbstractAaroncosEntity
 
     // ============ Bossbar data ============
 
-    private void updateBossbarData() {
+    @Override
+    protected void updateBossbarData() {
         Vec3 center = new Vec3(getX(), getY(), getZ());
         List<Player> players = level().getEntitiesOfClass(Player.class,
             new AABB(center, center).inflate(32), e -> true);

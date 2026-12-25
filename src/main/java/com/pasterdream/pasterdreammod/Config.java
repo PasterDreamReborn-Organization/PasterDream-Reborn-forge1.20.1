@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 @Mod.EventBusSubscriber(modid = PasterDreamMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -221,105 +222,80 @@ public class Config
             .define("shadowLootMultipliers", List.of(1.0, 1.0, 1.5, 2.0));
 
     // === BOSS 限伤系统 ===
+    private static final List<Double> DEFAULT_BOSS_CAP_MULTIPLIERS = List.of(1.25, 1.1, 1.0, 0.85);
+    private static final ForgeConfigSpec.ConfigValue<List<? extends Double>> BOSS_CAP_MULTIPLIERS = BUILDER
+            .comment("暗影难度 0 至 3 的 BOSS 单次软硬上限倍率。仅在对应档位启用难度缩放时生效。")
+            .defineList("bossDamageCapMultipliers", DEFAULT_BOSS_CAP_MULTIPLIERS,
+                    value -> value instanceof Double d && d > 0 && d <= 100);
+
+    /** 保留原有扁平配置键。DamageCap 是单次硬上限，DpsCap 仍是每秒恢复量。 */
+    private static final class BossLimitSpec {
+        private static final double REFILL_SECONDS = 1.5;
+        private final ForgeConfigSpec.BooleanValue hitEnabled;
+        private final ForgeConfigSpec.BooleanValue dpsEnabled;
+        private final ForgeConfigSpec.BooleanValue rangeEnabled;
+        private final ForgeConfigSpec.DoubleValue softCap;
+        private final ForgeConfigSpec.DoubleValue hardCap;
+        private final ForgeConfigSpec.DoubleValue burstCapacity;
+        private final ForgeConfigSpec.DoubleValue recovery;
+        private final ForgeConfigSpec.DoubleValue rangeStart;
+        private final ForgeConfigSpec.DoubleValue rangeEnd;
+
+        BossLimitSpec(String prefix, String name, boolean enableDps, double soft, double hard,
+                      double burst, double start, double end) {
+            hitEnabled = BUILDER.comment(name + "是否启用单次软硬上限，独立于 DPS 和距离衰减")
+                    .define(prefix + "DamageCapEnabled", true);
+            dpsEnabled = BUILDER.comment(name + "是否限制爆发与持续伤害")
+                    .define(prefix + "DpsCapEnabled", enableDps);
+            rangeEnabled = BUILDER.comment(name + "是否启用远距离减伤")
+                    .define(prefix + "RangeCapEnabled", false);
+            softCap = BUILDER.comment(name + "单次伤害超过此值后收益递减，设为硬上限或更高时只做硬截断")
+                    .defineInRange(prefix + "SoftCap", soft, 0.0, 1_000_000.0);
+            hardCap = BUILDER.comment(name + "单次最终伤害硬上限")
+                    .defineInRange(prefix + "DamageCap", hard, 1.0, 1_000_000.0);
+            burstCapacity = BUILDER.comment(name + "爆发伤害额度，每个实体独立计算")
+                    .defineInRange(prefix + "BurstCapacity", burst, 1.0, 1_000_000.0);
+            recovery = BUILDER.comment(name + "每秒恢复的伤害额度，默认容量下 1.5 秒回满")
+                    .defineInRange(prefix + "DpsCap", burst / REFILL_SECONDS, 0.01, 1_000_000.0);
+            rangeStart = BUILDER.comment(name + "距离衰减起点（格）")
+                    .defineInRange(prefix + "RangeCap", start, 1.0, 256.0);
+            rangeEnd = BUILDER.comment(name + "完全免疫距离（格），不大于起点时沿用起点的 1.5 倍")
+                    .defineInRange(prefix + "RangeEnd", end, 1.0, 512.0);
+        }
+
+        BossLimitValues resolve(boolean scale) {
+            double start = rangeStart.get();
+            double end = rangeEnd.get();
+            return new BossLimitValues(scale, hitEnabled.get(), dpsEnabled.get(), rangeEnabled.get(),
+                    softCap.get().floatValue(), hardCap.get().floatValue(), burstCapacity.get(), recovery.get(),
+                    start, end > start ? end : start * 1.5);
+        }
+    }
+
     private static final ForgeConfigSpec.BooleanValue BOSS_SHADOW_DIFFICULTY_AFFECTS_DAMAGE_CAP = BUILDER
-            .comment("暗影难度是否影响 BOSS 限伤值（方案B：难度越高 damageCap 越低），默认 false")
+            .comment("全局档位是否按暗影难度调整单次软硬上限，破风骑士始终不缩放")
             .define("bossShadowDifficultyAffectsDamageCap", false);
+    private static final BossLimitSpec GLOBAL_LIMITS =
+            new BossLimitSpec("boss", "全局 BOSS ", false, 25, 40, 60, 12, 24);
 
-    private static final ForgeConfigSpec.BooleanValue BOSS_DAMAGE_CAP_ENABLED = BUILDER
-            .comment("是否启用 BOSS 单次伤害限制（单次受击伤害上限），默认 true。"
-                    + "\n设为 false 时，单发上限与 DPS 限制均不生效")
-            .define("bossDamageCapEnabled", true);
-
-    private static final ForgeConfigSpec.BooleanValue BOSS_DPS_CAP_ENABLED = BUILDER
-            .comment("是否启用 BOSS DPS 限制（每秒总伤害上限），默认 false。"
-                    + "\n仅在启用单次伤害限制（bossDamageCapEnabled=true）时生效")
-            .define("bossDpsCapEnabled", false);
-
-    private static final ForgeConfigSpec.BooleanValue BOSS_RANGE_CAP_ENABLED = BUILDER
-            .comment("是否启用 BOSS 远距离减伤（超出限伤距离后伤害线性衰减），默认 false")
-            .define("bossRangeCapEnabled", false);
-
-    private static final ForgeConfigSpec.DoubleValue BOSS_DAMAGE_CAP = BUILDER
-            .comment("BOSS 单次受击伤害上限（同时也是 DPS 桶容量），默认 40")
-            .defineInRange("bossDamageCap", 40.0, 1.0, 1_000_000.0);
-
-    private static final ForgeConfigSpec.DoubleValue BOSS_DPS_CAP = BUILDER
-            .comment("BOSS DPS 桶每秒恢复量，默认 200")
-            .defineInRange("bossDpsCap", 200.0, 1.0, 1_000_000.0);
-
-    private static final ForgeConfigSpec.DoubleValue BOSS_RANGE_CAP = BUILDER
-            .comment("BOSS 限伤距离衰减起始距离（格），超过此距离伤害线性衰减，默认 12")
-            .defineInRange("bossRangeCap", 12.0, 1.0, 256.0);
-
-    // === BOSS 限伤系统 · 亚伦柯斯之触独立配置 ===
     private static final ForgeConfigSpec.BooleanValue AARONCOS_DAMAGE_CAP_INDEPENDENT = BUILDER
-            .comment("亚伦柯斯之触（左右手）是否使用独立限伤配置（否则沿用上方全局 BOSS 限伤配置），默认 true")
+            .comment("亚伦柯斯左右手是否使用独立档位，关闭后沿用全局档位")
             .define("aaroncosDamageCapIndependent", true);
-
     private static final ForgeConfigSpec.BooleanValue AARONCOS_SHADOW_DIFFICULTY_AFFECTS_DAMAGE_CAP = BUILDER
-            .comment("亚伦柯斯之触：暗影难度是否影响限伤值（难度越高 damageCap 越低），默认 false")
+            .comment("亚伦柯斯是否按暗影难度调整单次软硬上限")
             .define("aaroncosShadowDifficultyAffectsDamageCap", false);
-
-    private static final ForgeConfigSpec.BooleanValue AARONCOS_DAMAGE_CAP_ENABLED = BUILDER
-            .comment("亚伦柯斯之触：是否启用单次伤害限制（单次受击伤害上限），默认 true。"
-                    + "\n设为 false 时，单发上限与 DPS 限制均不生效")
-            .define("aaroncosDamageCapEnabled", true);
-
-    private static final ForgeConfigSpec.BooleanValue AARONCOS_DPS_CAP_ENABLED = BUILDER
-            .comment("亚伦柯斯之触：是否启用 DPS 限制（每秒总伤害上限），默认 true。"
-                    + "\n仅在启用单次伤害限制（aaroncosDamageCapEnabled=true）时生效")
-            .define("aaroncosDpsCapEnabled", true);
-
-    private static final ForgeConfigSpec.BooleanValue AARONCOS_RANGE_CAP_ENABLED = BUILDER
-            .comment("亚伦柯斯之触：是否启用远距离减伤（超出限伤距离后伤害线性衰减），默认 false")
-            .define("aaroncosRangeCapEnabled", false);
-
-    private static final ForgeConfigSpec.DoubleValue AARONCOS_DAMAGE_CAP = BUILDER
-            .comment("亚伦柯斯之触：单次受击伤害上限（同时也是 DPS 桶容量），默认 35")
-            .defineInRange("aaroncosDamageCap", 35.0, 1.0, 1_000_000.0);
-
-    private static final ForgeConfigSpec.DoubleValue AARONCOS_DPS_CAP = BUILDER
-            .comment("亚伦柯斯之触：DPS 桶每秒恢复量，默认 200")
-            .defineInRange("aaroncosDpsCap", 200.0, 1.0, 1_000_000.0);
-
-    private static final ForgeConfigSpec.DoubleValue AARONCOS_RANGE_CAP = BUILDER
-            .comment("亚伦柯斯之触：限伤距离衰减起始距离（格），默认 12")
-            .defineInRange("aaroncosRangeCap", 12.0, 1.0, 256.0);
+    private static final BossLimitSpec AARONCOS_LIMITS =
+            new BossLimitSpec("aaroncos", "亚伦柯斯之触", true, 25, 50, 55, 16, 32);
 
     private static final ForgeConfigSpec.BooleanValue AARONCOS_TOUCH_IMMUNE_TO_NEGATIVE_EFFECTS = BUILDER
             .comment("亚伦柯斯之触（左右手）是否免疫负面状态效果（有害类效果，如中毒、虚弱、缓慢等），默认 true")
             .define("aaroncosTouchImmuneToNegativeEffects", true);
 
-    // === BOSS 限伤系统 · 破风骑士独立配置 ===
     private static final ForgeConfigSpec.BooleanValue WIND_KNIGHT_DAMAGE_CAP_INDEPENDENT = BUILDER
-            .comment("破风骑士是否使用独立限伤配置（否则沿用上方全局 BOSS 限伤配置），默认 false")
-            .define("windKnightDamageCapIndependent", false);
-
-    private static final ForgeConfigSpec.BooleanValue WIND_KNIGHT_DAMAGE_CAP_ENABLED = BUILDER
-            .comment("破风骑士：是否启用单次伤害限制（单次受击伤害上限），默认 true。"
-                    + "\n设为 false 时，单发上限与 DPS 限制均不生效")
-            .define("windKnightDamageCapEnabled", true);
-
-    private static final ForgeConfigSpec.BooleanValue WIND_KNIGHT_DPS_CAP_ENABLED = BUILDER
-            .comment("破风骑士：是否启用 DPS 限制（每秒总伤害上限），默认 true。"
-                    + "\n仅在启用单次伤害限制（windKnightDamageCapEnabled=true）时生效")
-            .define("windKnightDpsCapEnabled", true);
-
-    private static final ForgeConfigSpec.BooleanValue WIND_KNIGHT_RANGE_CAP_ENABLED = BUILDER
-            .comment("破风骑士：是否启用远距离减伤（超出限伤距离后伤害线性衰减），默认 true")
-            .define("windKnightRangeCapEnabled", true);
-
-    private static final ForgeConfigSpec.DoubleValue WIND_KNIGHT_DAMAGE_CAP = BUILDER
-            .comment("破风骑士：单次受击伤害上限（同时也是 DPS 桶容量），默认 20")
-            .defineInRange("windKnightDamageCap", 20.0, 1.0, 1_000_000.0);
-
-    private static final ForgeConfigSpec.DoubleValue WIND_KNIGHT_DPS_CAP = BUILDER
-            .comment("破风骑士：DPS 桶每秒恢复量，默认 200")
-            .defineInRange("windKnightDpsCap", 200.0, 1.0, 1_000_000.0);
-
-    private static final ForgeConfigSpec.DoubleValue WIND_KNIGHT_RANGE_CAP = BUILDER
-            .comment("破风骑士：限伤距离衰减起始距离（格），默认 8")
-            .defineInRange("windKnightRangeCap", 8.0, 1.0, 256.0);
+            .comment("破风骑士是否使用独立档位，关闭后沿用全局档位")
+            .define("windKnightDamageCapIndependent", true);
+    private static final BossLimitSpec WIND_KNIGHT_LIMITS =
+            new BossLimitSpec("windKnight", "破风骑士", true, 20, 40, 55, 12, 24);
 
     private static final ForgeConfigSpec.DoubleValue WIND_KNIGHT_LIGHTNING_CHANCE = BUILDER
             .comment("破风骑士普攻命中后在目标头顶召唤落雷（雷云实体所使用的落雷投射物）的概率，默认 0.5（50%），允许最小值为0，最大值为1")
@@ -827,32 +803,10 @@ public class Config
     public static double shadowHandSanDrain;
     public static List<? extends Double> shadowLootMultipliers;
 
-    // BOSS 限伤系统
-    public static boolean bossShadowDifficultyAffectsDamageCap;
-    public static boolean bossDamageCapEnabled;
-    public static boolean bossDpsCapEnabled;
-    public static boolean bossRangeCapEnabled;
-    public static double bossDamageCap;
-    public static double bossDpsCap;
-    public static double bossRangeCap;
+    // 在配置加载与重载时一次性发布各档快照。
+    private static volatile Map<BossLimitProfile, BossLimitValues> bossLimits = Map.of();
+    public static volatile List<? extends Double> bossDamageCapMultipliers = DEFAULT_BOSS_CAP_MULTIPLIERS;
     public static boolean aaroncosTouchImmuneToNegativeEffects;
-
-    // BOSS 限伤系统 · 独立配置
-    public static boolean aaroncosDamageCapIndependent;
-    public static boolean aaroncosShadowDifficultyAffectsDamageCap;
-    public static boolean aaroncosDamageCapEnabled;
-    public static boolean aaroncosDpsCapEnabled;
-    public static boolean aaroncosRangeCapEnabled;
-    public static double aaroncosDamageCap;
-    public static double aaroncosDpsCap;
-    public static double aaroncosRangeCap;
-    public static boolean windKnightDamageCapIndependent;
-    public static boolean windKnightDamageCapEnabled;
-    public static boolean windKnightDpsCapEnabled;
-    public static boolean windKnightRangeCapEnabled;
-    public static double windKnightDamageCap;
-    public static double windKnightDpsCap;
-    public static double windKnightRangeCap;
     public static double windKnightLightningChance;
     public static boolean windKnightPassiveInvulnerableEnabled;
     public static double windKnightPassiveInvulnerableChance;
@@ -863,34 +817,24 @@ public class Config
     public static double fracturedAngelStatueInvulnerableChance;
     public static int fracturedAngelStatueInvulnerableTicks;
 
-    /**
-     * 解析某 BOSS 档位实际生效的限伤配置。
-     * 档位未开启独立配置时回落到全局（GLOBAL）配置。
-     */
     public static BossLimitValues getBossLimitValues(BossLimitProfile profile) {
-        return switch (profile) {
-            case AARONCOS -> aaroncosDamageCapIndependent
-                    ? new BossLimitValues(
-                            aaroncosShadowDifficultyAffectsDamageCap,
-                            aaroncosDamageCapEnabled, aaroncosDpsCapEnabled, aaroncosRangeCapEnabled,
-                            (float) aaroncosDamageCap, (float) aaroncosDpsCap, aaroncosRangeCap)
-                    : getBossLimitValues(BossLimitProfile.GLOBAL);
-            case WIND_KNIGHT -> {
-                BossLimitValues base = windKnightDamageCapIndependent
-                        ? new BossLimitValues(
-                                false,
-                                windKnightDamageCapEnabled, windKnightDpsCapEnabled, windKnightRangeCapEnabled,
-                                (float) windKnightDamageCap, (float) windKnightDpsCap, windKnightRangeCap)
-                        : getBossLimitValues(BossLimitProfile.GLOBAL);
-                // 破风骑士非暗影生物，不受暗影难度影响，强制关闭难度缩放
-                yield new BossLimitValues(false, base.damageCapEnabled(), base.dpsCapEnabled(),
-                        base.rangeCapEnabled(), base.damageCap(), base.dpsCap(), base.rangeCap());
-            }
-            case GLOBAL -> new BossLimitValues(
-                    bossShadowDifficultyAffectsDamageCap,
-                    bossDamageCapEnabled, bossDpsCapEnabled, bossRangeCapEnabled,
-                    (float) bossDamageCap, (float) bossDpsCap, bossRangeCap);
-        };
+        return bossLimits.get(profile);
+    }
+
+    private static void loadBossLimits() {
+        var multipliers = BOSS_CAP_MULTIPLIERS.get();
+        if (multipliers.size() != 4) {
+            LOGGER.warn("bossDamageCapMultipliers 需要四个难度倍率，已回退到默认值");
+            multipliers = DEFAULT_BOSS_CAP_MULTIPLIERS;
+        }
+        bossDamageCapMultipliers = List.copyOf(multipliers);
+        BossLimitValues global = GLOBAL_LIMITS.resolve(BOSS_SHADOW_DIFFICULTY_AFFECTS_DAMAGE_CAP.get());
+        bossLimits = Map.of(
+                BossLimitProfile.GLOBAL, global,
+                BossLimitProfile.AARONCOS, AARONCOS_DAMAGE_CAP_INDEPENDENT.get()
+                        ? AARONCOS_LIMITS.resolve(AARONCOS_SHADOW_DIFFICULTY_AFFECTS_DAMAGE_CAP.get()) : global,
+                BossLimitProfile.WIND_KNIGHT, (WIND_KNIGHT_DAMAGE_CAP_INDEPENDENT.get()
+                        ? WIND_KNIGHT_LIMITS : GLOBAL_LIMITS).resolve(false));
     }
 
     // === 大便携储物袋抓取生物 ===
@@ -1199,29 +1143,8 @@ public class Config
         shadowGolemSkillDamage = SHADOW_GOLEM_SKILL_DAMAGE.get();
         shadowHandSanDrain = SHADOW_HAND_SAN_DRAIN.get();
         shadowLootMultipliers = SHADOW_LOOT_MULTIPLIERS.get();
-        bossShadowDifficultyAffectsDamageCap = BOSS_SHADOW_DIFFICULTY_AFFECTS_DAMAGE_CAP.get();
-        bossDamageCapEnabled = BOSS_DAMAGE_CAP_ENABLED.get();
-        bossDpsCapEnabled = BOSS_DPS_CAP_ENABLED.get();
-        bossRangeCapEnabled = BOSS_RANGE_CAP_ENABLED.get();
-        bossDamageCap = BOSS_DAMAGE_CAP.get();
-        bossDpsCap = BOSS_DPS_CAP.get();
-        bossRangeCap = BOSS_RANGE_CAP.get();
+        loadBossLimits();
         aaroncosTouchImmuneToNegativeEffects = AARONCOS_TOUCH_IMMUNE_TO_NEGATIVE_EFFECTS.get();
-        aaroncosDamageCapIndependent = AARONCOS_DAMAGE_CAP_INDEPENDENT.get();
-        aaroncosShadowDifficultyAffectsDamageCap = AARONCOS_SHADOW_DIFFICULTY_AFFECTS_DAMAGE_CAP.get();
-        aaroncosDamageCapEnabled = AARONCOS_DAMAGE_CAP_ENABLED.get();
-        aaroncosDpsCapEnabled = AARONCOS_DPS_CAP_ENABLED.get();
-        aaroncosRangeCapEnabled = AARONCOS_RANGE_CAP_ENABLED.get();
-        aaroncosDamageCap = AARONCOS_DAMAGE_CAP.get();
-        aaroncosDpsCap = AARONCOS_DPS_CAP.get();
-        aaroncosRangeCap = AARONCOS_RANGE_CAP.get();
-        windKnightDamageCapIndependent = WIND_KNIGHT_DAMAGE_CAP_INDEPENDENT.get();
-        windKnightDamageCapEnabled = WIND_KNIGHT_DAMAGE_CAP_ENABLED.get();
-        windKnightDpsCapEnabled = WIND_KNIGHT_DPS_CAP_ENABLED.get();
-        windKnightRangeCapEnabled = WIND_KNIGHT_RANGE_CAP_ENABLED.get();
-        windKnightDamageCap = WIND_KNIGHT_DAMAGE_CAP.get();
-        windKnightDpsCap = WIND_KNIGHT_DPS_CAP.get();
-        windKnightRangeCap = WIND_KNIGHT_RANGE_CAP.get();
         windKnightLightningChance = WIND_KNIGHT_LIGHTNING_CHANCE.get();
         windKnightPassiveInvulnerableEnabled = WIND_KNIGHT_PASSIVE_INVULNERABLE_ENABLED.get();
         windKnightPassiveInvulnerableChance = WIND_KNIGHT_PASSIVE_INVULNERABLE_CHANCE.get();

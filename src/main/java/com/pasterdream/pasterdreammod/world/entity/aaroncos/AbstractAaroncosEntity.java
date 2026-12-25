@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.world.entity.aaroncos;
 
 import com.pasterdream.pasterdreammod.Config;
+import com.pasterdream.pasterdreammod.event.BossDamageEvents;
 import com.pasterdream.pasterdreammod.helper.BossDamageLimiter;
 import com.pasterdream.pasterdreammod.helper.BossLimitProfile;
 import com.pasterdream.pasterdreammod.helper.ShadowDifficultyHelper;
@@ -9,6 +10,7 @@ import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
 import com.pasterdream.pasterdreammod.init.ModSounds;
 import com.pasterdream.pasterdreammod.tag.ModEntityTypeTags;
+import com.pasterdream.pasterdreammod.world.entity.IBossDamageLimited;
 import com.pasterdream.pasterdreammod.world.entity.IShadowMob;
 import com.pasterdream.pasterdreammod.world.entity.ShadowHandEntity;
 import net.minecraft.core.BlockPos;
@@ -55,7 +57,7 @@ import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.List;
 
-public abstract class AbstractAaroncosEntity extends Monster implements GeoEntity, IShadowMob
+public abstract class AbstractAaroncosEntity extends Monster implements GeoEntity, IShadowMob, IBossDamageLimited
 {
     public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(AbstractAaroncosEntity.class, EntityDataSerializers.STRING);
     public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(AbstractAaroncosEntity.class, EntityDataSerializers.STRING);
@@ -78,7 +80,7 @@ public abstract class AbstractAaroncosEntity extends Monster implements GeoEntit
     public static final double SIBLING_PERCEPTION_DIST = 64.0; // 对另一只手的感知距离（格，靠近与属性加成共用）
 
     public boolean bloodLock = false;
-    public final BossDamageLimiter damageLimiter;
+    private final BossDamageLimiter damageLimiter;
     public int sisterScanTick = 0;
 
     public AbstractAaroncosEntity(EntityType<? extends AbstractAaroncosEntity> type, Level world)
@@ -91,6 +93,31 @@ public abstract class AbstractAaroncosEntity extends Monster implements GeoEntit
         this.bossInfo.setVisible(false);
         this.damageLimiter = new BossDamageLimiter(BossLimitProfile.AARONCOS);
     }
+
+    @Override
+    public BossDamageLimiter getBossDamageLimiter() {
+        return damageLimiter;
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (source.is(DamageTypes.IN_FIRE)) return false;
+        return BossDamageEvents.hurt(this, source, amount, super::hurt);
+    }
+
+    @Override
+    public void onBossDamageTaken() {
+        updateBossbarData();
+        if (!canUseSkill()) return;
+        if (skillLock == 0 && switchState == 1 && getHealth() > 1 && getTarget() != null) {
+            tryHurtSkill();
+        }
+        checkBloodlock();
+    }
+
+    protected abstract void tryHurtSkill();
+
+    protected abstract void updateBossbarData();
 
     public boolean isTargetValid(LivingEntity target)
     {
