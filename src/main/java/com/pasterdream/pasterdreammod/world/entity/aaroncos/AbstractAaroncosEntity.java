@@ -80,6 +80,25 @@ public abstract class AbstractAaroncosEntity extends Monster implements GeoEntit
     public static final double SIBLING_PERCEPTION_DIST = 64.0; // 对另一只手的感知距离（格，靠近与属性加成共用）
 
     public boolean bloodLock = false;
+    private static final EntityDataAccessor<Boolean> BLACK_RAIN =
+            SynchedEntityData.defineId(AbstractAaroncosEntity.class, EntityDataSerializers.BOOLEAN);
+
+    @Override
+    protected void defineSynchedData()
+    {
+        super.defineSynchedData();
+        entityData.define(BLACK_RAIN, false);
+    }
+
+    public boolean hasBlackRain()
+    {
+        return entityData.get(BLACK_RAIN);
+    }
+
+    public void enableBlackRain()
+    {
+        entityData.set(BLACK_RAIN, true);
+    }
     private final BossDamageLimiter damageLimiter;
     public int sisterScanTick = 0;
 
@@ -183,6 +202,15 @@ public abstract class AbstractAaroncosEntity extends Monster implements GeoEntit
             }
         }
         spawnTick++;
+    }
+
+    @Override
+    public void baseTick()
+    {
+        super.baseTick();
+        // 暗影沉默会跳过受击技能回调中的判定，双手都需要独立检查低血量阶段。
+        if (!level().isClientSide() && switchState == 1 && isAlive())
+            checkBloodlock();
     }
 
     // ============ Bloodlock ============

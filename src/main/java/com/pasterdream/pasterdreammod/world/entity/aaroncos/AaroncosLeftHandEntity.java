@@ -231,7 +231,6 @@ public class AaroncosLeftHandEntity extends AbstractAaroncosEntity
 
                 // Bossbar update (left hand updates from baseTick too)
                 updateBossbarData();
-                checkBloodlock();
             }
         }
 
