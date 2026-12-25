@@ -86,7 +86,7 @@ public class SanAuraHandler {
         player.getCapability(ModCapabilities.SAN).ifPresent(cap -> {
             double ratio = cap.getSanValue() / SanHelper.getPlayerMaxSanEffective(player);
 
-            if (ratio >= Config.sanCheerUpThreshold) {
+            if (Config.sanCheerUpThreshold >= 0 && ratio >= Config.sanCheerUpThreshold) {
                 player.addEffect(new MobEffectInstance(ModEffects.CHEER_UP.get(),
                         THRESHOLD_EFFECT_DURATION, 0, false, false));
                 return;
@@ -98,10 +98,10 @@ public class SanAuraHandler {
                     player.addEffect(new MobEffectInstance(ModEffects.LETHARGY.get(),
                             THRESHOLD_EFFECT_DURATION, 0, false, false));
                 }
-            } else if (ratio < Config.sanLethargyLowerThreshold && ratio >= Config.sanTranceLowerThreshold) {
+            } else if (Config.sanTranceEnabled && ratio < Config.sanLethargyLowerThreshold && ratio >= Config.sanTranceLowerThreshold) {
                 player.addEffect(new MobEffectInstance(ModEffects.TRANCE.get(),
                         THRESHOLD_EFFECT_DURATION, 0, false, false));
-            } else if (ratio < Config.sanTranceLowerThreshold) {
+            } else if (Config.sanInsaneEnabled && ratio < Config.sanTranceLowerThreshold) {
                 int level = ratio < Config.sanInsaneLv3Threshold ? 2 : ratio < Config.sanInsaneLv2Threshold ? 1 : 0;
                 player.addEffect(new MobEffectInstance(ModEffects.INSANE.get(),
                         THRESHOLD_EFFECT_DURATION, level, false, false));

@@ -167,28 +167,28 @@ public class Config
 
     // === SAN 阈值（ratio = 当前SAN / 最大SAN） ===
     private static final ForgeConfigSpec.DoubleValue SAN_CHEER_UP_THRESHOLD = BUILDER
-            .comment("振奋效果触发阈值（ratio >= 该值），默认 0.9（90%）")
-            .defineInRange("sanCheerUpThreshold", 0.9, 0.0, 1.0);
+            .comment("振奋效果触发阈值（ratio >= 该值），默认 0.9（90%），填负值禁用振奋")
+            .defineInRange("sanCheerUpThreshold", 0.9, -1.0, 1.0);
 
     private static final ForgeConfigSpec.DoubleValue SAN_LETHARGY_UPPER_THRESHOLD = BUILDER
-            .comment("不振效果上界（ratio < 该值且 >= 下界时触发），默认 0.6（60%）")
-            .defineInRange("sanLethargyUpperThreshold", 0.6, 0.0, 1.0);
+            .comment("不振效果上界（ratio < 该值且 >= 下界时触发），默认 0.6（60%），填负值禁用不振")
+            .defineInRange("sanLethargyUpperThreshold", 0.6, -1.0, 1.0);
 
     private static final ForgeConfigSpec.DoubleValue SAN_LETHARGY_LOWER_THRESHOLD = BUILDER
-            .comment("不振效果下界 / 恍惚效果上界，默认 0.4（40%）")
-            .defineInRange("sanLethargyLowerThreshold", 0.4, 0.0, 1.0);
+            .comment("不振效果下界 / 恍惚效果上界，默认 0.4（40%），填负值禁用恍惚")
+            .defineInRange("sanLethargyLowerThreshold", 0.4, -1.0, 1.0);
 
     private static final ForgeConfigSpec.DoubleValue SAN_TRANCE_LOWER_THRESHOLD = BUILDER
-            .comment("恍惚效果下界 / 疯狂效果上界，默认 0.2（20%）")
-            .defineInRange("sanTranceLowerThreshold", 0.2, 0.0, 1.0);
+            .comment("恍惚效果下界 / 疯狂效果上界，默认 0.2（20%），填负值禁用疯狂（全部等级）")
+            .defineInRange("sanTranceLowerThreshold", 0.2, -1.0, 1.0);
 
     private static final ForgeConfigSpec.DoubleValue SAN_INSANE_LV2_THRESHOLD = BUILDER
-            .comment("疯狂 II 触发阈值（ratio < 该值时升级为 Lv2），默认 0.1（10%）")
-            .defineInRange("sanInsaneLv2Threshold", 0.1, 0.0, 1.0);
+            .comment("疯狂 II 触发阈值（ratio < 该值时升级为 Lv2），默认 0.1（10%），填负值禁用疯狂 II")
+            .defineInRange("sanInsaneLv2Threshold", 0.1, -1.0, 1.0);
 
     private static final ForgeConfigSpec.DoubleValue SAN_INSANE_LV3_THRESHOLD = BUILDER
-            .comment("疯狂 III 触发阈值（ratio < 该值时升级为 Lv3），默认 0.01（1%）")
-            .defineInRange("sanInsaneLv3Threshold", 0.01, 0.0, 1.0);
+            .comment("疯狂 III 触发阈值（ratio < 该值时升级为 Lv3），默认 0.01（1%），填负值禁用疯狂 III")
+            .defineInRange("sanInsaneLv3Threshold", 0.01, -1.0, 1.0);
 
     // === 暗影生物独立难度 ===
     private static final ForgeConfigSpec.ConfigValue<List<? extends Double>> SHADOW_HEALTH_MULTIPLIERS = BUILDER
@@ -654,6 +654,8 @@ public class Config
     public static boolean isNeedUsePliersOrShears;
 
     // === SAN 阈值 ===
+    public static boolean sanTranceEnabled;
+    public static boolean sanInsaneEnabled;
     public static double sanCheerUpThreshold;
     public static double sanLethargyUpperThreshold;
     public static double sanLethargyLowerThreshold;
@@ -1132,8 +1134,11 @@ public class Config
         conflictMarkBlacklist = CONFLICT_MARK_BLACKLIST.get();
         sanCheerUpThreshold = SAN_CHEER_UP_THRESHOLD.get();
         sanLethargyUpperThreshold = SAN_LETHARGY_UPPER_THRESHOLD.get();
-        sanLethargyLowerThreshold = SAN_LETHARGY_LOWER_THRESHOLD.get();
-        sanTranceLowerThreshold = SAN_TRANCE_LOWER_THRESHOLD.get();
+        // 关闭效果时保留相邻效果与刷怪共用的默认分界。
+        sanTranceEnabled = SAN_LETHARGY_LOWER_THRESHOLD.get() >= 0;
+        sanLethargyLowerThreshold = sanTranceEnabled ? SAN_LETHARGY_LOWER_THRESHOLD.get() : SAN_LETHARGY_LOWER_THRESHOLD.getDefault();
+        sanInsaneEnabled = SAN_TRANCE_LOWER_THRESHOLD.get() >= 0;
+        sanTranceLowerThreshold = sanInsaneEnabled ? SAN_TRANCE_LOWER_THRESHOLD.get() : SAN_TRANCE_LOWER_THRESHOLD.getDefault();
         sanInsaneLv2Threshold = SAN_INSANE_LV2_THRESHOLD.get();
         sanInsaneLv3Threshold = SAN_INSANE_LV3_THRESHOLD.get();
         shadowHealthMultipliers = SHADOW_HEALTH_MULTIPLIERS.get();
