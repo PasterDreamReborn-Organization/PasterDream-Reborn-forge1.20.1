@@ -50,16 +50,16 @@ public class LocateCommandMixin {
         }
 
         BlockPos origin = BlockPos.containing(source.getPosition());
-        BlockPos found = new BlockPos(data.getPosX(), 128, data.getPosZ());
+        BlockPos found = new BlockPos(data.getPosX(), data.getPosY(), data.getPosZ());
         int dist = (int) Math.sqrt(origin.distSqr(found));
 
         Component coords = ComponentUtils.wrapInSquareBrackets(
-                Component.translatable("chat.coordinates", found.getX(), "~", found.getZ()))
+                Component.translatable("chat.coordinates", found.getX(), found.getY(), found.getZ()))
                 .withStyle(style -> style
                         .withColor(net.minecraft.ChatFormatting.GREEN)
                         .withClickEvent(new net.minecraft.network.chat.ClickEvent(
                                 net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND,
-                                "/tp @s " + found.getX() + " ~ " + found.getZ()))
+                                "/tp @s " + found.getX() + " " + found.getY() + " " + found.getZ()))
                         .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
                                 Component.translatable("chat.coordinates.tooltip"))));
 
