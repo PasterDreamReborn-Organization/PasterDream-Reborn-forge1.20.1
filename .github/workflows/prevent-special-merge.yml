@@ -1,0 +1,44 @@
+name: 特别版合并检查
+
+on:
+  pull_request:
+    branches: [master, dev, 'dev-*']
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  prevent-special-merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 检查来源分支和新增提交
+        shell: bash
+        env:
+          SOURCE_BRANCH: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "${SOURCE_BRANCH,,}" == special/* ]]; then
+            echo "::error::禁止将 special/ 分支合入正式开发线。请从目标分支新建分支并挑选需要的提交。"
+            exit 1
+          fi
+
+          # 只比对 PR 引入的历史，即使特别版分支已删除也可识别。
+          markers=(
+            35f4bb64d955d6a481bac175b3305b1a8785ec75 # special/april-fools-2027
+          )
+          git rev-list "$BASE_SHA..$HEAD_SHA" > "$RUNNER_TEMP/pr-commits"
+          while read -r commit; do
+            for marker in "${markers[@]}"; do
+              if [[ "$commit" == "$marker" ]]; then
+                echo "::error::此 PR 包含特别版提交 $marker。请从干净的目标分支重新挑选提交。"
+                exit 1
+              fi
+            done
+          done < "$RUNNER_TEMP/pr-commits"
