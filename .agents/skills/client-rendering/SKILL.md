@@ -74,7 +74,7 @@ description: 实现或排查客户端渲染层、渲染器、GeckoLib 模型和�
 仅调整位置、比例或显示条件时从绘制代码入手。若 SAN 或融梦能量与服务端数值不一致，查 [capability](../capability/SKILL.md)。跨维度后状态效果图标丢失，先查 [worldgen](../worldgen/SKILL.md) 的传送补发流程。
 
 - `client/MeltDreamEnergyTank.java`、`client/SanTank.java`、`client/LoseMind.java`、`client/PlayerHealthHud.java`（主题血条，替换原版 `VanillaGuiOverlay.PLAYER_HEALTH`）
-- 显示开关见 `config/PasterDreamClientConfig.java`。融梦能量条先判断旁观模式。精神值条预设 1 的下蹲和变化显示条件见 `SanTank.shouldShowPreset1`，任一满足即显示，均关闭时常驻。`client/network/ClientPacketHandlers.handleSanSync` 在写入新值前调用 `SanTank.onSanSync` 累计变化量，计时使用玩家 tick。
+- 显示开关见 `config/PasterDreamClientConfig.java`。融梦能量条先判断旁观模式。变化后显示时长见 `meltDreamEnergyBarChangeDisplayTicks`，由 `client/MeltDreamEnergyTank.java` 按玩家 tick 计时。精神值条预设 1 的下蹲和变化显示条件见 `SanTank.shouldShowPreset1`，任一满足即显示，均关闭时常驻。`client/network/ClientPacketHandlers.handleSanSync` 在写入新值前调用 `SanTank.onSanSync` 累计变化量，计时使用玩家 tick。
 - HUD 数值禁用浮点 `toString`/`replace(".0","")` 截小数，统一固定小数位格式化去尾零
 - 内置可选资源包（`paster_vanilla_ui` 等）注册见 [易犯错误记录](../../../document/rule/program/易犯错误记录.md)「模组自带资源包必须打进 jar 并注册为内置包」
 
