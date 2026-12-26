@@ -36,6 +36,7 @@
     "ItemElytraMixin",
     "ItemSharedToolBehaviorMixin",
     "ItemStackGetAttributeModifiersMixin",
+    "ItemStackLegacyElixirBottleMixin",
     "ItemStackSharedToolBehaviorMixin",
     "PlayerCanEatMixin",
     "ServerGamePacketListenerImplMixin",
