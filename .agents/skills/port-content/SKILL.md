@@ -47,6 +47,7 @@ description: 将原版 PasterDream 已实装的方块、物品、装备、饰品
 
 - 写入 `document/design/ID映射表.md`
 - 在 `tools/` 下运行 `python generate_id_mapping.py` 刷新 `mapping.json`
+- 多个旧 ID 合并为同一物品时，核对[物品栈 NBT 迁移](../../../document/rule/program/易犯错误记录.md#多个旧物品合并到带-nbt-的同一物品)与 `LegacyRegistryCompat`。
 - **完全新设计 / 原作废案**（非搬运）**不**登记映射表，改登记 `document/design/新内容列表.md`
 
 ---

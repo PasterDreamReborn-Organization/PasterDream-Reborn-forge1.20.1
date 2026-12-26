@@ -55,6 +55,12 @@ public final class LegacyIdRemapper {
      * @return 当前物品 ID，{@code null} 输入返回 {@code null}
      */
     public static ResourceLocation item(ResourceLocation id) {
+        if (id != null && LegacyElixirBottleCompat.isLegacyBottle(id)) {
+            // 仅含物品 ID 的配置没有流体 NBT，统一解析到灵药瓶。
+            ResourceLocation bottle = id("elixir_bottle");
+            LOGGER.info("Legacy id '{}' in config/input remapped to '{}'", id, bottle);
+            return bottle;
+        }
         return remap(ITEMS, id);
     }
 
