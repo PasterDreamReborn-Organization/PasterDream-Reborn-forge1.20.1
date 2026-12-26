@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.datagen.util.RecipeHelpers;
 import com.pasterdream.pasterdreammod.helper.ContainerBalanceHelper;
+import com.pasterdream.pasterdreammod.world.fluid.drinkablefluid.MeltDreamLiquidFluid;
 import com.pasterdream.pasterdreammod.world.item.DeepTreasureItem;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
@@ -25,6 +26,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.common.crafting.ConditionalRecipe;
+import net.minecraftforge.common.crafting.DifferenceIngredient;
+import net.minecraftforge.common.crafting.PartialNBTIngredient;
 import net.minecraftforge.common.crafting.conditions.IConditionBuilder;
 import com.pasterdream.pasterdreammod.world.conditions.DyedreamWorldLeapstoneEnabledCondition;
 
@@ -2706,6 +2709,20 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 .define('c', ModItems.GLASS_JAR.get())
                 .unlockedBy(getHasName(ModItems.GLASS_JAR.get()), has(ModItems.GLASS_JAR.get()))
                 .save(pWriter);
+
+        // 空瓶与装液瓶共用 ID，排除带 Fluid 的瓶子。融梦涌泉桶通过 craftRemainder 返还空桶。
+        CompoundTag hasFluid = new CompoundTag();
+        hasFluid.put("Fluid", new CompoundTag());
+        Ingredient emptyBottle = DifferenceIngredient.of(Ingredient.of(ModItems.ELIXIR_BOTTLE.get()),
+                PartialNBTIngredient.of(ModItems.ELIXIR_BOTTLE.get(), hasFluid));
+        CompoundTag filledBottle = new CompoundTag();
+        filledBottle.put("Fluid", MeltDreamLiquidFluid.Source.getHaveThisFluidItemNBT(1000));
+        saveShapelessWithNbt(
+                ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ELIXIR_BOTTLE.get())
+                        .requires(ModItems.MELT_DREAM_LIQUID_BUCKET.get())
+                        .requires(emptyBottle)
+                        .unlockedBy(getHasName(ModItems.MELT_DREAM_LIQUID_BUCKET.get()), has(ModItems.MELT_DREAM_LIQUID_BUCKET.get())),
+                pWriter, "fill_elixir_bottle_with_melt_dream_liquid", filledBottle, null);
 
         // 重做酵母合成配方（产物罐子数多于输入空罐子数，自动配平）
         saveContainerBalancedShapeless(
