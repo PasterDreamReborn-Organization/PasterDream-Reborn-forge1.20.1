@@ -36,6 +36,7 @@ ModKeyMappings (按键) → BlinkPacket (网络) → BlinkSkill (逻辑) → Eva
 - 网络包注册在 `init/ModNetwork.java`
 - 技能逻辑放 `world/skill/`，纯效果定义放 `world/effect/`（业务逻辑不要塞进 MobEffect 类）
 - 需「不可被牛奶 / totem / `/effect clear` / 其它 mod 清除」的效果标记实现 `world/effect/ProtectedRemovalEffect`，正当移除前调用其 `allowRemoval`（由 `ProtectedEffectRemovalMixin` 统一拦截，参考暗影窥视 / 回避）
+- 需要强制允许施加时，另行覆写 `forceApplicableWhenAffected()` 返回 `true`，由 `ProtectedEffectRemovalMixin` 跳过 Forge 的 `MobEffectEvent.Applicable` 判定（参考 `EvasionEffect`）
 
 ---
 
