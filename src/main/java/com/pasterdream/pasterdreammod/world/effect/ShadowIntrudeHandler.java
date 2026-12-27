@@ -2,7 +2,6 @@ package com.pasterdream.pasterdreammod.world.effect;
 
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.helper.AdvancementHelper;
-import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModSounds;
 import com.pasterdream.pasterdreammod.world.entity.terrorbeak.TerrorbeakEntity;
@@ -175,8 +174,7 @@ public class ShadowIntrudeHandler {
         }
         sendMessage(entity, "message.pasterdream.shadow_intrude.end_1");
         sendMessage(entity, "message.pasterdream.shadow_intrude.end_2");
-        ShadowSpyonEffect.allowRemoval(entity);
-        entity.removeEffect(ModEffects.SHADOW_SPYON.get());
+        ProtectedEffects.endShadowSpyonAfterTick(entity);
     }
 
     private static void sendMessage(LivingEntity entity, String key) {

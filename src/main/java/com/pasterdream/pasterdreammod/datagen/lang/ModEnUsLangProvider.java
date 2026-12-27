@@ -1437,6 +1437,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("subtitles.pasterdream.evasion", "Evasion");
         add("subtitles.pasterdream.cloak", "Cloak unfurls");
 
+        add("command.pasterdream.effect.cleared", "Removed permanent protected effects from %s: %s");
+        add("command.pasterdream.effect.none", "%s has no matching permanent protected effects");
+
         // Low San effect commands
         add("command.pasterdream.lowsan.overlay", "Low San screen overlay");
         add("command.pasterdream.lowsan.overlay.set", "Low San screen overlay set to %s");

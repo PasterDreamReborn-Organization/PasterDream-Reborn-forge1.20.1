@@ -1618,6 +1618,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("subtitles.pasterdream.evasion", "瞬身术: 回避");
         add("subtitles.pasterdream.cloak", "衣装展开");
 
+        add("command.pasterdream.effect.cleared", "已清除 %s 的以下无限时长保护效果：%s");
+        add("command.pasterdream.effect.none", "%s 没有符合条件的无限时长保护效果");
+
         // 低San效果指令
         add("command.pasterdream.lowsan.overlay", "低San屏幕覆盖层");
         add("command.pasterdream.lowsan.overlay.set", "低San屏幕覆盖层已%s");

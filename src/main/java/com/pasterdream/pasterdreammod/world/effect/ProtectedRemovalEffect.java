@@ -1,28 +1,34 @@
 package com.pasterdream.pasterdreammod.world.effect;
 
-import net.minecraft.world.entity.LivingEntity;
+import com.pasterdream.pasterdreammod.PasterDreamMod;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.entity.living.MobEffectEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
-/**
- * 「不可被外部清除」的状态效果标记接口（如暗影窥视、回避）。
- * <p>
- * 实现该接口的效果无法被外部清除逻辑移除（牛奶、totem、/effect clear、其它 mod 的清除），
- * 由 {@code ProtectedEffectRemovalMixin} 拦截。仅当通过效果自身的授权方法
- * （如 {@code allowRemoval(LivingEntity)}）显式授权后，正当的移除才能生效；
- * 效果自身计时到期走 {@code iterator.remove()} 路径，不受影响。
- */
-public interface ProtectedRemovalEffect {
+import java.util.ArrayList;
+import java.util.List;
 
-    /** 是否已授权本次移除（只读，不消费授权）。 */
-    boolean hasRemovalAllowance(LivingEntity entity);
+/** 强制施加、免疫外部清除，保留原版计时和隐藏效果。 */
+@Mod.EventBusSubscriber(modid = PasterDreamMod.MOD_ID)
+public abstract class ProtectedRemovalEffect extends MobEffect {
+    protected ProtectedRemovalEffect(MobEffectCategory category, int color) {
+        super(category, color);
+    }
 
-    /** 消费一次授权：已授权返回 true（允许移除），否则返回 false（阻止移除）。 */
-    boolean consumeRemovalAllowance(LivingEntity entity);
+    @Override
+    public final List<ItemStack> getCurativeItems() {
+        return new ArrayList<>(); // Forge 允许其他模组通过 addCurativeItem 修改实例列表。
+    }
 
-    /**
-     * 是否强制可被施加：为 true 时 {@code LivingEntity#canBeAffected} 恒返回 true，
-     * 直接跳过 Forge 的 {@code MobEffectEvent.Applicable}，避免被其它模组以 DENY 阻止。
-     */
-    default boolean forceApplicableWhenAffected() {
-        return false;
+    // 旧存档或其他模组可能直接给实例设置治愈物品，Forge 会通过迭代器移除。
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onRemove(MobEffectEvent.Remove event) {
+        if (event.getEffect() instanceof ProtectedRemovalEffect && !event.getEntity().level().isClientSide()) {
+            event.setCanceled(true);
+        }
     }
 }

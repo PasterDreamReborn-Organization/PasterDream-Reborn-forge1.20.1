@@ -37,6 +37,7 @@ description: 评估或修改针对原版或其他模组的 Mixin 注入，排查
 | 用途 | 路径 |
 |------|------|
 | Mixin 注入类 | `src/main/java/com/pasterdream/pasterdreammod/mixin/` |
+| 受保护效果的施加与清除 | `ProtectedEffectRemovalMixin`、`world/effect/ProtectedEffects.java`，调试清理隐藏层用 `MobEffectInstanceAccessorMixin`，见[受保护状态效果](../../../document/rule/program/架构规范.md#受保护状态效果) |
 | 加护的无敌判定、禁止扣血与死亡保护 | `CeciliaLivingEntityMixin`、`CeciliaPlayerMixin`、`CeciliaServerPlayerMixin`、`CeciliaSynchedEntityDataMixin` 和客户端 `CeciliaLocalPlayerMixin`，见[塞西莉亚的加护](../../../document/rule/program/架构规范.md#塞西莉亚的加护) |
 | 旧灵药瓶读档 | `ItemStackLegacyElixirBottleMixin` → [饮品与灵药瓶](../../../document/rule/program/架构规范.md#饮品与灵药瓶) |
 | Mixin 配置 | `src/main/resources/pasterdream.mixins.json` |

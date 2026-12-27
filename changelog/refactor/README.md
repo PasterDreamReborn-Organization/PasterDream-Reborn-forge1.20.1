@@ -25,3 +25,4 @@
 |------|-----------|------|------|
 | 2026-11-12 | 0.9.0beta2~1.0.0alpha | 工具系列共享行为统一（Mixin 派发） | [2026-11-12-tool-series-shared-behavior.md](2026-11-12-tool-series-shared-behavior.md) |
 | 2026-12-25 | 1.1.0 | BOSS 软限伤与最终扣血结算 | [2026-12-25-boss-damage-limits.md](2026-12-25-boss-damage-limits.md) |
+| 2026-12-27 | 1.1.0 | 受保护状态效果的施加、恢复与消耗 | [2026-12-27-protected-effects.md](2026-12-27-protected-effects.md) |
