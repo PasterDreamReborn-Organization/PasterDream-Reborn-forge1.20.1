@@ -59,6 +59,7 @@ description: 新增或排查 Curios 饰品、ICurioItem、槽位标签、重复�
 | 饰品实现 | `world/item/curio/` |
 | 夜明蝶手持切换模式与佩戴夜视 | `world/item/curio/LightButterflyCurioItem.java`（`use`、`curioTick`） |
 | 被动处理器 | `world/item/curio/CurioPassiveHandler.java` |
+| 免死饰品判定 | `CurioPassiveHandler#onLivingDamage`，见[Curios 集成规范](../../../document/rule/program/架构规范.md#curios-集成规范) |
 | 品质系统 | `world/item/ModRarities.java` |
 | 插槽注册 | `init/ModCuriosSlots.java` |
 | 插槽标签 | `src/main/resources/data/curios/tags/items/`（手动维护） |

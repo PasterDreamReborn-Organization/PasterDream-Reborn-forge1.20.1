@@ -51,6 +51,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
@@ -58,6 +59,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.NetworkHooks;
@@ -170,11 +172,13 @@ public class CurioPassiveHandler {
                 target.hurt(target.level().damageSources().indirectMagic(player, player), magicDamage);
             }
         }
+    }
 
-        // 塞西莉亚的加护 / 苍白骨针护符：拦截致命伤害
-        if (!(event.getEntity() instanceof Player player)) return;
-        // 致死判定（event.getAmount() 已计算抗性，此处加上伤害吸收）
-        if (player.getHealth() + player.getAbsorptionAmount() - event.getAmount() > 0.0F) return;
+    // 等护甲、抗性、伤害吸收和其他最终伤害修正结算后，再判断是否致死。
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onLivingDamage(LivingDamageEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) return;
+        if (!player.isAlive() || event.getAmount() < player.getHealth()) return;
 
         // 不死图腾优先级最高：手持图腾时交给原版结算，避免抢先消耗加护/护符
         if (!event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
