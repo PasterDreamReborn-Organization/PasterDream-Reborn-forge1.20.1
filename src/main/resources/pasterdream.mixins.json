@@ -6,6 +6,9 @@
   "mixins": [
     "BlockStateBaseMixin",
     "CampfireBlockEntityMixin",
+    "CeciliaLivingEntityMixin",
+    "CeciliaPlayerMixin",
+    "CeciliaServerPlayerMixin",
     "CombatTrackerMixin",
     "EatBlockGoalMixin",
     "EnchantBookForEmeraldsMixin",
