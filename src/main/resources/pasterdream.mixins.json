@@ -27,6 +27,7 @@
     "BrightButterflyCurioMixin",
     "SculkArmorWardenImmunityMixin",
     "ProtectedEffectRemovalMixin",
+    "MobEffectInstanceAccessorMixin",
     "WardenTargetMixin",
     "WanderingTraderTradesMixin",
     "WorldGenRegionMixin",

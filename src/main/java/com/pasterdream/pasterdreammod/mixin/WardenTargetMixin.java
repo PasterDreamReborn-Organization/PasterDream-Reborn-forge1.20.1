@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.mixin;
 
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -20,7 +21,7 @@ public class WardenTargetMixin {
         if (self instanceof Warden warden) {
             LivingEntity target = warden.getTarget();
             if (target instanceof Player player
-                    && player.hasEffect(ModEffects.SCULK_ARMOR.get())) {
+                    && ProtectedEffects.get(player, ModEffects.SCULK_ARMOR.get()) != null) {
                 warden.setTarget(null);
                 warden.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
                 warden.getBrain().eraseMemory(MemoryModuleType.ANGRY_AT);

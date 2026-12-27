@@ -6,7 +6,6 @@ import com.pasterdream.pasterdreammod.world.effect.CeciliaBlessingEffect;
 import com.pasterdream.pasterdreammod.world.effect.CeciliaHealthGuard;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class CeciliaLivingEntityMixin implements CeciliaHealthGuard {
@@ -128,14 +126,6 @@ public abstract class CeciliaLivingEntityMixin implements CeciliaHealthGuard {
         if (DATA_HEALTH_ID.equals(key) && (Object) this instanceof ServerPlayer player
                 && CeciliaBlessingEffect.protectsPlayer(player)) {
             pasterdream$observeHealth(player, player.getEntityData().get(DATA_HEALTH_ID));
-        }
-    }
-
-    // removeEffectNoUpdate 可绕过 removeEffect 和 Forge 事件。客户端仍需接收自然到期的移除包。
-    @Inject(method = "removeEffectNoUpdate", at = @At("HEAD"), cancellable = true, require = 1)
-    private void pasterdream$ceciliaKeepEffect(MobEffect effect, CallbackInfoReturnable<MobEffectInstance> cir) {
-        if (effect instanceof CeciliaBlessingEffect && !((LivingEntity) (Object) this).level().isClientSide()) {
-            cir.setReturnValue(null);
         }
     }
 }

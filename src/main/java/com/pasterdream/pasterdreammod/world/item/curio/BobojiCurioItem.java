@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.world.item.curio;
 
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
@@ -83,7 +84,7 @@ public class BobojiCurioItem extends Item implements ICurioItem {
         if (level.isClientSide()) return;
 
         var entity = slotContext.entity();
-        var evasion = entity.getEffect(ModEffects.EVASION.get());
+        var evasion = ProtectedEffects.get(entity, ModEffects.EVASION.get());
 
         // Detect a fresh blink: BlinkSkill records the cast time, so the evasion's exact
         // duration does not matter (the cross necklace may have extended it already).

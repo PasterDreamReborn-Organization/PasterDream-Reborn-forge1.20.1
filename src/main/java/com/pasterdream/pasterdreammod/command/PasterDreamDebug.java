@@ -3,6 +3,7 @@ package com.pasterdream.pasterdreammod.command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.pasterdream.pasterdreammod.command.effect.EffectDebug;
 import com.pasterdream.pasterdreammod.command.meltdreamenergy.IsNotNeed;
 import com.pasterdream.pasterdreammod.command.meltdreamenergy.MaxMeltDreamEnergy;
 import com.pasterdream.pasterdreammod.command.meltdreamenergy.MeltDreamEnergy;
@@ -21,6 +22,7 @@ public class PasterDreamDebug
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher)
     {
         dispatcher.register(Commands.literal("pasterdreamdebug")
+                .then(EffectDebug.command())
                 .then(Commands.literal("meltdreamenergy")
                         .then(Commands.literal("energyvalue")
                                 .then(Commands.argument("player", EntityArgument.player())
