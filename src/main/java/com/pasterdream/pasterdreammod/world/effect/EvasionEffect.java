@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * 回避无敌帧 buff，每级可抵挡一次伤害。
+ * 回避无敌帧 buff，强制允许施加，每级可抵挡一次伤害。
  * 效果无法被牛奶 / totem / {@code /effect clear} 或其它 mod 的清除逻辑移除，
  * 仅当伤害触发消耗一层时通过 {@link #allowRemoval(Entity)} 显式授权后才会被移除；
  * 效果自身计时到期不受影响。细节见 {@link ProtectedRemovalEffect}。
@@ -42,6 +42,11 @@ public class EvasionEffect extends MobEffect implements ProtectedRemovalEffect {
     @Override
     public boolean consumeRemovalAllowance(LivingEntity entity) {
         return ALLOWED_REMOVALS.remove(entity.getUUID());
+    }
+
+    @Override
+    public boolean forceApplicableWhenAffected() {
+        return true;
     }
 
     @Override
