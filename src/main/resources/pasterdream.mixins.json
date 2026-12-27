@@ -9,6 +9,7 @@
     "CeciliaLivingEntityMixin",
     "CeciliaPlayerMixin",
     "CeciliaServerPlayerMixin",
+    "CeciliaSynchedEntityDataMixin",
     "CombatTrackerMixin",
     "EatBlockGoalMixin",
     "EnchantBookForEmeraldsMixin",
@@ -49,6 +50,7 @@
   ],
   "client": [
     "CapeLayerMixin",
+    "CeciliaLocalPlayerMixin",
     "FogRendererMixin",
     "GuiPortalOverlayMixin",
     "LevelRendererMixin",
