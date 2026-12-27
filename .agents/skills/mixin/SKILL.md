@@ -37,6 +37,7 @@ description: 评估或修改针对原版或其他模组的 Mixin 注入，排查
 | 用途 | 路径 |
 |------|------|
 | Mixin 注入类 | `src/main/java/com/pasterdream/pasterdreammod/mixin/` |
+| 加护的无敌判定、禁止扣血与死亡保护 | `CeciliaLivingEntityMixin`、`CeciliaPlayerMixin`、`CeciliaServerPlayerMixin`，见[塞西莉亚的加护](../../../document/rule/program/架构规范.md#塞西莉亚的加护) |
 | 旧灵药瓶读档 | `ItemStackLegacyElixirBottleMixin` → [饮品与灵药瓶](../../../document/rule/program/架构规范.md#饮品与灵药瓶) |
 | Mixin 配置 | `src/main/resources/pasterdream.mixins.json` |
 | 亚伦柯斯竞技场天空与云 | `LevelRendererMixin`，雾色和黑雨见 [客户端渲染](../client-rendering/SKILL.md#文件速查) |

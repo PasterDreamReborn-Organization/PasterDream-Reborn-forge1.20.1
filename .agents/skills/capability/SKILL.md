@@ -47,6 +47,7 @@ description: 实现或排查玩家 Forge Capability，处理 SAN（理智）和�
 | SAN HUD | `client/SanTank.java` |
 | 低 SAN 失智视觉 | `client/LoseMind.java` |
 | 命令 | `command/meltdreamenergy/MeltDreamEnergy.java`、`command/san/San.java` |
+| 关闭 SAN 时的修补代价与加护免扣 | `capability/san/SanDisabledHealthCost.java` → `helper/PlayerHealthCost.java`，见[塞西莉亚的加护](../../../document/rule/program/架构规范.md#塞西莉亚的加护) |
 | SAN 群系倍率 | `helper/sanbiomeratemanager/` |
 
 ---

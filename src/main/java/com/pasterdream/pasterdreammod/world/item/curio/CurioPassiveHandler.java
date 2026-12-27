@@ -56,8 +56,6 @@ import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -106,44 +104,7 @@ public class CurioPassiveHandler {
     }
 
     @SubscribeEvent
-    public static void onLivingAttack(LivingAttackEvent event) {
-        // 塞西莉亚的加护：攻击无法命中
-        if (event.getEntity().hasEffect(ModEffects.CECILIA_BLESSING.get())) {
-            event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onLivingKnockBack(LivingKnockBackEvent event) {
-        // 塞西莉亚的加护：免疫击退
-        if (event.getEntity().hasEffect(ModEffects.CECILIA_BLESSING.get())) {
-            event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onMobEffectRemove(MobEffectEvent.Remove event) {
-        // 佩戴塞西莉亚的加护 / 失色的塞西莉亚的加护时，效果不可被移除
-        var instance = event.getEffectInstance();
-        if (instance == null || instance.getEffect() != ModEffects.CECILIA_BLESSING.get()) return;
-        if (event.getEntity() instanceof Player player
-                && (CuriosApi.getCuriosInventory(player).map(h ->
-                    h.findFirstCurio(ModItems.BLESSING_OF_CECILIA.get()).isPresent()
-                    || h.findFirstCurio(ModItems.FADED_BLESSING_OF_CECILIA.get()).isPresent()
-                ).orElse(false)
-                || QymCatEarsItem.hasFullSet(player))) {
-            event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
     public static void onLivingHurt(LivingHurtEvent event) {
-        // 塞西莉亚的加护生效中：取消所有伤害
-        if (event.getEntity().hasEffect(ModEffects.CECILIA_BLESSING.get())) {
-            event.setCanceled(true);
-            return;
-        }
-
         // 塞西莉亚的加护：常驻强制20%减伤
         if (event.getEntity() instanceof Player player
                 && CuriosApi.getCuriosInventory(player)

@@ -6,6 +6,7 @@ import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.capability.san.SanHelper;
 import com.pasterdream.pasterdreammod.helper.AdvancementHelper;
 import com.pasterdream.pasterdreammod.helper.MagicDamageHelper;
+import com.pasterdream.pasterdreammod.helper.PlayerHealthCost;
 import com.pasterdream.pasterdreammod.helper.cooldown.SkillCooldownHelper;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
 import com.pasterdream.pasterdreammod.init.ModSounds;
@@ -102,8 +103,7 @@ public class ShadowSwordItem extends SwordItem {
                 if (currentSan >= SKILL_SAN_COST) {
                     SanHelper.addPlayerSanAndSync(sp, -SKILL_SAN_COST);
                 } else {
-                    float newHealth = Math.max(SKILL_MIN_HP, player.getHealth() - SKILL_HP_COST);
-                    player.setHealth(newHealth);
+                    PlayerHealthCost.pay(sp, SKILL_HP_COST, SKILL_MIN_HP);
                 }
             }
             player.getPersistentData().putBoolean(NIGHTMARE_SLASH_TAG, true);
