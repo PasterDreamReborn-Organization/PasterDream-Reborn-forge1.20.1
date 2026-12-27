@@ -5,6 +5,7 @@ import com.pasterdream.pasterdreammod.init.ModEffects;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
@@ -29,7 +30,16 @@ public class CeciliaBlessingEffect extends MobEffect implements ProtectedRemoval
         return entity.hasEffect(ModEffects.CECILIA_BLESSING.get());
     }
 
+    public static boolean protectsPlayer(LivingEntity entity) {
+        return entity instanceof Player && entity.isAddedToWorld() && !entity.isRemoved() && isActive(entity);
+    }
+
     public static boolean preventDeath(LivingEntity entity) {
+        if (entity instanceof Player) {
+            if (!protectsPlayer(entity)) return false;
+            ((CeciliaHealthGuard) entity).pasterdream$restoreLife();
+            return true;
+        }
         if (!isActive(entity)) return false;
         if (!entity.level().isClientSide() && !(entity.getHealth() > 0)) {
             entity.setHealth(1.0F);

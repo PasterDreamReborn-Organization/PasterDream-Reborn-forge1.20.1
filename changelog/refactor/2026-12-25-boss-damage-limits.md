@@ -21,6 +21,5 @@
 
 ## 验证与扩展
 
-- `.\gradlew check` 包含 `checkBossDamage`。后者使用 `src/test/java` 下的 `BossDamageLimiterTest`，无需客户端。
 - 用刷怪蛋生成左右手，等入场抗性结束后，分别测试高额单击和同一 tick 的多段伤害。两只手互不消耗对方额度。破风骑士测试时避开技能无敌和被动无敌。
 - 新增 BOSS 时添加 `BossLimitProfile` 和配置快照映射，实现接口并通过共用入口委托父类。追加伤害仍走 `hurt`，不手动记账。
