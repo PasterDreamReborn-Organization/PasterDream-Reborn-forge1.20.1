@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.mixin;
 
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -23,7 +24,7 @@ public class PhantomTargetMixin {
                 ci.cancel();
             }
             if (self instanceof Warden
-                    && player.hasEffect(ModEffects.SCULK_ARMOR.get())) {
+                    && ProtectedEffects.get(player, ModEffects.SCULK_ARMOR.get()) != null) {
                 ci.cancel();
             }
         }

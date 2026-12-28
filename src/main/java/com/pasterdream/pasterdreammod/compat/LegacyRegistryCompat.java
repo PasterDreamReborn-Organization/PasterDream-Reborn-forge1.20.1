@@ -64,6 +64,8 @@ public final class LegacyRegistryCompat {
                 mapping.remap(ModItems.MELT_DREAM_AURORIAN_STEEL_INGOT.get());
             } else if (REMOVED_BLACK_METAL_GRAIN.equals(mapping.getKey())) {
                 mapping.remap(ModItems.BLACK_METAL_NUGGET.get());
+            } else if (LegacyElixirBottleCompat.isLegacyBottle(mapping.getKey())) {
+                mapping.remap(ModItems.ELIXIR_BOTTLE.get());
             }
         }
     }

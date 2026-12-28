@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.world.item.meltdreamtool;
 
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.helper.cooldown.SkillCooldownHelper;
 import com.pasterdream.pasterdreammod.helper.cooldown.SkillLockHelper;
 import com.pasterdream.pasterdreammod.init.ModEffects;
@@ -56,7 +57,7 @@ public class SharpMeltDreamSwordItem extends SwordItem implements MeltDreamTool 
                 return InteractionResultHolder.fail(stack);
             }
             // 染梦守护 buff 缩短冷却：3 秒 vs 5 秒
-            int cooldownTicks = player.hasEffect(ModEffects.DYEDREAM_ARMOR.get()) ? COOLDOWN_WITH_BUFF : COOLDOWN_WITHOUT_BUFF;
+            int cooldownTicks = ProtectedEffects.get(player, ModEffects.DYEDREAM_ARMOR.get()) != null ? COOLDOWN_WITH_BUFF : COOLDOWN_WITHOUT_BUFF;
             stack.getOrCreateTag().putBoolean(TAG_CHARGED, true);
             SkillCooldownHelper.applySharedCooldown(player, cooldownTicks);
             level.playSound(null, player.getX(), player.getY(), player.getZ(),

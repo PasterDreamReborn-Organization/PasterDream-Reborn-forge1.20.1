@@ -35,7 +35,7 @@ ModKeyMappings (按键) → BlinkPacket (网络) → BlinkSkill (逻辑) → Eva
 - 战技共享冷却即对 `#pasterdream:skill_cooldown` 标签物品写**原版物品冷却**（`SkillCooldownHelper.applySharedCooldown`，按 `skill_cooldown_reduction` 缩减：`ADDITION`、100% 封顶、0 冷却时不写冷却）；判定用 `player.getCooldowns().isOnCooldown(item)`（`use`/`useOn` 已由原版 `ServerPlayerGameMode` 自动拦截）。少数动作并入共享：萦风雷矛投掷用 `applySharedCooldownExact`（不缩放，与虚影 200t 对齐）+ `clearSharedCooldown` 提前解除
 - 网络包注册在 `init/ModNetwork.java`
 - 技能逻辑放 `world/skill/`，纯效果定义放 `world/effect/`（业务逻辑不要塞进 MobEffect 类）
-- 需「不可被牛奶 / totem / `/effect clear` / 其它 mod 清除」的效果标记实现 `world/effect/ProtectedRemovalEffect`，正当移除前调用其 `allowRemoval`（由 `ProtectedEffectRemovalMixin` 统一拦截，参考暗影窥视 / 回避）
+- 强制施加和防清除效果继承 `world/effect/ProtectedRemovalEffect`，回避扣层用 `ProtectedEffects.consumeEvasion`。见[受保护状态效果](../../../document/rule/program/架构规范.md#受保护状态效果)。
 
 ---
 

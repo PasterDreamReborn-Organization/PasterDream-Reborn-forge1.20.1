@@ -1,77 +1,117 @@
 package com.pasterdream.pasterdreammod.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.world.effect.ProtectedRemovalEffect;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Map;
 
-/**
- * 「不可清除」状态效果保护（{@link ProtectedRemovalEffect}，如暗影窥视、回避）。
- * <ul>
- *   <li>给予侧：{@link ProtectedRemovalEffect#forceApplicableWhenAffected()} 为 true 的效果，
- *       拦截 {@code LivingEntity#canBeAffected} 强制可施加，直接跳过 Forge 的
- *       {@code MobEffectEvent.Applicable}，避免被其它 mod（如神秘遗物的非欧立方）以 DENY 阻止
- *       （无需依赖事件监听器优先级）。</li>
- *   <li>移除侧：防止被外部清除逻辑移除（牛奶、totem、{@code /effect clear}、其它 mod 的清除）。
- *       只有经 {@link ProtectedRemovalEffect#consumeRemovalAllowance} 返回 true 的授权后，
- *       入侵完成 / 竞技场结束 / 成功回避等正当移除才能生效；效果自身计时到期不受影响。</li>
- * </ul>
- */
 @Mixin(LivingEntity.class)
-public class ProtectedEffectRemovalMixin {
+public abstract class ProtectedEffectRemovalMixin implements ProtectedEffects.Host {
+    @Shadow @Final private Map<MobEffect, MobEffectInstance> activeEffects;
+    @Shadow protected abstract void onEffectAdded(MobEffectInstance instance, Entity source);
+    @Shadow protected abstract void onEffectUpdated(MobEffectInstance instance, boolean reapply, Entity source);
+    @Shadow protected abstract void onEffectRemoved(MobEffectInstance instance);
 
-    @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true, remap = true)
-    private void pasterdream$forceCanBeAffected(MobEffectInstance effectInstance, CallbackInfoReturnable<Boolean> cir) {
-        if (effectInstance != null
-                && effectInstance.getEffect() instanceof ProtectedRemovalEffect protectedEffect
-                && protectedEffect.forceApplicableWhenAffected()) {
-            cir.setReturnValue(true);
+    @Unique private ProtectedEffects pasterdream$effects;
+
+    @Override
+    public ProtectedEffects pasterdream$protectedEffects() {
+        if (pasterdream$effects == null) {
+            pasterdream$effects = new ProtectedEffects(activeEffects, this::onEffectAdded,
+                    (instance, source) -> onEffectUpdated(instance, true, source), this::onEffectRemoved);
         }
+        return pasterdream$effects;
     }
 
-    @Inject(method = "removeEffect", at = @At("HEAD"), cancellable = true, remap = true)
-    private void pasterdream$protectRemoveEffect(MobEffect effect, CallbackInfoReturnable<Boolean> cir) {
-        LivingEntity self = (LivingEntity) (Object) this;
-        if (effect instanceof ProtectedRemovalEffect protectedEffect
-                && !protectedEffect.consumeRemovalAllowance(self)) {
-            cir.setReturnValue(false);
-        }
+    @Override
+    public MobEffectInstance pasterdream$findEffect(MobEffect effect) {
+        return pasterdream$effects == null ? activeEffects.get(effect) : pasterdream$effects.find(effect);
     }
 
-    @Inject(method = "removeAllEffects", at = @At("HEAD"), cancellable = true, remap = true)
-    private void pasterdream$protectRemoveAllEffects(CallbackInfoReturnable<Boolean> cir) {
-        LivingEntity self = (LivingEntity) (Object) this;
-        if (self.level().isClientSide()) {
+    @Unique
+    private boolean pasterdream$protect(MobEffect effect) {
+        return effect instanceof ProtectedRemovalEffect && !((LivingEntity) (Object) this).level().isClientSide();
+    }
+
+    @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true, require = 1)
+    private void pasterdream$forceApplicable(MobEffectInstance instance, CallbackInfoReturnable<Boolean> cir) {
+        if (instance.getEffect() instanceof ProtectedRemovalEffect) cir.setReturnValue(true);
+    }
+
+    @WrapMethod(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;)Z", require = 1)
+    private boolean pasterdream$apply(MobEffectInstance instance, Operation<Boolean> original) {
+        MobEffect effect = instance.getEffect();
+        if (!pasterdream$protect(effect)) return original.call(instance);
+        return pasterdream$protectedEffects().apply(effect, instance, null, () -> original.call(instance));
+    }
+
+    @WrapMethod(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z",
+            require = 1)
+    private boolean pasterdream$applyFrom(MobEffectInstance instance, Entity source, Operation<Boolean> original) {
+        MobEffect effect = instance.getEffect();
+        if (!pasterdream$protect(effect)) return original.call(instance, source);
+        return pasterdream$protectedEffects().apply(effect, instance, source, () -> original.call(instance, source));
+    }
+
+    @WrapMethod(method = "forceAddEffect", require = 1)
+    private void pasterdream$forceAdd(MobEffectInstance instance, Entity source, Operation<Void> original) {
+        MobEffect effect = instance.getEffect();
+        if (!pasterdream$protect(effect)) {
+            original.call(instance, source);
             return;
         }
-        List<MobEffect> effects = new ArrayList<>(self.getActiveEffectsMap().keySet());
-        boolean hasProtected = false;
-        for (MobEffect effect : effects) {
-            if (effect instanceof ProtectedRemovalEffect) {
-                hasProtected = true;
-                break;
-            }
+        pasterdream$protectedEffects().apply(effect, instance, source, () -> {
+            original.call(instance, source);
+            return true;
+        });
+    }
+
+    @Inject(method = "removeEffect", at = @At("HEAD"), cancellable = true, require = 1)
+    private void pasterdream$blockRemoval(MobEffect effect, CallbackInfoReturnable<Boolean> cir) {
+        if (pasterdream$protect(effect)) cir.setReturnValue(false);
+    }
+
+    // 客户端必须正常处理自然到期和合法移除包。
+    @Inject(method = "removeEffectNoUpdate", at = @At("HEAD"), cancellable = true, require = 1)
+    private void pasterdream$blockSilentRemoval(MobEffect effect, CallbackInfoReturnable<MobEffectInstance> cir) {
+        if (pasterdream$protect(effect)) cir.setReturnValue(null);
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("RETURN"), require = 1)
+    private void pasterdream$loadEffects(CompoundTag tag, CallbackInfo ci) {
+        if (pasterdream$effects != null || (!activeEffects.isEmpty()
+                && activeEffects.keySet().stream().anyMatch(this::pasterdream$protect))) {
+            pasterdream$protectedEffects().load();
         }
-        if (!hasProtected) {
-            return; // 无受保护效果：交给原方法
-        }
-        boolean removed = false;
-        for (MobEffect effect : effects) {
-            if (effect instanceof ProtectedRemovalEffect protectedEffect
-                    && !protectedEffect.hasRemovalAllowance(self)) {
-                continue; // 未授权：保留受保护效果
-            }
-            if (self.removeEffect(effect)) {
-                removed = true;
-            }
-        }
-        cir.setReturnValue(removed);
+    }
+
+    @Inject(method = "addAdditionalSaveData", at = @At("HEAD"), require = 1)
+    private void pasterdream$beforeSave(CompoundTag tag, CallbackInfo ci) {
+        if (pasterdream$effects != null) pasterdream$effects.repairAll();
+    }
+
+    @Inject(method = "tickEffects", at = @At("HEAD"), require = 1)
+    private void pasterdream$beforeEffects(CallbackInfo ci) {
+        if (pasterdream$effects != null) pasterdream$effects.repairAll();
+    }
+
+    @Inject(method = "tickEffects", at = @At("RETURN"), require = 1)
+    private void pasterdream$afterEffects(CallbackInfo ci) {
+        if (pasterdream$effects != null) pasterdream$effects.afterTick();
     }
 }

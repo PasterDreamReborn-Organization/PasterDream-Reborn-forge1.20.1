@@ -1,5 +1,6 @@
 package com.pasterdream.pasterdreammod.mixin;
 
+import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,7 +18,7 @@ public class SculkArmorWardenImmunityMixin {
     private void onHurt(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity self = (LivingEntity) (Object) this;
         if (self instanceof Player player
-                && player.hasEffect(ModEffects.SCULK_ARMOR.get())
+                && ProtectedEffects.get(player, ModEffects.SCULK_ARMOR.get()) != null
                 && source.getEntity() instanceof Warden) {
             cir.setReturnValue(false);
         }

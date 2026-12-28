@@ -1592,7 +1592,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("effect.pasterdream.cecilia_blessing", "塞西莉亚的加护");
         add("effect.pasterdream.cecilia_blessing.description", "戴着塞西莉娅受到致命伤害后获得，效果期间获得伤害免疫。");
         add("effect.pasterdream.rest", "休憩");
-        add("effect.pasterdream.rest.description", "触摸琴雨梦玩偶或睡觉后获得，效果持续期间获得理智光环。");
+        add("effect.pasterdream.rest.description", "在琴雨梦玩偶，营火附近或通过睡觉获得，效果持续期间获得理智光环。");
         add("effect.pasterdream.dream_harp_of_wanderer", "漂泊旅者的染梦竖琴");
         add("effect.pasterdream.dream_harp_of_wanderer.description", "使用漂泊旅者的染梦竖琴后获得，漂泊旅者的染梦竖琴可以从染梦列车中得到。");
         add("effect.pasterdream.guard", "守护");
@@ -1617,6 +1617,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("attribute.pasterdream.ranged_charge_time_reduction", "拉弓与装填时间缩减");
         add("subtitles.pasterdream.evasion", "瞬身术: 回避");
         add("subtitles.pasterdream.cloak", "衣装展开");
+
+        add("command.pasterdream.effect.cleared", "已清除 %s 的以下无限时长保护效果：%s");
+        add("command.pasterdream.effect.none", "%s 没有符合条件的无限时长保护效果");
 
         // 低San效果指令
         add("command.pasterdream.lowsan.overlay", "低San屏幕覆盖层");

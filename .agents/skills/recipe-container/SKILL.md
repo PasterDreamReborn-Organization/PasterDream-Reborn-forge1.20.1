@@ -27,8 +27,10 @@ description: 新增、调整或排查合成与加工配方、工艺方块、容�
 - 平衡公式：`cancelCount = min(F, max(0, O - E))`
 - `O > E + F` → 无法配平，datagen 报错；`O = E` → 天然平衡；`O < E` → 正常返还
 
-**新建填充容器物品必须做：**
-1. 设 `craftRemainder`（`PasterDreamDrinkAndFoodProperties` 已协变返回，普通 Item 用 `new Item.Properties().craftRemainder(...)`）
+[饮品与灵药瓶](../../../document/rule/program/架构规范.md#饮品与灵药瓶)说明了固定饮品和自带流体能力的灵药瓶如何区分。
+
+**新建有独立成品 ID 的固定填充容器必须做：**
+1. 设 `new Item.Properties().craftRemainder(...)`，饮用效果由 `IDrinkableFluid` 提供
 2. 在 `ModFluidContainerRelation.java` 用 `FluidContainerRegistry.register(空容器, 流体, 量, 填充容器)` 注册关系
 
 **datagen 写法：** 产物是填充容器的配方用 `saveContainerBalancedShapeless` / `saveContainerBalancedShaped`，校验参数 `(产物, 产物数量, 原料1, 数量1, ...)`，无需手动补空罐子。
