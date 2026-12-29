@@ -3249,6 +3249,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tip.pasterdream.null_tip", "java.lang.NullPointerException:Tooltip for the mod is Null");
         add("tip.pasterdream.repeated_title", "PasterDream Tip: PasterDream Tip: PasterDream Tip: PasterDream Tip:");
         add("tip.pasterdream.click_to_enter_text", "Click to enter text");
+        add("tip.pasterdream.f3_c_crash", "Holding down F3 + C will crash the game. (It's not a bug.)");
+        add("tip.pasterdream.alt_f4_close", "Alt + F4 closes the active window. Don't let anyone trick you into pressing it!");
 
         // 人生哲理
         add("tip.pasterdream.place_to_return", "Some things stay the same, and some change. Even so, there's still a place I want to return to.");
