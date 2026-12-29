@@ -3357,6 +3357,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("tip.pasterdream.null_tip", "java.lang.NullPointerException:Tooltip for the mod is Null");
         add("tip.pasterdream.repeated_title", "PasterDream Tip: PasterDream Tip: PasterDream Tip: PasterDream Tip:");
         add("tip.pasterdream.click_to_enter_text", "点击输入文本");
+        add("tip.pasterdream.f3_c_crash", "长按 F3 + C 会导致游戏崩溃。（这不是BUG）");
+        add("tip.pasterdream.alt_f4_close", "Alt + F4 会关闭选中的窗口，别被人骗着按了。");
 
         // 人生哲理
         add("tip.pasterdream.place_to_return", "有的事物依然不变，也有的却已经改变。即便如此——也有想要回到的地方。");

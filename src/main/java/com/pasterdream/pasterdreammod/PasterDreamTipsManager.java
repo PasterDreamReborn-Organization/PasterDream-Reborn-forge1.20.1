@@ -95,6 +95,8 @@ public class PasterDreamTipsManager {
             "tip.pasterdream.null_tip",
             "tip.pasterdream.repeated_title",
             "tip.pasterdream.click_to_enter_text",
+            "tip.pasterdream.f3_c_crash",
+            "tip.pasterdream.alt_f4_close",
 
             // 人生哲理
             "tip.pasterdream.place_to_return",
