@@ -30,6 +30,7 @@
 | [datagen](.agents/skills/datagen/SKILL.md) | 运行或排查 runData，维护生成器、标签、模型和翻译 |
 | [entity](.agents/skills/entity/SKILL.md) | 生物、弹射物、AI、掉落和自然生成 |
 | [worldgen](.agents/skills/worldgen/SKILL.md) | 维度、群系、结构、地物和跨维度传送 |
+| [minecraft-art](.agents/skills/minecraft-art/SKILL.md) | 原版风格建模与像素美术，物品、方块和实体纹理的绘制与评审 |
 | [client-rendering](.agents/skills/client-rendering/SKILL.md) | 渲染层、GeckoLib、HUD、粒子、音效和加载提示 |
 | [recipe-container](.agents/skills/recipe-container/SKILL.md) | 配方、容器返还与平衡、NBT 保留、工艺方块和 JEI |
 | [curio](.agents/skills/curio/SKILL.md) | Curios 饰品、插槽、装备限制和被动效果 |
