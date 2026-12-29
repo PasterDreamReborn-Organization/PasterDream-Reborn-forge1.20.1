@@ -15,6 +15,7 @@ import com.pasterdream.pasterdreammod.init.ModNetwork;
 import com.pasterdream.pasterdreammod.init.ModParticleTypes;
 import com.pasterdream.pasterdreammod.init.ModSounds;
 import com.pasterdream.pasterdreammod.network.curio.CurioActivationPacket;
+import com.pasterdream.pasterdreammod.world.effect.CeciliaBlessingEffect;
 import com.pasterdream.pasterdreammod.world.item.PotionBottleItem;
 import com.pasterdream.pasterdreammod.world.entity.ThrownPotionBottle;
 import com.pasterdream.pasterdreammod.world.entity.TrailArrowEntity;
@@ -181,7 +182,7 @@ public class CurioPassiveHandler {
             }
 
             // 施加效果：无敌（5秒），抗性V、回复X、吸收V、速度II（10秒）
-            player.addEffect(new MobEffectInstance(ModEffects.CECILIA_BLESSING.get(), 100, 0, false, false));
+            CeciliaBlessingEffect.grant(player, 100);
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 4, false, false));
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 9, false, false));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 4, false, false));
@@ -219,7 +220,7 @@ public class CurioPassiveHandler {
                 }
 
                 // 施加效果：1.5秒塞西莉亚的加护 + 瞬间治疗
-                player.addEffect(new MobEffectInstance(ModEffects.CECILIA_BLESSING.get(), 30, 0, false, false));
+                CeciliaBlessingEffect.grant(player, 30);
                 player.addEffect(new MobEffectInstance(MobEffects.HEAL, 1, 0, false, false));
 
                 // 触发骨针使用进度

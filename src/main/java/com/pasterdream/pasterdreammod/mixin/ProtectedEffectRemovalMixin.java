@@ -2,6 +2,7 @@ package com.pasterdream.pasterdreammod.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.pasterdream.pasterdreammod.world.effect.CeciliaBlessingEffect;
 import com.pasterdream.pasterdreammod.world.effect.ProtectedEffects;
 import com.pasterdream.pasterdreammod.world.effect.ProtectedRemovalEffect;
 import net.minecraft.nbt.CompoundTag;
@@ -28,6 +29,8 @@ public abstract class ProtectedEffectRemovalMixin implements ProtectedEffects.Ho
     @Shadow protected abstract void onEffectRemoved(MobEffectInstance instance);
 
     @Unique private ProtectedEffects pasterdream$effects;
+    @Unique private boolean pasterdream$tickingEffects;
+    @Unique private MobEffectInstance pasterdream$pendingBlessing;
 
     @Override
     public ProtectedEffects pasterdream$protectedEffects() {
@@ -40,6 +43,9 @@ public abstract class ProtectedEffectRemovalMixin implements ProtectedEffects.Ho
 
     @Override
     public MobEffectInstance pasterdream$findEffect(MobEffect effect) {
+        if (pasterdream$pendingBlessing != null && pasterdream$pendingBlessing.getEffect() == effect) {
+            return pasterdream$pendingBlessing;
+        }
         return pasterdream$effects == null ? activeEffects.get(effect) : pasterdream$effects.find(effect);
     }
 
@@ -57,6 +63,12 @@ public abstract class ProtectedEffectRemovalMixin implements ProtectedEffects.Ho
     private boolean pasterdream$apply(MobEffectInstance instance, Operation<Boolean> original) {
         MobEffect effect = instance.getEffect();
         if (!pasterdream$protect(effect)) return original.call(instance);
+        // 中毒等持续伤害可能在遍历效果表时触发雕像。立即让保护判定可见，等遍历结束再新增条目。
+        if (pasterdream$tickingEffects && effect instanceof CeciliaBlessingEffect && !activeEffects.containsKey(effect)) {
+            if (pasterdream$pendingBlessing != null) return pasterdream$pendingBlessing.update(instance);
+            pasterdream$pendingBlessing = instance;
+            return true;
+        }
         return pasterdream$protectedEffects().apply(effect, instance, null, () -> original.call(instance));
     }
 
@@ -108,10 +120,17 @@ public abstract class ProtectedEffectRemovalMixin implements ProtectedEffects.Ho
     @Inject(method = "tickEffects", at = @At("HEAD"), require = 1)
     private void pasterdream$beforeEffects(CallbackInfo ci) {
         if (pasterdream$effects != null) pasterdream$effects.repairAll();
+        pasterdream$tickingEffects = true;
     }
 
     @Inject(method = "tickEffects", at = @At("RETURN"), require = 1)
     private void pasterdream$afterEffects(CallbackInfo ci) {
+        pasterdream$tickingEffects = false;
         if (pasterdream$effects != null) pasterdream$effects.afterTick();
+        if (pasterdream$pendingBlessing != null) {
+            MobEffectInstance blessing = pasterdream$pendingBlessing;
+            pasterdream$pendingBlessing = null;
+            ((LivingEntity) (Object) this).addEffect(blessing);
+        }
     }
 }

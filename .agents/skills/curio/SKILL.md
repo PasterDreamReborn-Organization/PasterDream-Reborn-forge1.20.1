@@ -60,7 +60,7 @@ description: 新增或排查 Curios 饰品、ICurioItem、槽位标签、重复�
 | 夜明蝶手持切换模式与佩戴夜视 | `world/item/curio/LightButterflyCurioItem.java`（`use`、`curioTick`） |
 | 被动处理器 | `world/item/curio/CurioPassiveHandler.java` |
 | 回避扣层与加护状态读取 | `ProtectedEffects.consumeEvasion`、`ProtectedEffects.get`，见[受保护状态效果](../../../document/rule/program/架构规范.md#受保护状态效果) |
-| 加护期间的无敌、生命快照与生命代价免除 | `world/effect/CeciliaBlessingEffect.java`、`helper/CeciliaHealthSnapshot.java`，见[塞西莉亚的加护](../../../document/rule/program/架构规范.md#塞西莉亚的加护) |
+| 加护与折翼天使雕像共用的无敌、生命快照与生命代价免除 | `CeciliaBlessingEffect.grant`、`FracturedAngelStatueHandler.afterDamage`、`helper/CeciliaHealthSnapshot.java`，见[塞西莉亚的加护](../../../document/rule/program/架构规范.md#塞西莉亚的加护) |
 | 免死饰品判定 | `CurioPassiveHandler#onLivingDamage`，见[Curios 集成规范](../../../document/rule/program/架构规范.md#curios-集成规范) |
 | 品质系统 | `world/item/ModRarities.java` |
 | 插槽注册 | `init/ModCuriosSlots.java` |
