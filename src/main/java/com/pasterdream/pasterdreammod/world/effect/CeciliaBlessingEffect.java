@@ -3,6 +3,7 @@ package com.pasterdream.pasterdreammod.world.effect;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModEffects;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
@@ -19,6 +20,11 @@ import net.minecraftforge.fml.common.Mod;
 public class CeciliaBlessingEffect extends ProtectedRemovalEffect {
     public CeciliaBlessingEffect() {
         super(MobEffectCategory.BENEFICIAL, 0xFFD700);
+    }
+
+    /** 各来源只决定触发时机和时长，续期与生命保护统一由加护效果处理。 */
+    public static void grant(Player player, int ticks) {
+        player.addEffect(new MobEffectInstance(ModEffects.CECILIA_BLESSING.get(), ticks, 0, false, false));
     }
 
     public static boolean isActive(LivingEntity entity) {
