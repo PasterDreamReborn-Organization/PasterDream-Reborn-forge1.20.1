@@ -1413,7 +1413,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("effect.pasterdream.cecilia_blessing", "Blessing of Cecilia");
         add("effect.pasterdream.cecilia_blessing.description", "Obtained after takes a fatal hit when equips Blessing of Cecilia, making you immune to damage while the effect lasts.");
         add("effect.pasterdream.rest", "Rest");
-        add("effect.pasterdream.rest.description", "Touch the QYM doll or get it after sleeping, and you'll get a san aura while the effect lasts.");
+        add("effect.pasterdream.rest.description", "Obtained near the QYM doll or campfire, or by sleeping. Gain a sanity aura while the effect lasts.");
         add("effect.pasterdream.dream_harp_of_wanderer", "DreamHarp of Wanderer");
         add("effect.pasterdream.dream_harp_of_wanderer.description", "Obtained after using the Dream Harp of Wanderer, the Dream Harp of Wanderer can be acquired from the Dyedream Train.");
         add("effect.pasterdream.guard", "Guard");

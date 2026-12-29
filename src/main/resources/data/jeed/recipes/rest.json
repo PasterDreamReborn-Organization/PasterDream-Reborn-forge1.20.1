@@ -16,6 +16,12 @@
     },
     {
       "tag": "minecraft:beds"
+    },
+    {
+      "item": "minecraft:campfire"
+    },
+    {
+      "item": "minecraft:soul_campfire"
     }
   ]
 }
