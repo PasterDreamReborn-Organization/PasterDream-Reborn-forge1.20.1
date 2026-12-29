@@ -34,7 +34,7 @@ public class ShadowDungeonGateBlock extends Block
 
     public ShadowDungeonGateBlock()
     {
-        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.CHAIN).strength(-1, 3600000).noOcclusion());
+        super(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).sound(SoundType.CHAIN).strength(-1, 3600000).noOcclusion().forceSolidOn());
         this.registerDefaultState(this.stateDefinition.any().setValue(PART, _3x3Part.MAIN));
     }
 
