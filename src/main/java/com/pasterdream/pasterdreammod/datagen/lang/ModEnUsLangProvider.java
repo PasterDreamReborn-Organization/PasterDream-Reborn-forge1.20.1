@@ -155,6 +155,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.WIND_JOURNEY_MUSIC_DISC.get(), "Music Disc");
         add(ModItems.WIND_JOURNEY_MUSIC_DISC.get().getDescriptionId() + ".desc", "§dPasterDream§7 - Wind Journey");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "Pineapple Love Sea");
+        add("tooltip.pasterdream.pineapple_love_sea", "——only need a sip, Make pineapple wolf drunk");
         add(ModItems.BLUE_HEART_OF_THE_SEA.get(), "Blue Heart Of The Sea");
         add(ModItems.ELDER_GUARDIAN_SCALE.get(), "Elder Guardian Scale");
         add(ModItems.RED_DEW.get(), "Red Dew");

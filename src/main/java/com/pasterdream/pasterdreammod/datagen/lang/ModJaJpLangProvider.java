@@ -159,10 +159,36 @@ public class ModJaJpLangProvider extends LanguageProvider
         add(ModItems.WIND_JOURNEY_MUSIC_DISC.get(), "レコード");
         add(ModItems.WIND_JOURNEY_MUSIC_DISC.get().getDescriptionId() + ".desc", "§dPasterDream§7 - 風の旅路");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "パイナップル愛情込め海");
+        add("tooltip.pasterdream.pineapple_love_sea", "——一口だけ、パイナップルおおかみを酔わせる");
         add(ModItems.BLUE_HEART_OF_THE_SEA.get(), "青い海の心");
         add(ModItems.ELDER_GUARDIAN_SCALE.get(), "エルダーガーディアンの鱗");
         add(ModItems.RED_DEW.get(), "赤い露滴");
         add(ModItems.BLUE_DEW.get(), "青い露滴");
+
+
+        add(ModItems.SOUL_DUST.get(), "魂のダスト");
+        add(ModItems.SOUL_ESSENCE.get(), "魂のエッセンス");
+        add(ModItems.CHARGED_AMETHYST.get(), "チャージアメジスト");
+        add(ModItems.RUST_BLACK_METAL_GRAIN.get(), "錆びた金属の破片");
+        add(ModItems.BLACK_METAL_INGOT.get(), "黒金属のインゴット");
+        add(ModItems.BLACK_METAL_NUGGET.get(), "黒金属の塊");
+        add(ModItems.SHADOW_ALLOY_INGOT.get(), "影合金のインゴット");
+        add(ModItems.DYEDREAM_COROLLA.get(), "夢染まる花冠");
+        add(ModItems.WHITE_COROLLA.get(), "青白い花冠");
+        add(ModItems.WHITE_CRYSTAL.get(), "青白い水晶");
+        add(ModItems.SHADOW_HILT.get(), "凝集影剣の柄");
+        add(ModItems.TALENT_LIGHT.get(), "光タレント");
+        add(ModItems.TALENT_SHADOW.get(), "影タレント");
+        add("tooltip.pasterdream.shadow_hilt", "§7影の刃を作るコアラのコア材料");
+        add(ModItems.DREAM_TRAIN_TICKET.get(), "夢追い付く列車チケット");
+        add("tooltip.pasterdream.dream_train_ticket", "§7列車番号と夢が印刷された証憑");
+        add("tooltip.pasterdream.dream_train_ticket.usage", "§7頭のてっぺんに夢追い付く列車を召喚する、次元ごとに一回使用可能です");
+        add(ModItems.CONGEAL_WIND.get(), "風凝る");
+        add(ModItems.WIND_RUNNER_CRYSTAL.get(), "風ランナー水晶");
+        add(ModItems.PULSE_WIND_RUNNER_CRYSTAL.get(), "チャージ風ランナー水晶");
+        add(ModItems.CONGEAL_WIND_IRON_INGOT.get(), "風凝る鉄インゴット");
+        add(ModItems.CONGEAL_WIND_IRON_NUGGET.get(), "風凝る鉄塊");
+        add(ModItems.FLUFFY_WIND_ALLOY_INGOT.get(), "漂う風の合金インゴット");
 
 
     }
