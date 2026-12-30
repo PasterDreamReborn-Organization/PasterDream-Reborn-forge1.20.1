@@ -30,6 +30,7 @@ import com.pasterdream.pasterdreammod.world.item.arrows.ArrowDispenserBehaviors;
 import com.pasterdream.pasterdreammod.world.item.armoritem.qym.QymArmorEvents;
 import com.pasterdream.pasterdreammod.world.conditions.DyedreamWorldLeapstoneEnabledCondition;
 import com.pasterdream.pasterdreammod.world.dimension.AaroncosArenaTeleporter;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -338,8 +339,15 @@ public class PasterDreamMod
     // 让怪物立即停止追击与射击，而不是继续朝消失目标的方向攻击。
     @SubscribeEvent
     public void onConflictMarkRemoved(MobEffectEvent.Remove event) {
-        if (event.getEffect() != ModEffects.CONFLICT_MARK.get()) return;
-        LivingEntity marked = event.getEntity();
+        clearConflictTargets(event.getEntity(), event.getEffectInstance());
+    }
+    @SubscribeEvent
+    public void onConflictMarkExpired(MobEffectEvent.Expired event) {
+        clearConflictTargets(event.getEntity(), event.getEffectInstance());
+    }
+
+    private void clearConflictTargets(LivingEntity marked, MobEffectInstance effect) {
+        if (effect == null || effect.getEffect() != ModEffects.CONFLICT_MARK.get()) return;
         if (marked.level().isClientSide()) return;
 
         double range = Config.conflictMarkRange + 32.0;
