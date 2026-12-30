@@ -451,7 +451,8 @@ public class ProphecyCardItem extends Item {
                         || entity.getType() == ModEntities.SHAKING_CRYSTAL.get()
                         || entity.getType() == ModEntities.TERRASWORD_WAVE.get()
                         || entity.getType() == ModEntities.FOX_FIRE.get()
-                        || entity.getType() == ModEntities.SHADOW_MAGICBALL.get()) {
+                        || entity.getType() == ModEntities.SHADOW_MAGICBALL.get()
+                        || entity.getType() == ModEntities.NAMELESS.get()) {
                     continue;
                 }
                 Optional<Vec3> clip = entity.getBoundingBox().inflate(0.3).clip(eyePos, endPos);
