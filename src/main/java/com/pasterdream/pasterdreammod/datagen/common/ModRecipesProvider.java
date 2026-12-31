@@ -6,7 +6,7 @@ import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.datagen.util.RecipeHelpers;
 import com.pasterdream.pasterdreammod.helper.ContainerBalanceHelper;
 import com.pasterdream.pasterdreammod.world.fluid.drinkablefluid.MeltDreamLiquidFluid;
-import com.pasterdream.pasterdreammod.world.item.DeepTreasureItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.deeptreasureitem.DeepTreasureItem;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.init.ModRecipes;

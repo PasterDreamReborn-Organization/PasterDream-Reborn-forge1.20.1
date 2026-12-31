@@ -159,7 +159,7 @@ public class ModJaJpLangProvider extends LanguageProvider
         add(ModItems.WIND_JOURNEY_MUSIC_DISC.get(), "レコード");
         add(ModItems.WIND_JOURNEY_MUSIC_DISC.get().getDescriptionId() + ".desc", "§dPasterDream§7 - 風の旅路");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "パイナップル愛情込め海");
-        add("tooltip.pasterdream.pineapple_love_sea", "——一口だけ、パイナップルおおかみを酔わせる");
+        add("tooltip.pasterdream.pineapple_love_sea", "§7§o--一口だけ、パイナップルおおかみを酔わせる");
         add(ModItems.BLUE_HEART_OF_THE_SEA.get(), "青い海の心");
         add(ModItems.ELDER_GUARDIAN_SCALE.get(), "エルダーガーディアンの鱗");
         add(ModItems.RED_DEW.get(), "赤い露滴");

@@ -1,9 +1,8 @@
 package com.pasterdream.pasterdreammod.event;
 
 import com.pasterdream.pasterdreammod.Config;
-import com.pasterdream.pasterdreammod.helper.itemwithnbt.blueprintwithnbt.BluePrintWithNBT;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.item.blueprints.BluePrintWithNBTToCreativeModeTab;
+import com.pasterdream.pasterdreammod.world.item.functionitem.blueprints.BluePrintWithNBTToCreativeModeTab;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;

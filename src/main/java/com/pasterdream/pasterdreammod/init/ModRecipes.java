@@ -21,9 +21,9 @@ import com.pasterdream.pasterdreammod.world.block.machine.shadowblastfurnace.Sha
 import com.pasterdream.pasterdreammod.world.block.machine.shadowblastfurnace.ShadowBlastFurnaceRecipeSerializer;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableRecipe;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableRecipeSerializer;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarCraftingRecipe;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarRecipe;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarRecipeSerializer;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarCraftingRecipe;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarRecipe;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarRecipeSerializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;

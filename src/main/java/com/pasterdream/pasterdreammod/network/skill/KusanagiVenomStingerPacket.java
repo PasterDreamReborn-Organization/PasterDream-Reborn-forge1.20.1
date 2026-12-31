@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.network.skill;
 
-import com.pasterdream.pasterdreammod.world.item.grasstool.MurakumoKusanagiItem;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.grasstool.MurakumoKusanagiItem;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;

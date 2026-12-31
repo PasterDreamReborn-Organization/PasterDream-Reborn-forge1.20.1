@@ -4,7 +4,7 @@ import com.pasterdream.pasterdreammod.network.curio.KaichuOmamoriActivationPacke
 import com.pasterdream.pasterdreammod.network.curio.CloakActivationPacket;
 import com.pasterdream.pasterdreammod.network.fluffywindalloy.WindHoverInputPacket;
 import com.pasterdream.pasterdreammod.network.skill.BlinkPacket;
-import com.pasterdream.pasterdreammod.world.item.armoritem.FluffyWindAlloyArmorHandler;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.FluffyWindAlloyArmorHandler;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;

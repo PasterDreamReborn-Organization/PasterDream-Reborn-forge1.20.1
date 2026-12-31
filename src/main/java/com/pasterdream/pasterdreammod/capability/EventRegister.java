@@ -11,7 +11,7 @@ import com.pasterdream.pasterdreammod.network.san.IsSanEnableSyncPacket;
 import com.pasterdream.pasterdreammod.network.san.MaxSanSyncPacket;
 import com.pasterdream.pasterdreammod.network.san.SanSyncPacket;
 import com.pasterdream.pasterdreammod.Config;
-import com.pasterdream.pasterdreammod.world.item.meltdreamcrystalchestresettool.MeltDreamCrystalChestResetCooldown;
+import com.pasterdream.pasterdreammod.world.item.debugitem.meltdreamcrystalchestresettool.MeltDreamCrystalChestResetCooldown;
 
 import com.pasterdream.pasterdreammod.tag.ModItemTags;
 import net.minecraft.core.registries.BuiltInRegistries;

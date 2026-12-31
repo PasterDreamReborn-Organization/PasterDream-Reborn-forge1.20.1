@@ -1,8 +1,8 @@
 package com.pasterdream.pasterdreammod.component;
 
 import com.pasterdream.pasterdreammod.helper.nonshadowcenteredstring.NonShadowString;
-import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookInfo;
-import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookScreen;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookInfo;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookScreen;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

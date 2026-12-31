@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.network.skill;
 
-import com.pasterdream.pasterdreammod.world.item.TerraBladeItem;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.TerraBladeItem;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;

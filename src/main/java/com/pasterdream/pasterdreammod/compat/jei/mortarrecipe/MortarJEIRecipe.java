@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.compat.jei.mortarrecipe;
 
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.FluidIngredient;
 import com.pasterdream.pasterdreammod.helper.pasterdreamingredient.ItemIngredient;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarRecipe;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarRecipe;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;

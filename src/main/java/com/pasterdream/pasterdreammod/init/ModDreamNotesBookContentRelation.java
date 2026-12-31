@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.helper.renderhelper.GUIBackGroundRender;
-import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookRegistry;
 import net.minecraft.network.chat.Component;
 
 public class ModDreamNotesBookContentRelation
