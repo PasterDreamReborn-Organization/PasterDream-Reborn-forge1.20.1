@@ -26,6 +26,8 @@ import static net.minecraft.world.Containers.dropItemStack;
 
 public class WeaponWorkshopGrindStoneBlock extends HorizontalDirectionalBlockBenchBaseEntityBlock
 {
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(0 / 16.0, 0, -1 / 16.0, 18 / 16.0, 20 / 16.0, 17 / 16.0);
+
     public WeaponWorkshopGrindStoneBlock(Properties properties)
     {
         super(properties);
@@ -41,7 +43,6 @@ public class WeaponWorkshopGrindStoneBlock extends HorizontalDirectionalBlockBen
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(0 / 16.0, 0, -1 / 16.0, 18 / 16.0, 20 / 16.0, 17 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

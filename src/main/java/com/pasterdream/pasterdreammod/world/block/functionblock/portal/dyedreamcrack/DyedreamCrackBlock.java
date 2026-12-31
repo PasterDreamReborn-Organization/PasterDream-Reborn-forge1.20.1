@@ -34,6 +34,7 @@ import java.util.List;
 
 public class DyedreamCrackBlock extends HorizontalDirectionalGenericBlock
 {
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(7 / 16.0, -8 / 16.0, -8 / 16.0, 9 / 16.0, 24 / 16.0, 24 / 16.0);
     private static final ResourceKey<Level> DYEDREAM_WORLD = ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("pasterdream", "dyedream_world"));
     private static final ResourceLocation DYEDREAM_CRACK_ADV = ResourceLocation.fromNamespaceAndPath("pasterdream", "story/dyedream_crack");
     private static final ResourceLocation FIRST_CONTACT_ADV = ResourceLocation.fromNamespaceAndPath("pasterdream", "story/first_contact_dyedream_crack");
@@ -46,7 +47,6 @@ public class DyedreamCrackBlock extends HorizontalDirectionalGenericBlock
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(7 / 16.0, -8 / 16.0, -8 / 16.0, 9 / 16.0, 24 / 16.0, 24 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

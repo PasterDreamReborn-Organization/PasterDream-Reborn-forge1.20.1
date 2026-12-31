@@ -31,6 +31,7 @@ import java.util.List;
 public class ShadowBedBlock extends HorizontalDirectionalBlockBenchBaseEntityBlock
 {
     public static final EnumProperty<_2Part> PART = MultiBlockProperties._2PART;
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(0 / 16.0, 0, -3 / 16.0, 19 / 16.0, 11 / 16.0, 19 / 16.0);
 
     public ShadowBedBlock()
     {
@@ -41,8 +42,6 @@ public class ShadowBedBlock extends HorizontalDirectionalBlockBenchBaseEntityBlo
     @Override
     public VoxelShape getShape(BlockState blockState, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(0 / 16.0, 0, -3 / 16.0, 19 / 16.0, 11 / 16.0, 19 / 16.0);
-
         Direction facing = blockState.getValue(FACING);
         switch (blockState.getValue(PART))
         {

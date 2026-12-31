@@ -37,6 +37,10 @@ public class ShadowBlastFurnaceBlock extends HorizontalDirectionalBlockBenchBase
 {
     public static final EnumProperty<_3x3x3Part> PART = MultiBlockProperties._3x3x3PART;
 
+    public static List<List<List<VoxelShape>>> Floor0ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(7 / 16.0 ,0, 7 / 16.0, 41 / 16.0, 16 / 16.0, 41 / 16.0);
+    public static List<List<List<VoxelShape>>> Floor1ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(11 / 16.0 ,0, 11 / 16.0, 37 / 16.0, 16 / 16.0, 37 / 16.0);
+    public static List<List<List<VoxelShape>>> Floor2ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(13 / 16.0 ,0, 13 / 16.0, 35 / 16.0, 11 / 16.0, 35 / 16.0);
+
     public ShadowBlastFurnaceBlock(Properties properties)
     {
         super(properties);
@@ -62,10 +66,6 @@ public class ShadowBlastFurnaceBlock extends HorizontalDirectionalBlockBenchBase
     {
         Direction facing = blockState.getValue(FACING);
         VoxelShape shape = null;
-
-        List<List<List<VoxelShape>>> Floor0ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(7 / 16.0 ,0, 7 / 16.0, 41 / 16.0, 16 / 16.0, 41 / 16.0);
-        List<List<List<VoxelShape>>> Floor1ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(11 / 16.0 ,0, 11 / 16.0, 37 / 16.0, 16 / 16.0, 37 / 16.0);
-        List<List<List<VoxelShape>>> Floor2ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(13 / 16.0 ,0, 13 / 16.0, 35 / 16.0, 11 / 16.0, 35 / 16.0);
 
         switch (blockState.getValue(PART))
         {
@@ -436,40 +436,43 @@ public class ShadowBlastFurnaceBlock extends HorizontalDirectionalBlockBenchBase
 
                 for (_3x3x3Part eachPart : _3x3x3Part.values())
                 {
-                    if (eachPart == _3x3x3Part.MAIN)
+                    if (eachPart != _3x3x3Part.MAIN)
                     {
-                        continue;
-                    }
-
-                    BlockPos addonPos = _3x3x3_CalculatePartPosition.getPartPos(blockPosition, facing, eachPart);
-                    BlockState addonState = level.getBlockState(addonPos);
-                    if (addonState.getBlock() instanceof ShadowBlastFurnaceBlock)
-                    {
-                        level.destroyBlock(addonPos, false);
-                        level.removeBlockEntity(addonPos);
+                        BlockPos partPosition = _3x3x3_CalculatePartPosition.getPartPos(blockPosition, facing, eachPart);
+                        BlockState partState = level.getBlockState(partPosition);
+                        if (partState.getBlock() instanceof ShadowBlastFurnaceBlock)
+                        {
+                            level.destroyBlock(partPosition, false);
+                            level.removeBlockEntity(partPosition);
+                        }
                     }
                 }
             }
+                else
+                {
+                    level.removeBlockEntity(blockPosition);
+                    BlockPos mainPosition = _3x3x3_CalculatePartPosition.getMainPosFromAddon(blockPosition, facing, blockState.getValue(ShadowBlastFurnaceBlock.PART));
+                    level.destroyBlock(mainPosition, false);
+                }
         }
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos BlockPosition, BlockState state, @Nullable LivingEntity placer, ItemStack stack)
+    public void setPlacedBy(Level level, BlockPos BlockPosition, BlockState blockState, @Nullable LivingEntity placer, ItemStack itemStack)
     {
-        Direction facing = state.getValue(FACING);
+        Direction facing = blockState.getValue(FACING);
 
         if (!level.isClientSide)
         {
-            super.setPlacedBy(level, BlockPosition, state, placer, stack);
+            super.setPlacedBy(level, BlockPosition, blockState, placer, itemStack);
             for (_3x3x3Part part : _3x3x3Part.values())
             {
-                if (part == _3x3x3Part.MAIN)
+                if (part != _3x3x3Part.MAIN)
                 {
-                    continue;
+                    BlockPos partPosition = _3x3x3_CalculatePartPosition.getPartPos(BlockPosition, facing, part);
+                    level.setBlock(partPosition, this.defaultBlockState().setValue(PART, part).setValue(FACING, facing), 3);
+                    level.updateNeighborsAt(partPosition, this);
                 }
-                BlockPos partPos = _3x3x3_CalculatePartPosition.getPartPos(BlockPosition, facing, part);
-                level.setBlock(partPos, this.defaultBlockState().setValue(PART, part).setValue(FACING, facing), 3);
-                level.updateNeighborsAt(partPos, this);
             }
         }
     }

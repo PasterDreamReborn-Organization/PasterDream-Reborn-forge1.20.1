@@ -15,6 +15,8 @@ import java.util.List;
 
 public class ShadowChestBlock extends CrateBlock
 {
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(4 / 16.0, 0, 2 / 16.0, 12 / 16.0, 6 / 16.0, 14 / 16.0);
+
     public ShadowChestBlock(Properties properties)
     {
         super(properties);
@@ -30,7 +32,6 @@ public class ShadowChestBlock extends CrateBlock
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(4 / 16.0, 0, 2 / 16.0, 12 / 16.0, 6 / 16.0, 14 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

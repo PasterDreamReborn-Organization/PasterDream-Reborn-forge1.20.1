@@ -94,7 +94,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WIND_MOOR_LOG.get())
                 .add(ModBlocks.WIND_MOOR_WOOD.get())
                 .add(ModBlocks.STRIPPED_WIND_MOOR_LOG.get())
-                .add(ModBlocks.STRIPPED_WIND_MOOR_WOOD.get());
+                .add(ModBlocks.STRIPPED_WIND_MOOR_WOOD.get())
+                .add(ModBlocks.RESEARCH_TABLE.get());
 
         // 可以用镐来挖掘
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
