@@ -13,6 +13,8 @@ import java.util.List;
 
 public class WeaponWorkshopHammerBlock extends HorizontalDirectionalBlockBenchBlock
 {
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(5 / 16.0, 0, 3 / 16.0, 11 / 16.0, 26 / 16.0, 13 / 16.0);
+
     public WeaponWorkshopHammerBlock(Properties properties)
     {
         super(properties);
@@ -21,7 +23,6 @@ public class WeaponWorkshopHammerBlock extends HorizontalDirectionalBlockBenchBl
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(5 / 16.0, 0, 3 / 16.0, 11 / 16.0, 26 / 16.0, 13 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

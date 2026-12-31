@@ -37,6 +37,7 @@ import static net.minecraft.world.Containers.dropItemStack;
 public class DreamCauldronBlock extends HorizontalDirectionalGeckolibBaseEntityBlock
 {
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(-5 / 16.0, 0, -7 / 16.0, 21 / 16.0, 14 / 16.0, 23 / 16.0);
 
     public DreamCauldronBlock(Properties properties)
     {
@@ -60,8 +61,6 @@ public class DreamCauldronBlock extends HorizontalDirectionalGeckolibBaseEntityB
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(-5 / 16.0, 0, -7 / 16.0, 21 / 16.0, 14 / 16.0, 23 / 16.0);
-
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

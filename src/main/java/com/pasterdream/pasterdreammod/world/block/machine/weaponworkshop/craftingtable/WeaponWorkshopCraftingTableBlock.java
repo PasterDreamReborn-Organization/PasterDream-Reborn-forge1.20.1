@@ -30,6 +30,7 @@ import static net.minecraft.world.Containers.dropItemStack;
 public class WeaponWorkshopCraftingTableBlock extends HorizontalDirectionalBlockBenchBaseEntityBlock
 {
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(-1 / 16.0, 0, -3 / 16.0, 17 / 16.0, 13 / 16.0, 19 / 16.0);
 
     public WeaponWorkshopCraftingTableBlock(Properties properties)
     {
@@ -54,7 +55,6 @@ public class WeaponWorkshopCraftingTableBlock extends HorizontalDirectionalBlock
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(-1 / 16.0, 0, -3 / 16.0, 17 / 16.0, 13 / 16.0, 19 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

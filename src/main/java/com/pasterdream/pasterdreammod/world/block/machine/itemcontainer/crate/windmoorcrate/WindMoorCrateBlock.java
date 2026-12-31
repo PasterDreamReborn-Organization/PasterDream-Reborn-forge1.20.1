@@ -15,6 +15,8 @@ import java.util.List;
 
 public class WindMoorCrateBlock extends CrateBlock
 {
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(2 / 16.0, 0, 0, 14 / 16.0, 9 / 16.0, 16 / 16.0);
+
     public WindMoorCrateBlock(Properties properties)
     {
         super(properties);
@@ -30,7 +32,6 @@ public class WindMoorCrateBlock extends CrateBlock
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(2 / 16.0, 0, 0, 14 / 16.0, 9 / 16.0, 16 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

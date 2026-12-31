@@ -38,6 +38,7 @@ import java.util.List;
 public class ShadowDungeonBarrierBlock extends HorizontalDirectionalGenericBlock
 {
     public static final EnumProperty<_3x3Part> PART = MultiBlockProperties._3x3PART;
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(4 / 16.0, 0, 0, 12 / 16.0, 16 / 16.0, 16 / 16.0);
 
     public ShadowDungeonBarrierBlock()
     {
@@ -48,7 +49,6 @@ public class ShadowDungeonBarrierBlock extends HorizontalDirectionalGenericBlock
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(4 / 16.0, 0, 0, 12 / 16.0, 16 / 16.0, 16 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

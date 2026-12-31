@@ -26,6 +26,8 @@ import static net.minecraft.world.Containers.dropItemStack;
 
 public class WeaponWorkshopAnvilBlock extends HorizontalDirectionalBlockBenchBaseEntityBlock
 {
+    public static List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(3 / 16.0, 0, -3 / 16.0, 14 / 16.0, 16 / 16.0, 19 / 16.0);
+
     public WeaponWorkshopAnvilBlock(Properties properties)
     {
         super(properties);
@@ -41,7 +43,6 @@ public class WeaponWorkshopAnvilBlock extends HorizontalDirectionalBlockBenchBas
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(3 / 16.0, 0, -3 / 16.0, 14 / 16.0, 16 / 16.0, 19 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {

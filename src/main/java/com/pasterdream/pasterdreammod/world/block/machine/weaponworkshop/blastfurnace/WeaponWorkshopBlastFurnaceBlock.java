@@ -35,6 +35,10 @@ import static net.minecraft.world.Containers.dropItemStack;
 public class WeaponWorkshopBlastFurnaceBlock extends HorizontalDirectionalBlockBenchBaseEntityBlock
 {
     public static final EnumProperty<_2x4x2Part> PART = MultiBlockProperties._2x4x2PART;
+    public static List<List<List<VoxelShape>>> Floor0ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(1 / 16.0 ,0, 1 / 16.0, 32 / 16.0, 16 / 16.0, 31 / 16.0);
+    public static List<List<List<VoxelShape>>> Floor1ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(3 / 16.0 ,0, 2 / 16.0, 22 / 16.0, 16 / 16.0, 30 / 16.0);
+    public static List<List<List<VoxelShape>>> Floor2ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(6 / 16.0 ,0, 9 / 16.0, 18 / 16.0, 16 / 16.0, 23 / 16.0);
+    public static List<List<List<VoxelShape>>> Floor3ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(4 / 16.0 ,0, 8 / 16.0, 20 / 16.0, 7 / 16.0, 24 / 16.0);
 
     public WeaponWorkshopBlastFurnaceBlock(Properties properties)
     {
@@ -61,11 +65,6 @@ public class WeaponWorkshopBlastFurnaceBlock extends HorizontalDirectionalBlockB
     {
         Direction facing = blockState.getValue(FACING);
         VoxelShape shape = null;
-
-        List<List<List<VoxelShape>>> Floor0ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(1 / 16.0 ,0, 1 / 16.0, 32 / 16.0, 16 / 16.0, 31 / 16.0);
-        List<List<List<VoxelShape>>> Floor1ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(3 / 16.0 ,0, 2 / 16.0, 22 / 16.0, 16 / 16.0, 30 / 16.0);
-        List<List<List<VoxelShape>>> Floor2ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(6 / 16.0 ,0, 9 / 16.0, 18 / 16.0, 16 / 16.0, 23 / 16.0);
-        List<List<List<VoxelShape>>> Floor3ListListListVoxelShape = SingleFloorVoxelShapeCalculator.calculateAllDirectionSingleFloorVoxelShapeFromEastVoxelShape(4 / 16.0 ,0, 8 / 16.0, 20 / 16.0, 7 / 16.0, 24 / 16.0);
 
         switch (blockState.getValue(PART))
         {
@@ -310,40 +309,43 @@ public class WeaponWorkshopBlastFurnaceBlock extends HorizontalDirectionalBlockB
 
                 for (_2x4x2Part eachPart : _2x4x2Part.values())
                 {
-                    if (eachPart == _2x4x2Part.MAIN)
+                    if (eachPart != _2x4x2Part.MAIN)
                     {
-                        continue;
-                    }
-
-                    BlockPos addonPos = _2x4x2_CalculatePartPosition.getPartPos(blockPosition, facing, eachPart);
-                    BlockState addonState = level.getBlockState(addonPos);
-                    if (addonState.getBlock() instanceof WeaponWorkshopBlastFurnaceBlock)
-                    {
-                        level.destroyBlock(addonPos, false);
-                        level.removeBlockEntity(addonPos);
+                        BlockPos partPosition = _2x4x2_CalculatePartPosition.getPartPos(blockPosition, facing, eachPart);
+                        BlockState partState = level.getBlockState(partPosition);
+                        if (partState.getBlock() instanceof WeaponWorkshopBlastFurnaceBlock)
+                        {
+                            level.destroyBlock(partPosition, false);
+                            level.removeBlockEntity(partPosition);
+                        }
                     }
                 }
             }
+                else
+                {
+                    level.removeBlockEntity(blockPosition);
+                    BlockPos mainPosition = _2x4x2_CalculatePartPosition.getMainPosFromAddon(blockPosition, facing, blockState.getValue(WeaponWorkshopBlastFurnaceBlock.PART));
+                    level.destroyBlock(mainPosition, false);
+                }
         }
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos BlockPosition, BlockState state, @Nullable LivingEntity placer, ItemStack stack)
+    public void setPlacedBy(Level level, BlockPos BlockPosition, BlockState blockState, @Nullable LivingEntity placer, ItemStack itemStack)
     {
-        Direction facing = state.getValue(FACING);
+        Direction facing = blockState.getValue(FACING);
 
         if (!level.isClientSide)
         {
-            super.setPlacedBy(level, BlockPosition, state, placer, stack);
+            super.setPlacedBy(level, BlockPosition, blockState, placer, itemStack);
             for (_2x4x2Part part : _2x4x2Part.values())
             {
-                if (part == _2x4x2Part.MAIN)
+                if (part != _2x4x2Part.MAIN)
                 {
-                    continue;
+                    BlockPos partPosition = _2x4x2_CalculatePartPosition.getPartPos(BlockPosition, facing, part);
+                    level.setBlock(partPosition, this.defaultBlockState().setValue(PART, part).setValue(FACING, facing), 3);
+                    level.updateNeighborsAt(partPosition, this);
                 }
-                BlockPos partPos = _2x4x2_CalculatePartPosition.getPartPos(BlockPosition, facing, part);
-                level.setBlock(partPos, this.defaultBlockState().setValue(PART, part).setValue(FACING, facing), 3);
-                level.updateNeighborsAt(partPos, this);
             }
         }
     }

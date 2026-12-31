@@ -27,6 +27,8 @@ import java.util.List;
 
 public abstract class DollBlock extends HorizontalDirectionalGeckolibBaseEntityBlock
 {
+    public static         List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(2 / 16.0, 0, 3 / 16.0, 11 / 16.0, 17 / 16.0, 13 / 16.0);
+
     public DollBlock(BlockBehaviour.Properties properties)
     {
         super(properties);
@@ -35,7 +37,6 @@ public abstract class DollBlock extends HorizontalDirectionalGeckolibBaseEntityB
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context)
     {
-        List<VoxelShape> ListVoxelShape = VoxelShapeCalculator.calculateAllDirectionVoxelShapeFromEastVoxelShape(2 / 16.0, 0, 3 / 16.0, 11 / 16.0, 17 / 16.0, 13 / 16.0);
         Direction facing = state.getValue(FACING);
         return switch (facing)
         {
