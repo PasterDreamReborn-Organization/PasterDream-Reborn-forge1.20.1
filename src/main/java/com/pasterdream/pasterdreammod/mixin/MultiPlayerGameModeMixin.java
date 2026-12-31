@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.mixin;
 
-import com.pasterdream.pasterdreammod.world.item.debugtool.DebugToolItem;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.DebugToolItem;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

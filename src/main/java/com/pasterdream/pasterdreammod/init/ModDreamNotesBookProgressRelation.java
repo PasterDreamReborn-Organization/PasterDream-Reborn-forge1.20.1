@@ -4,7 +4,7 @@ import com.pasterdream.pasterdreammod.helper.renderhelper.GUIBackGroundRender;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.dyedreamworld.DyedreamWorldTask;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.lampshadowworld.LampShadowWorldTask;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.windjourneyworld.WindJourneyWorldTask;
-import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookProgressRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookProgressRegistry;
 
 public class ModDreamNotesBookProgressRelation
 {

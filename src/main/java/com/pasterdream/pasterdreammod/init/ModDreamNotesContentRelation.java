@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.helper.renderhelper.GUIBackGroundRender;
-import com.pasterdream.pasterdreammod.world.item.dreamnotes.DreamNotesRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotes.DreamNotesRegistry;
 
 public class ModDreamNotesContentRelation
 {

@@ -37,10 +37,10 @@ import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftin
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.grindstone.WeaponWorkshopGrindStoneBlockEntity;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.grindstone.WeaponWorkshopGrindStoneMenu;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.RebirthDreamCrystalMenu;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.*;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarMenu;
-import com.pasterdream.pasterdreammod.world.item.storagebagitem.StorageBagMenu;
-import com.pasterdream.pasterdreammod.world.item.storagebagitem.LargeStorageBagMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.*;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarMenu;
+import com.pasterdream.pasterdreammod.world.item.containeritem.storagebagitem.StorageBagMenu;
+import com.pasterdream.pasterdreammod.world.item.containeritem.storagebagitem.LargeStorageBagMenu;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;

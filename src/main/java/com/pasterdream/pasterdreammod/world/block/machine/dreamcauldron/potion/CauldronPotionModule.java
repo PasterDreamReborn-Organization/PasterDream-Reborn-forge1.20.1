@@ -3,6 +3,8 @@ package com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.potion;
 import com.pasterdream.pasterdreammod.init.ModFluids;
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.block.machine.dreamcauldron.DreamCauldronBlockEntity;
+import com.pasterdream.pasterdreammod.world.item.containeritem.fluidcontainer.elixirbottle.ElixirBottleItem;
+import com.pasterdream.pasterdreammod.world.item.containeritem.fluidcontainer.elixirbottle.ElixirBottleWithFluidNBTBuilder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
@@ -236,7 +238,7 @@ public final class CauldronPotionModule
             return ActionResult.pass();
         }
         // 必须是空灵药瓶（已装液体的瓶子交还原逻辑，打开釜界面）
-        if (!com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.ElixirBottleItem
+        if (!ElixirBottleItem
                 .getElixirBottleFluidStack(held).isEmpty())
         {
             return ActionResult.pass();
@@ -255,8 +257,7 @@ public final class CauldronPotionModule
         setTank(be, TANK_OUTPUT, output);
         sync(be);
 
-        ItemStack bottle = com.pasterdream.pasterdreammod.world.item.fluidcontainer.elixirbottle.
-                ElixirBottleWithFluidNBTBuilder.builder(PotionEffectCodec.createPotionFluid(take, effects));
+        ItemStack bottle = ElixirBottleWithFluidNBTBuilder.builder(PotionEffectCodec.createPotionFluid(take, effects));
         if (!player.getAbilities().instabuild)
         {
             held.shrink(1);

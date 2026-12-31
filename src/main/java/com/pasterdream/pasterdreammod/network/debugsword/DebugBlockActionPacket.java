@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.network.debugsword;
 
-import com.pasterdream.pasterdreammod.world.item.debugsword.DebugSwordItem;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugsword.DebugSwordItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;

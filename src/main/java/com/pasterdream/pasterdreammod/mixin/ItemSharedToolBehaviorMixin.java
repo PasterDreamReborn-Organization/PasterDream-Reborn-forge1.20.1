@@ -1,9 +1,9 @@
 package com.pasterdream.pasterdreammod.mixin;
 
-import com.pasterdream.pasterdreammod.world.item.meltdreamtool.MeltDreamTool;
-import com.pasterdream.pasterdreammod.world.item.meltdreamtool.MeltDreamToolHelper;
-import com.pasterdream.pasterdreammod.world.item.shadowalloytool.ShadowAlloyTool;
-import com.pasterdream.pasterdreammod.world.item.shadowalloytool.ShadowAlloyToolHelper;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.meltdreamtool.MeltDreamTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.meltdreamtool.MeltDreamToolHelper;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.shadowalloytool.ShadowAlloyTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.shadowalloytool.ShadowAlloyToolHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

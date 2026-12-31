@@ -10,8 +10,8 @@ import com.pasterdream.pasterdreammod.network.rebirthdreamcrystal.RequestNotesPr
 import com.pasterdream.pasterdreammod.network.rebirthdreamcrystal.UploadItemPacket;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamDimensionTask;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamSingleTask;
-import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookProgressRegistry;
-import com.pasterdream.pasterdreammod.world.item.dreamnotesbook.DreamNotesBookRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookProgressRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookRegistry;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;

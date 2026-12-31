@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.datagen.lang;
 import com.pasterdream.pasterdreammod.PasterDreamMod;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.item.PotionBottleRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.potionbottle.PotionBottleRegistry;
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraftforge.common.data.LanguageProvider;
@@ -158,7 +158,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.WIND_JOURNEY_MUSIC_DISC.get(), "音乐唱片");
         add(ModItems.WIND_JOURNEY_MUSIC_DISC.get().getDescriptionId() + ".desc", "§dPasterDream§7 - 风之旅途");
         add(ModItems.PINEAPPLE_LOVE_SEA.get(), "凤梨爱琴海");
-        add("tooltip.pasterdream.pineapple_love_sea", "——仅需一口，就能让狼狼迷醉");
+        add("tooltip.pasterdream.pineapple_love_sea", "§7§o--仅需一口，就能让狼狼迷醉");
         add(ModItems.BLUE_HEART_OF_THE_SEA.get(), "蔚蓝海洋之心");
         add(ModItems.ELDER_GUARDIAN_SCALE.get(), "远古守卫者鳞片");
         add(ModItems.RED_DEW.get(), "鲜红露滴");

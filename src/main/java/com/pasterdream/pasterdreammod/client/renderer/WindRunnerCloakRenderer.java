@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.pasterdream.pasterdreammod.client.model.WindRunnerCloakModel;
-import com.pasterdream.pasterdreammod.world.item.armoritem.WindRunnerCloakItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.WindRunnerCloakItem;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;

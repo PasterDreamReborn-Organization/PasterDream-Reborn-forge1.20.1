@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.network.blueprint;
 
-import com.pasterdream.pasterdreammod.world.item.blueprints.BluePrintItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.blueprints.BluePrintItem;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;

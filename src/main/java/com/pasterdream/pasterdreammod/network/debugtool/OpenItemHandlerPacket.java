@@ -1,9 +1,9 @@
 package com.pasterdream.pasterdreammod.network.debugtool;
 
-import com.pasterdream.pasterdreammod.world.item.debugtool.generichandler.IDebugItemHandlerAndFluidHandlerAndEnergyStorageEditorMenu;
-import com.pasterdream.pasterdreammod.world.item.debugtool.generichandler.ItemHandlerLaunchData;
-import com.pasterdream.pasterdreammod.world.item.debugtool.generichandler.ServerMenuReturnStack;
-import com.pasterdream.pasterdreammod.world.item.debugtool.menu.ItemHandlerMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.generichandler.IDebugItemHandlerAndFluidHandlerAndEnergyStorageEditorMenu;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.generichandler.ItemHandlerLaunchData;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.generichandler.ServerMenuReturnStack;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.menu.ItemHandlerMenu;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;

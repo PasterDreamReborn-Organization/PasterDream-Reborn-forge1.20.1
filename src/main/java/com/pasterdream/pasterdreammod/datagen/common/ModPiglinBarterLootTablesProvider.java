@@ -2,8 +2,8 @@ package com.pasterdream.pasterdreammod.datagen.common;
 
 import com.pasterdream.pasterdreammod.helper.PiglinBarterHelper;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.item.PotionBottleItem;
-import com.pasterdream.pasterdreammod.world.item.PotionBottleRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.potionbottle.PotionBottleItem;
+import com.pasterdream.pasterdreammod.world.item.functionitem.potionbottle.PotionBottleRegistry;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;

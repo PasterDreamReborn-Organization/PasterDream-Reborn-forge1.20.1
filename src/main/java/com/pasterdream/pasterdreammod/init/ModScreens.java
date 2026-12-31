@@ -19,10 +19,10 @@ import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.coolerp
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.craftingtable.WeaponWorkshopCraftingTableScreen;
 import com.pasterdream.pasterdreammod.world.block.machine.weaponworkshop.grindstone.WeaponWorkshopGrindStoneScreen;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.RebirthDreamCrystalScreen;
-import com.pasterdream.pasterdreammod.world.item.debugtool.screen.*;
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarScreen;
-import com.pasterdream.pasterdreammod.world.item.storagebagitem.StorageBagScreen;
-import com.pasterdream.pasterdreammod.world.item.storagebagitem.LargeStorageBagScreen;
+import com.pasterdream.pasterdreammod.world.item.debugitem.debugtool.screen.*;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarScreen;
+import com.pasterdream.pasterdreammod.world.item.containeritem.storagebagitem.StorageBagScreen;
+import com.pasterdream.pasterdreammod.world.item.containeritem.storagebagitem.LargeStorageBagScreen;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 

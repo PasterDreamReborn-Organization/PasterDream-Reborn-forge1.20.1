@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.init;
 
 import com.pasterdream.pasterdreammod.helper.localnbtreader.LocalNBTReader;
-import com.pasterdream.pasterdreammod.world.item.blueprints.BluePrintRegistry;
+import com.pasterdream.pasterdreammod.world.item.functionitem.blueprints.BluePrintRegistry;
 import net.minecraft.network.chat.Component;
 
 public class ModBluePrintsContentRelation

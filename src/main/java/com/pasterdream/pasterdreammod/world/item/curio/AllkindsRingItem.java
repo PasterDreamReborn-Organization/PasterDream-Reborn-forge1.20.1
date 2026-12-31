@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.world.item.curio;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.pasterdream.pasterdreammod.init.ModAttributes;
-import com.pasterdream.pasterdreammod.world.item.ModRarities;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModRarities;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;

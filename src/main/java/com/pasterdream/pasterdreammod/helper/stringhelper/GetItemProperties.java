@@ -2,8 +2,8 @@ package com.pasterdream.pasterdreammod.helper.stringhelper;
 
 import com.pasterdream.pasterdreammod.helper.fluidcontainercapability.FluidContainerRegistry;
 import com.pasterdream.pasterdreammod.helper.potionhelper.PotionHelper;
-import com.pasterdream.pasterdreammod.world.item.drinkandfooditem.PasterDreamDrinkItem;
-import com.pasterdream.pasterdreammod.world.item.drinkandfooditem.PasterDreamFoodItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.drinkandfooditem.PasterDreamDrinkItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.drinkandfooditem.PasterDreamFoodItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;

@@ -3,7 +3,7 @@ package com.pasterdream.pasterdreammod.world.entity;
 import com.pasterdream.pasterdreammod.helper.MinionFilterHelper;
 import com.pasterdream.pasterdreammod.init.ModEntities;
 import com.pasterdream.pasterdreammod.init.ModItems;
-import com.pasterdream.pasterdreammod.world.item.WindwreathedThunderSpearItem;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.windwreathedthunderspear.WindwreathedThunderSpearItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;

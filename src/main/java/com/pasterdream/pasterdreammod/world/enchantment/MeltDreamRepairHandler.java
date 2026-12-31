@@ -6,7 +6,7 @@ import com.pasterdream.pasterdreammod.capability.meltdreamenergy.IMeltDreamEnerg
 import com.pasterdream.pasterdreammod.capability.meltdreamenergy.MeltDreamEnergyHelper;
 import com.pasterdream.pasterdreammod.init.ModEnchantment;
 import com.pasterdream.pasterdreammod.network.meltdreamenergy.MeltDreamEnergySyncPacket;
-import com.pasterdream.pasterdreammod.world.item.armoritem.MeltDreamCrystalArmorItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.MeltDreamCrystalArmorItem;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;

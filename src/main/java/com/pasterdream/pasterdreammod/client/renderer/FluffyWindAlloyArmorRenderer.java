@@ -1,7 +1,7 @@
 package com.pasterdream.pasterdreammod.client.renderer;
 
-import com.pasterdream.pasterdreammod.world.item.armoritem.FluffyWindAlloyArmorItem;
-import com.pasterdream.pasterdreammod.world.item.armoritem.FluffyWindAlloyArmorModel;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.FluffyWindAlloyArmorItem;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.armoritem.FluffyWindAlloyArmorModel;
 import net.minecraft.world.entity.EquipmentSlot;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.renderer.GeoArmorRenderer;

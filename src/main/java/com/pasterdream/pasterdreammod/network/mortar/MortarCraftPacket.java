@@ -1,6 +1,6 @@
 package com.pasterdream.pasterdreammod.network.mortar;
 
-import com.pasterdream.pasterdreammod.world.item.mortar.MortarMenu;
+import com.pasterdream.pasterdreammod.world.item.functionitem.mortar.MortarMenu;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;

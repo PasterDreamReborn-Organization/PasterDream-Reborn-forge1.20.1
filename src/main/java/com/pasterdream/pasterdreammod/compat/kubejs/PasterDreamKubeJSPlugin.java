@@ -5,7 +5,7 @@ import com.pasterdream.pasterdreammod.compat.kubejs.food.PasterDreamFoodEvents;
 import com.pasterdream.pasterdreammod.compat.kubejs.food.PasterDreamFoodRegistry;
 import com.pasterdream.pasterdreammod.helper.DreamDimensionHelper;
 import com.pasterdream.pasterdreammod.helper.cooldown.SkillCooldownHelper;
-import com.pasterdream.pasterdreammod.world.item.ModRarities;
+import com.pasterdream.pasterdreammod.world.item.itemhelper.ModRarities;
 import dev.latvian.mods.kubejs.KubeJSPlugin;
 import dev.latvian.mods.kubejs.script.BindingsEvent;
 import net.minecraft.network.chat.Component;

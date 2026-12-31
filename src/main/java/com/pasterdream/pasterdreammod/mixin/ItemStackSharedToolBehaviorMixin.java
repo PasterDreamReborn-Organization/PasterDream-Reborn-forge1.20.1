@@ -1,16 +1,16 @@
 package com.pasterdream.pasterdreammod.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import com.pasterdream.pasterdreammod.world.item.fluffywindalloy.FluffyWindAlloyTool;
-import com.pasterdream.pasterdreammod.world.item.fluffywindalloy.FluffyWindAlloyToolHelper;
-import com.pasterdream.pasterdreammod.world.item.meltdreamtool.MeltDreamTool;
-import com.pasterdream.pasterdreammod.world.item.meltdreamtool.MeltDreamToolHelper;
-import com.pasterdream.pasterdreammod.world.item.moltengoldtool.MoltenGoldTool;
-import com.pasterdream.pasterdreammod.world.item.moltengoldtool.MoltenGoldToolHelper;
-import com.pasterdream.pasterdreammod.world.item.shadowalloytool.ShadowAlloyTool;
-import com.pasterdream.pasterdreammod.world.item.shadowalloytool.ShadowAlloyToolHelper;
-import com.pasterdream.pasterdreammod.world.item.shadowerosiontool.ShadowErosionTool;
-import com.pasterdream.pasterdreammod.world.item.shadowerosiontool.ShadowErosionToolHelper;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.fluffywindalloytool.FluffyWindAlloyTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.fluffywindalloytool.FluffyWindAlloyToolHelper;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.meltdreamtool.MeltDreamTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.meltdreamtool.MeltDreamToolHelper;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.moltengoldtool.MoltenGoldTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.moltengoldtool.MoltenGoldToolHelper;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.shadowalloytool.ShadowAlloyTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.shadowalloytool.ShadowAlloyToolHelper;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.shadowerosiontool.ShadowErosionTool;
+import com.pasterdream.pasterdreammod.world.item.weaponandtoolitem.shadowerosiontool.ShadowErosionToolHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
