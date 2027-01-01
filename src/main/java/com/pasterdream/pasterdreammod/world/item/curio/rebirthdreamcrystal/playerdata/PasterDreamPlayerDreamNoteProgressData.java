@@ -49,7 +49,7 @@ public class PasterDreamPlayerDreamNoteProgressData
 
     public static List<Boolean> getProgressData(Player player, String dimension)
     {
-        List<String> singleDimensionBooks = DreamNotesBookProgressRegistry.getNotesByTaskType(dimension);
+        List<String> singleDimensionBooks = DreamNotesBookProgressRegistry.getNotesByNoteType(dimension);
         List<Boolean> progressData = new ArrayList<>(Collections.nCopies(singleDimensionBooks.size(), Boolean.FALSE));
 
         CompoundTag singleDimension = getSingleDimensionCompoundTag(player, dimension);

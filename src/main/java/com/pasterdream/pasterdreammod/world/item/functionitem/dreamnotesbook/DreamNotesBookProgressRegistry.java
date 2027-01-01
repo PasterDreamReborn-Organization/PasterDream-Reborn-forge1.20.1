@@ -10,68 +10,68 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class DreamNotesBookProgressRegistry
 {
-    private static Map<String, String> NOTES_TASK_TYPE = new ConcurrentHashMap<>();
-    private static Map<String, List<String>> SINGLE_TASK_NOTES = new ConcurrentHashMap<>();
-    private static List<String> ALL_TASK_TYPE = new CopyOnWriteArrayList<>();
-    private static Map<String, DreamNotesTaskTypeInfo> TASK_TYPE_INFO = new ConcurrentHashMap<>();
+    private static Map<String, String> NOTES_NOTE_TYPE = new ConcurrentHashMap<>();
+    private static Map<String, List<String>> SINGLE_NOTE_TYPE_NOTES = new ConcurrentHashMap<>();
+    private static List<String> ALL_NOTE_TYPE = new CopyOnWriteArrayList<>();
+    private static Map<String, DreamNotesTaskTypeInfo> NOTE_TYPE_INFO = new ConcurrentHashMap<>();
 
 
-    public static void notesTaskTypeRegister(String contentName, String taskType)
+    public static void notesNoteTypeRegister(String contentName, String noteType)
     {
-        if(NOTES_TASK_TYPE.containsKey(contentName))
+        if(NOTES_NOTE_TYPE.containsKey(contentName))
         {
-            throw new IllegalArgumentException("重复的寻梦者笔记（书）任务类型绑定：" + contentName);
+            throw new IllegalArgumentException("重复的寻梦者笔记（书）分组类型绑定：" + contentName);
         }
-        NOTES_TASK_TYPE.put(contentName, taskType);
-        SINGLE_TASK_NOTES.computeIfAbsent(taskType, string -> new CopyOnWriteArrayList<>()).add(contentName);
+        NOTES_NOTE_TYPE.put(contentName, noteType);
+        SINGLE_NOTE_TYPE_NOTES.computeIfAbsent(noteType, string -> new CopyOnWriteArrayList<>()).add(contentName);
     }
 
-    public static void taskTypeListRegister(String taskType)
+    public static void noteTypeListRegister(String noteType)
     {
-        ALL_TASK_TYPE.add(taskType);
+        ALL_NOTE_TYPE.add(noteType);
     }
 
-    public static void taskTypeInfoRegister(String taskType, Component taskTypeName, ResourceLocation GUI, int color, IPasterDreamTaskType singleTypeTask)
+    public static void noteTypeInfoRegister(String noteType, Component noteTypeName, ResourceLocation GUI, int color, IPasterDreamTaskType singleTypeTask)
     {
-        if(TASK_TYPE_INFO.containsKey(taskType))
+        if(NOTE_TYPE_INFO.containsKey(noteType))
         {
-            throw new IllegalArgumentException("重复的维度GUI绑定：" + taskType);
+            throw new IllegalArgumentException("重复的笔记分组GUI绑定：" + noteType);
         }
-        TASK_TYPE_INFO.put(taskType, new DreamNotesTaskTypeInfo(taskTypeName, GUI, color, singleTypeTask));
+        NOTE_TYPE_INFO.put(noteType, new DreamNotesTaskTypeInfo(noteTypeName, GUI, color, singleTypeTask));
     }
 
-    public static List<String> getAllTaskType()
+    public static List<String> getAllNoteType()
     {
-        return ALL_TASK_TYPE;
+        return ALL_NOTE_TYPE;
     }
 
-    public static String getTaskTypeByNotes(String contentName)
+    public static String getNoteTypeByNotes(String contentName)
     {
-        return NOTES_TASK_TYPE.getOrDefault(contentName, null);
+        return NOTES_NOTE_TYPE.getOrDefault(contentName, null);
     }
 
-    public static List<String> getNotesByTaskType(String taskType)
+    public static List<String> getNotesByNoteType(String noteType)
     {
-        return SINGLE_TASK_NOTES.getOrDefault(taskType, new CopyOnWriteArrayList<>());
+        return SINGLE_NOTE_TYPE_NOTES.getOrDefault(noteType, new CopyOnWriteArrayList<>());
     }
 
-    public static Component getTaskTypeNameByTaskType(String taskType)
+    public static Component getNoteTypeNameByNoteType(String noteType)
     {
-        return TASK_TYPE_INFO.get(taskType).taskTypeName();
+        return NOTE_TYPE_INFO.get(noteType).noteTypeName();
     }
 
-    public static ResourceLocation getResourceLocationByTaskType(String taskType)
+    public static ResourceLocation getResourceLocationByNoteType(String noteType)
     {
-        return TASK_TYPE_INFO.get(taskType).GUI();
+        return NOTE_TYPE_INFO.get(noteType).GUI();
     }
 
-    public static int getColorByTaskType(String taskType)
+    public static int getColorByNoteType(String noteType)
     {
-        return TASK_TYPE_INFO.get(taskType).color();
+        return NOTE_TYPE_INFO.get(noteType).color();
     }
 
-    public static IPasterDreamTaskType getTaskByTaskType(String taskType)
+    public static IPasterDreamTaskType getTaskByNoteType(String noteType)
     {
-        return TASK_TYPE_INFO.get(taskType).singleTypeTask();
+        return NOTE_TYPE_INFO.get(noteType).singleTypeTask();
     }
 }

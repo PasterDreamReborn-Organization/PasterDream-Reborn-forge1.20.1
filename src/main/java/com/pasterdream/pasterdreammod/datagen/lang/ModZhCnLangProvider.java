@@ -1137,7 +1137,155 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("book.pasterdream.title.精铸工坊", "精铸工坊");
         add("book.pasterdream.title.暗影高炉", "暗影高炉");
 
-        add("book.pasterdream.content.使用说明", "    本文为此类型笔记书的相关使用说明。\n    笔记书旨在于修复原版使用MC原版written_book的相关问题，原版帕斯特之梦的书直接硬编码内容进去而没有使用翻译键，这导致没有办法使用中文以外的语种，written_book本身支持翻译键，但是还有两个问题，首先是其中的内容按页分开，这个已经按照MC原版的字分好了，在安装现代化UI等模组修改字体的时候，就会因为字体的问题（大小略微有些不同），显示到外面或者最后一行显示完后还空几个字的空间才到这一页结束，而且还需要手动处理每一页的内容，维护相当的不方便，而且再怎么说，文字换页这种东西也不应该是手动处理的，其次是中英文文字内容表达密度不一样的问题，比如相同的内容用中文写5页就写完了，但是用英文可能要写7页，这样相关的翻译就很难处理了，而且中文的最后几页会完全空白，所以此笔记书应运而生，可支持翻译键和自动文字换页，维护难度将大幅下降。\n    以下内容为代码层面上的使用方法，如果您是附属模组或整合包制作者，以下内容可能会帮助到您，添加新的内容时，需要准备好以下内容：\n    书名\n    作者名称\n    文本内容\n    书的材质及其尺寸（如果和本模组使用相同的可不用准备这个）\n    在FMLCommonSetupEvent中调用DreamNotesBookRegistry.register(String contentName, Component title, String author, Component content, ResourceLocation GUI, int GUI_X, int GUI_Y, int contentStartX, int contentStartY, int contentFinalX, int contentFinalY, ModelResourceLocation itemTexture, int color)，如果此书为剧情需要，需额外使用DreamNotesBookProgressRegistry.notesDimensionRegister(String contentName, String dimension);进行注册（也是在FMLCommonSetupEvent阶段调用），其中：\n    contentName表示此内容的名称，随后添加创造模式物品栏的时候会用到，需要注意的是这个不能与其他笔记书的contentName相同，否则游戏启动会报错，contentName支持中文，例如您的附属模组ModId为pasterdreamaddon，那么contentName可以写成\"PasterDreamAddon:笔记内容名称\"以和其他可能重名的区别开（甚至前面的PasterDreamAddon也可以写成中文名，例如写成\"帕斯特之梦附属模组:笔记内容名称\"）。\n    title是此笔记书的标题，为了可以翻译，请使用Component.translatable()，当然如果是纯数字/纯符号等确实不需要翻译的可以使用Component.literal()，这里面推荐填写\"book.pasterdreamaddon.title.书名\"，随后在Datagen中编写相关的翻译代码，例如add(\"book.pasterdreamaddon.title.书名\", \"标题名\");\n    author是作者名称，正常填写String类型进去就可以了，例如\"琴雨梦\"等。\n    content是书的内容，和title类似，在Component.translatable()中填写翻译键即可，推荐写成\"book.pasterdreamaddon.content.书名\"，然后在Datagen中填写add(\"book.pasterdreamaddon.title.书名\", \"书的内容\");\n    GUI是书打开后GUI的纹理文件，是一个ResourceLocation，如果需要自定义的请自备这个文件，注意文件名不要带大写字母，如果使用本模组的，那么这里填写GUIBackGroundRender.DREAM_NOTES_BOOK。\n    GUI_X和GUI_Y是这个GUI的宽度和高度，如果自备文件请根据实际值填写即可，如果使用本模组的，那么这两个值分别是140和180。\n    contentStartX和contentStartY是在这个GUI中显示文字的起始坐标，纹理中边框部分有装饰等不适合显示文字的地方，确认显示范围后，填写对应的这两个值即可，如果使用本模组的，那么这两个值分别是20和20。\n    contentFinalX和contentFinalY是在这个GUI中文字显示的终止位置，同理，如果使用自己的GUI则根据显示范围填写这两个值，如果使用本模组的，那么这两个值分别是120和170。\n    itemTexture是这个物品的图标，是一个ModelResourceLocation，可以使用本模组的或自定义，如果使用本模组的，可以通过GUIBackGroundRender.DREAM_NOTES_BOOK_DYEDREAM_WORLD来调用（还有其他几个材质的，分别是DREAM_NOTES_BOOK_OVERWORLD，DREAM_NOTES_BOOK_LAMP_SHADOW_WORLD和DREAM_NOTES_BOOK_WIND_JOURNEY_WORLD），如果需要自定义，那么应自备物品图标png文件，并放入textures\\item中，同时在models\\item中填写模型文件，假设这个名为\"pasterdream_addon_dream_notes_book_texture\"，和一般的物品类似，新建pasterdream_addon_dream_notes_book_texture.json并填写以下内容即可：\n    {\n    \"parent\": \"item/generated\",\n    \"textures\":\n    {\n    \"layer0\": \"pasterdreamaddon:item/pasterdream_addon_dream_notes_book_texture\"\n    }\n    }\n    在registerDreamNotesBookContentRelation中绑定时，ModelResourceLocation这一项填写new ModelResourceLocation(PasterDreamMod.MOD_ID, \"dream_notes_book_wind_journey_world\", \"inventory\")或者将其声明为ModelResourceLocation变量并调用即可。\n    color是文字颜色，是ARGB8888格式，一般写成16进制格式，写成0xXXXXXXXX，这8个X按照每2个分成4部分，分别表示：不透明度、红、绿、蓝，根据纹理背景决定即可。\n    在notesDimensionRegister中，String contentName和前面的DreamNotesBookRegistry相同，表示笔记书的内容，String dimension表示需要绑定的维度，填写String即可，帕斯特之梦有4个预设值，\"overworld\"，\"dyedream_world\"，\"lamp_shadow_world\"和\"wind_journey_world\"，根据需要进行填写即可，如果需要添加新的维度，则需要使用DreamNotesBookProgressRegistry.dimensionListRegister(String dimension);和DreamNotesBookProgressRegistry.dimensionGUIRegister(String dimension, ResourceLocation gui)，dimensionListRegister中填写对应维度id即可，例如\"pasterdreamaddon_addon_dream_dimension\"，dimensionGUIRegister中需要填写GUI纹理，和对应维度的书使用相同GUI即可，不过要注意的是，由于屏幕尺寸的原因，这个GUI的尺寸需要限制为140*180。\n    推荐添加至创造模式物品栏，方便调试也方便玩家阅览内容，在添加创造模式物品栏的代码中（例如ModCreativeModeTabs）添加output.accept(DreamNotesBookWithNBTToCreativeModeTab.buildNBT(\"PasterDreamAddon:笔记内容名称\"));\n    总结一下，在FMLCommonSetupEvent中调用DreamNotesBookRegistry.register(\"内容名称\", Component.translatable(\"标题翻译键\"), \"作者名称\", Component.translatable(\"内容翻译键\"), GUI纹理路径, GUI宽度, GUI高度, 文字显示起始X坐标, 文字显示起始Y坐标, 文字显示终止X坐标, 文字显示终止Y坐标, 物品模型, 颜色);，根据需要调用notesDimensionRegister，dimensionListRegister和dimensionGUIRegister，在Datagen中编写标题和内容的翻译，最后在创造模式物品栏中添加即可，祝您开发顺利。");
+        add("book.pasterdream.content.使用说明", "    本文为PDR寻梦者笔记的相关使用说明，此寻梦者笔记旨在于解决原版PD使用MC的成书（written_book）导致的相关问题：\n" +
+            "    原版PD直接硬编码笔记内容而没有使用翻译键，这导致没有办法使用中文以外的语种，MC的成书本身支持翻译键，但是还有3个问题：\n" +
+            "    其中的内容按页手动分成不同的段，按照的是MC原版的字体，但是在安装现代化UI等模组使用其他字体的的时候，就会因为字体大小问题，预设的分段与当前状态下的不匹配（溢出到外面或提前结束），而且还需要手动按照每一页能显示的内容分段翻译键，难以维护，从原则上来讲，文字换页这种东西不应该是手动处理的。\n" +
+            "    不同语种文字内容表达密度不一样，比如相同的内容用中文写5页就写完了，但是用英文可能要写7页，这会导致每一页使用的翻译键与不同语种翻译内容的映射不同，而且中文的最后几页会完全空白。\n" +
+            "    当笔记内容需要修改的时候，如果笔记的相关内容是直接记录在NBT中的，那么当需要修改笔记内容的时候，所有包含笔记的建筑结构都需要进行修改，维护非常麻烦。\n" +
+            "\n" +
+            "    所以此笔记书应运而生，支持翻译键（只要有对应的翻译文件，可以显示任何语种）和自动文字换页，内容通过NBT字段与hashmap映射而不是直接写在NBT中，维护难度大幅下降。\n" +
+            "\n" +
+            "    以下内容为代码层面上的使用方法，如果您是附属模组或整合包制作者，以下内容可能会帮助到您，添加新的寻梦者笔记时，需要准备好以下内容：\n" +
+            "    ▪ 书名\n" +
+            "    ▪ 作者名称\n" +
+            "    ▪ 文本内容\n" +
+            "\n" +
+            "    以下为可选项，如果使用与本模组相同的内容，则无需准备：\n" +
+            "    ▪ 书的GUI材质\n" +
+            "    ▪ 自定义笔记物品模型\n" +
+            "\n" +
+            "    如果需要添加新的寻梦者笔记，在FMLCommonSetup阶段中，调用DreamNotesBookRegistry.register(String contentName, Component title, String author, Component content, ResourceLocation GUI, int GUI_X, int GUI_Y, int contentStartX, int contentStartY, int contentFinalX, int contentFinalY, ResourceLocation itemTexture, int color);（软件包路径为：com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookRegistry）\n" +
+            "    参数构造如下：\n" +
+            "\n" +
+            "    ▪ String contentName\n" +
+            "    表示此笔记内容“是哪个”，支持中文，此值需唯一，不能和PDR本体及其附属模组相同，推荐加上mod名称或MOD_ID等一定与其他模组区分的内容。\n" +
+            "    例：\"帕斯特之梦附属模组：笔记名称\", \"PasterDream Addon:Note Name\"\n" +
+            "\n" +
+            "    ▪ Component title\n" +
+            "    此笔记书的标题，请使用Component.translatable();以支持翻译，如果是纯数字/纯符号等确实不需要翻译的可以使用Component.literal();\n" +
+            "    例：\"book.pasterdreamaddon.title.书名\"\n" +
+            "    随后编写相关翻译文件即可，例如：\"book.pasterdream.title.书名\": \"标题名\"\n" +
+            "    推荐在Datagen中编写相关的翻译，例如：add(\"book.pasterdreamaddon.title.书名\", \"标题名\");\n" +
+            "\n" +
+            "    ▪ String author\n" +
+            "    此笔记书的作者名称。\n" +
+            "    例：\"琴雨梦\"\n" +
+            "\n" +
+            "    ▪ Component content\n" +
+            "    书的内容，和title类似。\n" +
+            "    例：\"book.pasterdreamaddon.title.书名\"\n" +
+            "\n" +
+            "    ▪ ResourceLocation GUI\n" +
+            "    打开寻梦者笔记后GUI的纹理文件路径。\n" +
+            "    如果需要自定义，请自备此文件，在专门的地方编写public static final ResourceLocation并在此处调用即可。\n" +
+            "    如果无需自定义，使用PDR本体的GUI，请参考com.pasterdream.pasterdreammod.helper.renderhelper.GUIBackGroundRender中的内容：\n" +
+            "    空白风格（当前风格）：GUIBackGroundRender.EMPTY_NOTES\n" +
+            "    主世界风格：GUIBackGroundRender.DREAM_NOTES_BOOK_OVERWORLD_GUI\n" +
+            "    染梦世界风格：GUIBackGroundRender.DREAM_NOTES_BOOK_DYEDREAM_WORLD_GUI\n" +
+            "    灯影之下风格：GUIBackGroundRender.DREAM_NOTES_BOOK_LAMP_SHADOW_WORLD_GUI\n" +
+            "    完全被阴影浸染风格：GUIBackGroundRender.SHADOW_DYED_DREAM_NOTES_BOOK_GUI\n" +
+            "    风之旅途风格：GUIBackGroundRender.DREAM_NOTES_BOOK_WIND_JOURNEY_WORLD_GUI\n" +
+            "\n" +
+            "    ▪ int GUI_X\n" +
+            "    寻梦者笔记GUI宽度，如果自备GUI，请根据此纹理宽度编写，如果使用PDR的GUI，则这个值为140。\n" +
+            "    例：140\n" +
+            "\n" +
+            "    ▪ int GUI_Y\n" +
+            "    寻梦者笔记GUI高度，如果自备GUI，请根据此纹理高度编写，如果使用PDR的GUI，则这个值为180。\n" +
+            "    例：180\n" +
+            "\n" +
+            "    ▪ int contentStartX\n" +
+            "    在GUI中，文字开始显示的起始横坐标，如果自备GUI，请根据纹理的边框等自行推断这个值（边框装饰等部分不适合显示文字），如果使用PDR的GUI，则这个值为20。\n" +
+            "    例：20\n" +
+            "\n" +
+            "    ▪ int contentStartY\n" +
+            "   在GUI中，文字开始显示的起始纵坐标，同理，如果使用PDR的GUI，则这个值为20。\n" +
+            "    例：20\n" +
+            "\n" +
+            "    ▪ int contentFinalX\n" +
+            "    在GUI中，文字结束显示的终止横坐标，如果使用PDR的GUI，则这个值为120。\n" +
+            "    例：120\n" +
+            "\n" +
+            "    ▪ int contentFinalY\n" +
+            "    在GUI中，文字结束显示的终止纵坐标，如果使用PDR的GUI，则这个值为170。\n" +
+            "    例：120\n" +
+            "\n" +
+            "    ▪ ResourceLocation itemTexture\n" +
+            "    表示此物品的图标，可以使用PDR的图标或自定义。\n" +
+            "    如果使用PDR本体的物品模型，请参考com.pasterdream.pasterdreammod.helper.renderhelper.GUIBackGroundRender中的内容：\n" +
+            "    “使用说明”物品模型：USE_GUIDE\n" +
+            "    主世界寻梦者笔记物品模型：DREAM_NOTES_BOOK_OVERWORLD\n" +
+            "    染梦世界寻梦者笔记物品模型：DREAM_NOTES_BOOK_DYEDREAM_WORLD\n" +
+            "    灯影之下寻梦者笔记物品模型：DREAM_NOTES_BOOK_LAMP_SHADOW_WORLD\n" +
+            "    完全被阴影浸染寻梦者笔记物品模型：SHADOW_DYED_DREAM_NOTES_BOOK_LAMP_SHADOW_WORLD\n" +
+            "    风之旅途寻梦者笔记物品模型：DREAM_NOTES_BOOK_WIND_JOURNEY_WORLD\n" +
+            "\n" +
+            "    如果自定义物品图标，请自备物品图标png文件，并放入textures\\item中（放在自己模组命名空间中即可，无需放在PDR命名空间下），同时在models\\item中填写模型文件，例如此图标名称为example_dream_notes_book_texture.png，假设你的modid为pasterdream_addon，则新建example_dream_notes_book_texture.json，填写如下内容：\n" +
+            "{\n" +
+            "    \"parent\": \"item/generated\",\n" +
+            "    \"textures\":\n" +
+            "    {\n" +
+            "        \"layer0\": \"pasterdream_addon:item/example_dream_notes_book_texture\"\n" +
+            "    }\n" +
+            "}\n" +
+            "    随后，在专门的地方编写public static ResourceLocation EXAMPLE_DREAM_NOTES_BOOK = ResourceLocation.fromNamespaceAndPath(PasterDreamAddon.MOD_ID, \"example_dream_notes_book_texture\");并调用即可。\n" +
+            "\n" +
+            "    ▪ int color\n" +
+            "    表示文字颜色，格式为ARGB8888，一般写成16进制格式，写成0xXXXXXXXX，这8个X按照每2个分成4部分，分别表示：不透明度、红、绿、蓝，根据纹理背景决定即可\n" +
+            "    常见颜色如下：\n" +
+            "    黑色：0xFF000000\n" +
+            "    红色：0xFFFF0000\n" +
+            "    绿色：0xFF00FF00\n" +
+            "    蓝色：0xFF0000FF\n" +
+            "    浅黄色：0xFFFFFF00\n" +
+            "    紫红色：0xFFFF00FF\n" +
+            "    蓝绿色：0xFF00FFFF\n" +
+            "    白色：0xFFFFFFFF\n" +
+            "\n" +
+            "    至此，寻梦者笔记内容就绑定好了，建议将其添加至创造模式物品栏，使用com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookWithNBTToCreativeModeTab.buildNBT(\"String contentName\");可以得到带有NBT的寻梦者笔记ItemStack，可以直接将这个添加至创造模式物品栏。\n" +
+            "\n" +
+            "    PDR还添加了一套笔记管理/任务系统，使用拭柳喑雨的遗物“重生之梦水晶”右键打开，这里面可以选择笔记进行查阅，可以根据不同的预设分组查看不同部分的笔记（例如按照梦境维度区分，或者按照不同寻梦者区分），同一本书可能同时属于多种预设分组，也可能某一本书不属于任何分组（比如当前这本书），所以我们添加了一套笔记进度关系绑定系统，具有以下内容（软件包路径：com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookProgressRegistry），在FMLCommonSetup阶段中调用：\n" +
+            "\n" +
+            "    DreamNotesBookProgressRegistry.noteTypeListRegister(String noteType);\n" +
+            "    用于注册新的笔记分组，支持中文，需要注意不能和已有笔记分组重名。\n" +
+            "    例：\"示例笔记分组\"\n" +
+            "\n" +
+            "    DreamNotesBookProgressRegistry.noteTypeInfoRegister(String noteType, Component noteTypeName, ResourceLocation GUI, int color, IPasterDreamTaskType singleTypeTask);\n" +
+            "    用于设置笔记分组的名称，GUI，文字颜色以及任务组。\n" +
+            "\n" +
+            "    ▪ String noteType\n" +
+            "    表示笔记分组，可以使用PDR本体的，也可以自行注册。\n" +
+            "    例：\"dyedream_world\"\n" +
+            "\n" +
+            "    ▪ Component noteTypeName\n" +
+            "    笔记分组的名称，支持翻译键。\n" +
+            "    例：\"task_type.pasterdream.染梦世界任务\"\n" +
+            "\n" +
+            "    ▪ ResourceLocation GUI\n" +
+            "    笔记分组的GUI纹理，由于尺寸问题，要求宽度为140，高度为180。\n" +
+            "    例：GUIBackGroundRender.DREAM_NOTES_BOOK_DYEDREAM_WORLD_GUI\n" +
+            "\n" +
+            "    ▪ int color\n" +
+            "    笔记分组的文字颜色，格式为ARGB8888。\n" +
+            "    例：0xFF000000\n" +
+            "\n" +
+            "    ▪ IPasterDreamTaskType singleTypeTask\n" +
+            "    笔记分组的任务组，详情可查阅com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task软件包路径中的内容，可以自行编写笔记分组的任务组，如果不需要任务组，填null即可。\n" +
+            "    例：new DyedreamWorldTask()\n" +
+            "\n" +
+            "    DreamNotesBookProgressRegistry.notesNoteTypeRegister(String contentName, String noteType);\n" +
+            "    用于给笔记分组添加笔记，需要注意不能给同一个笔记分组多次添加同一个笔记。\n" +
+            "\n" +
+            "    ▪ String contentName\n" +
+            "    表示此笔记内容“是哪个”，即在一开始DreamNotesBookRegistry.register中绑定好的那个。\n" +
+            "    例：\"落叶归根 裂荚归冠\"\n" +
+            "\n" +
+            "    ▪ String noteType\n" +
+            "    表示笔记分组。\n" +
+            "    例：\"dyedream_world\"\n" +
+            "\n" +
+            "    至此，就已成功将寻梦者笔记添加至笔记管理/任务系统了，最后，祝您开发顺利。");
+
         add("book.pasterdream.content.花园解密:迷梦冶梦莲", "西北的风吹过叮铃作响\n\n东北的云彩遮住了暖阳\n\n西南的光芒婉流明夕阳\n\n东南的亭亭小伞生其旁\n\n四周的矮草依花微风岸\n\n得以迷醉那冶梦的花莲");
         add("book.pasterdream.content.花园解密:凛冽雪绒花", "北方的大树抵挡了刺骨寒风\n\n南方的花朵染上了梦的颜色\n\n西方的灯笼代替了落日暖阳\n\n东方的草从见证了时间流淌\n\n这座花园的园丁们\n\n是由雪组成的小人\n\n和会飞的蓝色精灵");
         add("book.pasterdream.content.花园解密:九尾狐", "    朝霞如梦似幻，熠熠生辉\n\n    漂浮着的水晶花盆，高大的莲花燃烧着灵魂色的火焰\n\n    浮空岛屿之上的水池中央\n\n    一座九尾狐狸的雕像\n\n    满足她的味蕾\n\n    即可完成你许下的小小愿望\n\n    发出金色光芒的甜蜜浆果\n\n    许愿清单：\n\n    给金色的苹果注入魔力\n\n    让桶里充满融梦的涌泉\n\n    用一堆梦境的硬币换取宝箱\n\n    给她能映射梦的水晶或金色的铃兰花\n\n    将正在睡觉的金色狐狸的梦\n\n    变为现实……\n\n    她会给予你一样特殊的纪念品");
