@@ -21,7 +21,11 @@ public class WeaponWorkshopBlastFurnaceMenu extends AbstractContainerMenuWithFlu
     {
         super(ModMenus.WEAPON_WORKSHOP_BLAST_FURNACE.get(), id);
         this.blockEntity = blockEntity;
-        fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks());
+        fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks(), () ->
+        {
+            blockEntity.setChanged();
+            blockEntity.getLevel().sendBlockUpdated(blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity.getBlockState(), 3);
+        });
         IItemHandler handler = blockEntity.getItemHandler();
 
         addFluidSlot(new FluidSlot(fluidContainer, 0, 129, 30));

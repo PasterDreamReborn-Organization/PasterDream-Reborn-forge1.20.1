@@ -24,7 +24,11 @@ public class ShadowBlastFurnaceMenu extends AbstractContainerMenuWithFluidSlot
     {
         super(ModMenus.SHADOW_BLAST_FURNACE.get(), id);
         this.blockEntity = blockEntity;
-        fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks());
+        fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks(), () ->
+        {
+            blockEntity.setChanged();
+            blockEntity.getLevel().sendBlockUpdated(blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity.getBlockState(), 3);
+        });
         IItemHandler handler = blockEntity.getItemHandler();
 
         data = new SimpleContainerData(2);

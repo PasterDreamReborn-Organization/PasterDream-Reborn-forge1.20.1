@@ -23,7 +23,11 @@ public class ClaypanMenu extends AbstractContainerMenuWithFluidSlot
     {
         super(ModMenus.CLAYPAN.get(), id);
         this.blockEntity = blockEntity;
-        this.fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks());
+        this.fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks(), () ->
+        {
+            blockEntity.setChanged();
+            blockEntity.getLevel().sendBlockUpdated(blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity.getBlockState(), 3);
+        });
 
         data = new SimpleContainerData(2);
         data.set(0, blockEntity.getProgress());
