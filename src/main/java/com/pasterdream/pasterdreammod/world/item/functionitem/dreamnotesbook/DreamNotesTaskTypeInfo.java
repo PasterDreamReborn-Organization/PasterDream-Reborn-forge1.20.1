@@ -4,4 +4,4 @@ import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-public record DreamNotesTaskTypeInfo(Component taskTypeName, ResourceLocation GUI, int color, IPasterDreamTaskType singleTypeTask){}
+public record DreamNotesTaskTypeInfo(Component noteTypeName, ResourceLocation GUI, int color, IPasterDreamTaskType singleTypeTask){}

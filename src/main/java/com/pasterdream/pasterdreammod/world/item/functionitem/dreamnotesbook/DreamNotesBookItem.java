@@ -53,7 +53,7 @@ public class DreamNotesBookItem extends Item
             {
                 level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 1.0f);
 
-                String dimension = DreamNotesBookProgressRegistry.getTaskTypeByNotes(contentName);
+                String dimension = DreamNotesBookProgressRegistry.getNoteTypeByNotes(contentName);
                 if(dimension != null)
                 {
                     PasterDreamPlayerDreamNoteProgressData.setProgressData(player, dimension, contentName, true);

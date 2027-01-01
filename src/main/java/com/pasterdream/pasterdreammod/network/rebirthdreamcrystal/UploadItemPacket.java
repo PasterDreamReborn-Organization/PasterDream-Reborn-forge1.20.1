@@ -42,7 +42,7 @@ public class UploadItemPacket
                 AbstractContainerMenu menu = player.containerMenu;
                 if(menu instanceof RebirthDreamCrystalMenu rebirthDreamCrystalMenu)
                 {
-                    IPasterDreamTaskType dimensionTask = DreamNotesBookProgressRegistry.getTaskByTaskType(message.dimension);
+                    IPasterDreamTaskType dimensionTask = DreamNotesBookProgressRegistry.getTaskByNoteType(message.dimension);
                     if(dimensionTask != null && dimensionTask.isAllSingleTaskCompleted(player) && !PasterDreamPlayerDreamNoteProgressData.getTaskStatus(player, message.dimension))
                     {
                         ItemStack needUploadItemStack = dimensionTask.getUploadItemStack(player);

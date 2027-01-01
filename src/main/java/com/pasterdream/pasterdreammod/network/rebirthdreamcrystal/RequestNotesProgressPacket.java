@@ -43,7 +43,7 @@ public class RequestNotesProgressPacket
             if (player != null)
             {
                 List<Boolean> progressData = PasterDreamPlayerDreamNoteProgressData.getProgressData(player, message.dimension);
-                IPasterDreamTaskType dimensionTask = DreamNotesBookProgressRegistry.getTaskByTaskType(message.dimension);
+                IPasterDreamTaskType dimensionTask = DreamNotesBookProgressRegistry.getTaskByNoteType(message.dimension);
                 List<Double> taskProgress = new ArrayList<>();
                 List<Double> taskMaxProgress = new ArrayList<>();
                 ItemStack needUploadItemStack = ItemStack.EMPTY;
