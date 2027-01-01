@@ -18,7 +18,9 @@ public class WindJourneyWorldTask implements IPasterDreamTaskType
         List<IPasterDreamSingleTask> tasks = new CopyOnWriteArrayList<>();
 
         tasks.add(new Read7WindJourneyWorldDreamNotes());
-        tasks.add(new FinishAngelBeats());
+        tasks.add(new TailWindFlight());
+        tasks.add(new DeadWindFlight());
+        tasks.add(new PassBreakWingCurtain());
 
         return tasks;
     }
