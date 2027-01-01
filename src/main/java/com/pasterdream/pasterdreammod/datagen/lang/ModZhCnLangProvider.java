@@ -1818,6 +1818,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("task.pasterdream.阅读16本灯影之下寻梦者笔记", "阅读16本灯影之下寻梦者笔记");
         add("task.pasterdream.击杀200个暗影生物", "击杀200个暗影生物");
         add("task.pasterdream.阅读7本风之旅途寻梦者笔记", "阅读7本风之旅途寻梦者笔记");
+        add("task.pasterdream.顺风飞行", "顺风飞行");
+        add("task.pasterdream.逆风飞行", "逆风飞行");
+        add("task.pasterdream.穿过破风帐幕次数", "穿过破风帐幕次数");
         add("task.pasterdream.完成天使的心跳挑战", "完成天使的心跳挑战");
         add("task.pasterdream.提交物品:", "提交物品:");
         add("task.pasterdream.已完成", "已完成");

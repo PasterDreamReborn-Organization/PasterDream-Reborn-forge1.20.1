@@ -1632,7 +1632,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("task.pasterdream.阅读16本灯影之下寻梦者笔记", "Read 16 Lamp Shadow World Dream Notes");
         add("task.pasterdream.击杀200个暗影生物", "Kill 200 Shadow Mobs");
         add("task.pasterdream.阅读7本风之旅途寻梦者笔记", "Read 7 Wind Journey World Dream Notes");
-        add("task.pasterdream.完成天使的心跳挑战", "Finish Angel Beats Advancement");
+        add("task.pasterdream.顺风飞行", "Tail Wind Flight");
+        add("task.pasterdream.逆风飞行", "Dead Wind Flight");
+        add("task.pasterdream.穿过破风帐幕次数", "Pass Break Wind Curtain");
         add("task.pasterdream.提交物品:", "Upload Item:");
         add("task.pasterdream.已完成", "Is Finished");
         add("task_type.pasterdream.主世界任务", "Overworld Task");

@@ -1,18 +1,17 @@
 package com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.windjourneyworld;
 
+import com.pasterdream.pasterdreammod.init.ModStats;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamSingleTask;
-import net.minecraft.advancements.Advancement;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
-public class FinishAngelBeats implements IPasterDreamSingleTask
+public class TailWindFlight implements IPasterDreamSingleTask
 {
     @Override
     public Component getTaskName()
     {
-        return Component.translatable("task.pasterdream.完成天使的心跳挑战");
+        return Component.translatable("task.pasterdream.顺风飞行");
     }
 
     @Override
@@ -26,8 +25,7 @@ public class FinishAngelBeats implements IPasterDreamSingleTask
     {
         if(player instanceof ServerPlayer serverPlayer)
         {
-            Advancement advancement = serverPlayer.server.getAdvancements().getAdvancement(ResourceLocation.fromNamespaceAndPath("pasterdream", "story/angel_beats"));
-            return (advancement != null && serverPlayer.getAdvancements().getOrStartProgress(advancement).isDone()) ? 1 : 0;
+            return serverPlayer.getStats().getValue(ModStats.WIND_FLIGHT_TAILWIND);
         }
         return 0;
     }
@@ -35,6 +33,6 @@ public class FinishAngelBeats implements IPasterDreamSingleTask
     @Override
     public double getTaskMaxProgress(Player player)
     {
-        return 1;
+        return 10000;
     }
 }
