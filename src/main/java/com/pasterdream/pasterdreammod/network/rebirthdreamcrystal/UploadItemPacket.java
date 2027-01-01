@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.network.rebirthdreamcrystal;
 
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.RebirthDreamCrystalMenu;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.playerdata.PasterDreamPlayerDreamNoteProgressData;
-import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamDimensionTask;
+import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamTaskType;
 import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookProgressRegistry;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -42,7 +42,7 @@ public class UploadItemPacket
                 AbstractContainerMenu menu = player.containerMenu;
                 if(menu instanceof RebirthDreamCrystalMenu rebirthDreamCrystalMenu)
                 {
-                    IPasterDreamDimensionTask dimensionTask = DreamNotesBookProgressRegistry.getTaskByDimension(message.dimension);
+                    IPasterDreamTaskType dimensionTask = DreamNotesBookProgressRegistry.getTaskByTaskType(message.dimension);
                     if(dimensionTask != null && dimensionTask.isAllSingleTaskCompleted(player) && !PasterDreamPlayerDreamNoteProgressData.getTaskStatus(player, message.dimension))
                     {
                         ItemStack needUploadItemStack = dimensionTask.getUploadItemStack(player);

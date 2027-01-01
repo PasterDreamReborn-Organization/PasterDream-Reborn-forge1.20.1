@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task
 
 import com.pasterdream.pasterdreammod.init.ModItems;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.playerdata.PasterDreamPlayerDreamNoteProgressData;
-import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamDimensionTask;
+import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamTaskType;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamSingleTask;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public class LampShadowWorldTask implements IPasterDreamDimensionTask
+public class LampShadowWorldTask implements IPasterDreamTaskType
 {
     @Override
     public List<IPasterDreamSingleTask> getAllTasks(Player player)

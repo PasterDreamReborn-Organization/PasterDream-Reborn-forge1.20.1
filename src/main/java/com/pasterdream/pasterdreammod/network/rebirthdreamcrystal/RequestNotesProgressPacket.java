@@ -2,7 +2,7 @@ package com.pasterdream.pasterdreammod.network.rebirthdreamcrystal;
 
 import com.pasterdream.pasterdreammod.init.ModNetwork;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.playerdata.PasterDreamPlayerDreamNoteProgressData;
-import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamDimensionTask;
+import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamTaskType;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamSingleTask;
 import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookProgressRegistry;
 import net.minecraft.network.FriendlyByteBuf;
@@ -43,7 +43,7 @@ public class RequestNotesProgressPacket
             if (player != null)
             {
                 List<Boolean> progressData = PasterDreamPlayerDreamNoteProgressData.getProgressData(player, message.dimension);
-                IPasterDreamDimensionTask dimensionTask = DreamNotesBookProgressRegistry.getTaskByDimension(message.dimension);
+                IPasterDreamTaskType dimensionTask = DreamNotesBookProgressRegistry.getTaskByTaskType(message.dimension);
                 List<Double> taskProgress = new ArrayList<>();
                 List<Double> taskMaxProgress = new ArrayList<>();
                 ItemStack needUploadItemStack = ItemStack.EMPTY;

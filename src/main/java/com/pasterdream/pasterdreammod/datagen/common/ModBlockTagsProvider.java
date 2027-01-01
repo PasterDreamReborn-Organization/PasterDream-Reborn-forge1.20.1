@@ -196,6 +196,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.WEAPON_WORKSHOP_ANVIL.get())
                 .add(ModBlocks.WEAPON_WORKSHOP_COOLER_POT.get())
                 .add(ModBlocks.WEAPON_WORKSHOP_HAMMER.get())
+                .add(ModBlocks.WEAPON_WORKSHOP_GRIND_STONE.get())
                 .add(ModBlocks.WEAPON_WORKSHOP_BLAST_FURNACE.get())
                 .add(ModBlocks.SHADOW_BLAST_FURNACE.get())
                 .add(ModBlocks.BREAK_WIND_CURTAIN.get())

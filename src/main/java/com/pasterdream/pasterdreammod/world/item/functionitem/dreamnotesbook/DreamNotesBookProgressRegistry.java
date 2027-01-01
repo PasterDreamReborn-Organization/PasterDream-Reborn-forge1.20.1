@@ -1,6 +1,7 @@
 package com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook;
 
-import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamDimensionTask;
+import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamTaskType;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.*;
@@ -9,63 +10,68 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class DreamNotesBookProgressRegistry
 {
-    private static Map<String, String> NOTES_DIMENSION = new ConcurrentHashMap<>();
-    private static Map<String, List<String>> DIMENSION_NOTES = new ConcurrentHashMap<>();
-    private static List<String> ALL_DIMENSIONS = new CopyOnWriteArrayList<>();
-    private static Map<String, DreamNotesDimensionInfo> DIMENSION_INFO = new ConcurrentHashMap<>();
+    private static Map<String, String> NOTES_TASK_TYPE = new ConcurrentHashMap<>();
+    private static Map<String, List<String>> SINGLE_TASK_NOTES = new ConcurrentHashMap<>();
+    private static List<String> ALL_TASK_TYPE = new CopyOnWriteArrayList<>();
+    private static Map<String, DreamNotesTaskTypeInfo> TASK_TYPE_INFO = new ConcurrentHashMap<>();
 
 
-    public static void notesDimensionRegister(String contentName, String dimension)
+    public static void notesTaskTypeRegister(String contentName, String taskType)
     {
-        if(NOTES_DIMENSION.containsKey(contentName))
+        if(NOTES_TASK_TYPE.containsKey(contentName))
         {
-            throw new IllegalArgumentException("重复的寻梦者笔记（书）维度绑定：" + contentName);
+            throw new IllegalArgumentException("重复的寻梦者笔记（书）任务类型绑定：" + contentName);
         }
-        NOTES_DIMENSION.put(contentName, dimension);
-        DIMENSION_NOTES.computeIfAbsent(dimension, string -> new CopyOnWriteArrayList<>()).add(contentName);
+        NOTES_TASK_TYPE.put(contentName, taskType);
+        SINGLE_TASK_NOTES.computeIfAbsent(taskType, string -> new CopyOnWriteArrayList<>()).add(contentName);
     }
 
-    public static void dimensionListRegister(String dimension)
+    public static void taskTypeListRegister(String taskType)
     {
-        ALL_DIMENSIONS.add(dimension);
+        ALL_TASK_TYPE.add(taskType);
     }
 
-    public static void dimensionInfoRegister(String dimension, ResourceLocation GUI, int color, IPasterDreamDimensionTask dimensionTasks)
+    public static void taskTypeInfoRegister(String taskType, Component taskTypeName, ResourceLocation GUI, int color, IPasterDreamTaskType singleTypeTask)
     {
-        if(DIMENSION_INFO.containsKey(dimension))
+        if(TASK_TYPE_INFO.containsKey(taskType))
         {
-            throw new IllegalArgumentException("重复的维度GUI绑定：" + dimension);
+            throw new IllegalArgumentException("重复的维度GUI绑定：" + taskType);
         }
-        DIMENSION_INFO.put(dimension, new DreamNotesDimensionInfo(GUI, color, dimensionTasks));
+        TASK_TYPE_INFO.put(taskType, new DreamNotesTaskTypeInfo(taskTypeName, GUI, color, singleTypeTask));
     }
 
-    public static List<String> getAllDimensions()
+    public static List<String> getAllTaskType()
     {
-        return ALL_DIMENSIONS;
+        return ALL_TASK_TYPE;
     }
 
-    public static String getDimensionByNotes(String contentName)
+    public static String getTaskTypeByNotes(String contentName)
     {
-        return NOTES_DIMENSION.getOrDefault(contentName, null);
+        return NOTES_TASK_TYPE.getOrDefault(contentName, null);
     }
 
-    public static List<String> getNotesByDimension(String dimension)
+    public static List<String> getNotesByTaskType(String taskType)
     {
-        return DIMENSION_NOTES.getOrDefault(dimension, new CopyOnWriteArrayList<>());
+        return SINGLE_TASK_NOTES.getOrDefault(taskType, new CopyOnWriteArrayList<>());
     }
 
-    public static ResourceLocation getResourceLocationByDimension(String dimension)
+    public static Component getTaskTypeNameByTaskType(String taskType)
     {
-        return DIMENSION_INFO.get(dimension).GUI();
+        return TASK_TYPE_INFO.get(taskType).taskTypeName();
     }
 
-    public static int getColorByDimension(String dimension)
+    public static ResourceLocation getResourceLocationByTaskType(String taskType)
     {
-        return DIMENSION_INFO.get(dimension).color();
+        return TASK_TYPE_INFO.get(taskType).GUI();
     }
 
-    public static IPasterDreamDimensionTask getTaskByDimension(String dimension)
+    public static int getColorByTaskType(String taskType)
     {
-        return DIMENSION_INFO.get(dimension).dimensionTasks();
+        return TASK_TYPE_INFO.get(taskType).color();
+    }
+
+    public static IPasterDreamTaskType getTaskByTaskType(String taskType)
+    {
+        return TASK_TYPE_INFO.get(taskType).singleTypeTask();
     }
 }

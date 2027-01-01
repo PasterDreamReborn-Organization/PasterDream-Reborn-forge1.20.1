@@ -5,7 +5,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-public interface IPasterDreamDimensionTask
+public interface IPasterDreamTaskType
 {
     List<IPasterDreamSingleTask> getAllTasks(Player player);
     ItemStack getUploadItemStack(Player player);
