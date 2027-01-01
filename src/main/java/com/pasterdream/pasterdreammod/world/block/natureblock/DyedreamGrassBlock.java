@@ -1,4 +1,4 @@
-package com.pasterdream.pasterdreammod.world.block.planet.dyedreamplanet;
+package com.pasterdream.pasterdreammod.world.block.natureblock;
 
 import com.pasterdream.pasterdreammod.init.ModBlocks;
 import com.pasterdream.pasterdreammod.worldgen.ModPlacedFeatures;
