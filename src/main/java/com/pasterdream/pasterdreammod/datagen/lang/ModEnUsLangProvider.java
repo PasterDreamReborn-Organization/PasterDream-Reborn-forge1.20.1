@@ -1624,7 +1624,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("tooltip.pasterdream.rebirth_dream_crystal.5", "§7Exclusive memento of ShiLiuYinYu.");
         add("tooltip.pasterdream.rebirth_dream_crystal.6", "§7Shift right-click to destroy itself and release the soul within.");
         add("tooltip.pasterdream.rebirth_dream_crystal.7", "§6PasterDream: Reborn Developer");
-        add("content.pasterdream.book.维度:", "Dimension:");
+        add("content.pasterdream.book.任务类型:", "Task Type:");
         add("content.pasterdream.book.进度:", "Progress:");
         add("button.pasterdream.提交", "upload");
         add("button.pasterdream.此笔记尚未解锁", "this note is unlock");
@@ -1635,6 +1635,10 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("task.pasterdream.完成天使的心跳挑战", "Finish Angel Beats Advancement");
         add("task.pasterdream.提交物品:", "Upload Item:");
         add("task.pasterdream.已完成", "Is Finished");
+        add("task_type.pasterdream.主世界任务", "Overworld Task");
+        add("task_type.pasterdream.染梦世界任务", "Dyedream World Task");
+        add("task_type.pasterdream.灯影之下任务", "Lamp Shadow World Task");
+        add("task_type.pasterdream.风之旅途任务", "Wind Journey World Task");
 
         add(ModItems.SOUL_GEM_OF_AKIZUKI_AYANE.get(), "Soul Gem of Akizuki Ayane");
         add("tooltip.pasterdream.soul_gem_of_akizuki_ayane.1", "§7\"I bestow upon you my legacy magic, to walk beside you and witness the dreams you see\"");

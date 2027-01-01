@@ -8,7 +8,7 @@ import com.pasterdream.pasterdreammod.helper.renderhelper.GUIBackGroundRender;
 import com.pasterdream.pasterdreammod.init.ModNetwork;
 import com.pasterdream.pasterdreammod.network.rebirthdreamcrystal.RequestNotesProgressPacket;
 import com.pasterdream.pasterdreammod.network.rebirthdreamcrystal.UploadItemPacket;
-import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamDimensionTask;
+import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamTaskType;
 import com.pasterdream.pasterdreammod.world.item.curio.rebirthdreamcrystal.task.IPasterDreamSingleTask;
 import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookProgressRegistry;
 import com.pasterdream.pasterdreammod.world.item.functionitem.dreamnotesbook.DreamNotesBookRegistry;
@@ -27,7 +27,7 @@ import java.util.Locale;
 
 public class RebirthDreamCrystalScreen extends AbstractContainerScreen<RebirthDreamCrystalMenu>
 {
-    private List<String> allDimensions = DreamNotesBookProgressRegistry.getAllDimensions();
+    private List<String> allDimensions = DreamNotesBookProgressRegistry.getAllTaskType();
     private List<String> singleDimensionsBooks = new ArrayList<>();
     private List<Boolean> singleDimensionProgress = new ArrayList<>();
     int unlockCount = 0;
@@ -83,7 +83,7 @@ public class RebirthDreamCrystalScreen extends AbstractContainerScreen<RebirthDr
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY)
     {
-        ResourceLocation dreamNotesGUI = DreamNotesBookProgressRegistry.getResourceLocationByDimension(allDimensions.get(dimensionPage));
+        ResourceLocation dreamNotesGUI = DreamNotesBookProgressRegistry.getResourceLocationByTaskType(allDimensions.get(dimensionPage));
         guiGraphics.blit(dreamNotesGUI, leftPos, topPos, 0, 0, 140, 180, 140, 180);
         guiGraphics.blit(dreamNotesGUI, leftPos + 140, topPos, 0, 0, 140, 180, 140, 180);
         GUIBackGroundRender.rendPasterDreamInventoryGUI(guiGraphics, leftPos + 55, topPos + 180);
@@ -96,13 +96,13 @@ public class RebirthDreamCrystalScreen extends AbstractContainerScreen<RebirthDr
         renderBackground(guiGraphics);
         super.render(guiGraphics, mouseX, mouseY, partialTick);
 
-        int color = DreamNotesBookProgressRegistry.getColorByDimension(allDimensions.get(dimensionPage));
+        int color = DreamNotesBookProgressRegistry.getColorByTaskType(allDimensions.get(dimensionPage));
         NonShadowString.drawCenteredStringWithOutShadow(guiGraphics, leftPos + 70, topPos + 155, (dreamNotesBookListPage + 1) + " / " + (singleDimensionsBooks.size() + 11) / 12, color);
         NonShadowString.drawCenteredStringWithOutShadow(guiGraphics, leftPos + 210, topPos + 155, (dimensionPage + 1) + " / " + allDimensions.size(), color);
-        NonShadowString.drawHorizontalScrollingStringWithOutShadow(guiGraphics, leftPos + 210, topPos + 135, 100, 50, Component.translatable("content.pasterdream.book.维度:").append(allDimensions.get(dimensionPage)).getString(), color, Util.getMillis());
+        NonShadowString.drawHorizontalScrollingStringWithOutShadow(guiGraphics, leftPos + 210, topPos + 135, 100, 50, Component.translatable("content.pasterdream.book.任务类型:").append(DreamNotesBookProgressRegistry.getTaskTypeNameByTaskType(allDimensions.get(dimensionPage))).getString(), color, Util.getMillis());
         NonShadowString.drawHorizontalScrollingStringWithOutShadow(guiGraphics, leftPos + 210, topPos + 145, 100, 50, Component.translatable("content.pasterdream.book.进度:").append(unlockCount + "/" + singleDimensionsBooks.size()).getString(), color, Util.getMillis());
 
-        IPasterDreamDimensionTask dimensionTask = DreamNotesBookProgressRegistry.getTaskByDimension(allDimensions.get(dimensionPage));
+        IPasterDreamTaskType dimensionTask = DreamNotesBookProgressRegistry.getTaskByTaskType(allDimensions.get(dimensionPage));
         if(dimensionTask != null)
         {
             List<IPasterDreamSingleTask> tasks = dimensionTask.getAllTasks(null);
@@ -222,7 +222,7 @@ public class RebirthDreamCrystalScreen extends AbstractContainerScreen<RebirthDr
 
     private void refreshBookListContent()
     {
-        singleDimensionsBooks = DreamNotesBookProgressRegistry.getNotesByDimension(allDimensions.get(dimensionPage));
+        singleDimensionsBooks = DreamNotesBookProgressRegistry.getNotesByTaskType(allDimensions.get(dimensionPage));
         ModNetwork.CHANNEL.sendToServer(new RequestNotesProgressPacket(allDimensions.get(dimensionPage)));
     }
 
