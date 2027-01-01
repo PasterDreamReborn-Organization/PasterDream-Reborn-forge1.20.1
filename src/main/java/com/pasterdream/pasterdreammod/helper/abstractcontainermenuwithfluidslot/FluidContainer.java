@@ -9,10 +9,12 @@ public class FluidContainer
     public static class GenericFluidContainer implements IFluidContainer
     {
         public final FluidTank[] tanks;
+        private final Runnable onChanged;
 
-        public GenericFluidContainer(FluidTank[] tanks)
+        public GenericFluidContainer(FluidTank[] tanks, Runnable onChanged)
         {
             this.tanks = tanks;
+            this.onChanged = onChanged;
         }
 
         @Override
@@ -42,7 +44,10 @@ public class FluidContainer
         @Override
         public void setFluidChanged()
         {
-
+            if (onChanged != null)
+            {
+                onChanged.run();
+            }
         }
 
         @Override

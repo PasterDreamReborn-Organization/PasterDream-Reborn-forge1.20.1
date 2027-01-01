@@ -21,7 +21,11 @@ public class ResearchTableMenu extends AbstractContainerMenuWithFluidSlot
     {
         super(ModMenus.RESEARCH_TABLE.get(), id);
         this.blockEntity = blockEntity;
-        fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks());
+        fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks(), () ->
+        {
+            blockEntity.setChanged();
+            blockEntity.getLevel().sendBlockUpdated(blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity.getBlockState(), 3);
+        });
         IItemHandler handler = blockEntity.getItemHandler();
 
         addFluidSlot(new FluidSlot(fluidContainer, 0, 169, 16));

@@ -20,7 +20,11 @@ public class WeaponWorkshopCoolerPotMenu extends AbstractContainerMenuWithFluidS
     {
         super(ModMenus.WEAPON_WORKSHOP_COOLER_POT.get(), id);
         this.blockEntity = blockEntity;
-        this.fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks());
+        this.fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks(), () ->
+        {
+            blockEntity.setChanged();
+            blockEntity.getLevel().sendBlockUpdated(blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity.getBlockState(), 3);
+        });
 
         addFluidSlot(new FluidSlot(fluidContainer, 0, 76, 23));
 

@@ -22,7 +22,11 @@ public class DreamCauldronMenu extends AbstractContainerMenuWithFluidSlot
     {
         super(ModMenus.DREAM_CAULDRON.get(), id);
         this.blockEntity = blockEntity;
-        fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks());
+        fluidContainer = new FluidContainer.GenericFluidContainer(blockEntity.getFluidTanks(), () ->
+        {
+            blockEntity.setChanged();
+            blockEntity.getLevel().sendBlockUpdated(blockEntity.getBlockPos(), blockEntity.getBlockState(), blockEntity.getBlockState(), 3);
+        });
         IItemHandler handler = blockEntity.getItemHandler();
 
         addFluidSlot(new FluidSlot(fluidContainer, 0, 162, 18));
